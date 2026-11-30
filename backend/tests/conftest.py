@@ -1,0 +1,42 @@
+"""Shared test fixtures.
+
+This is the minimal setup of the backend skeleton (#141). The full test infrastructure
+(a PostgreSQL test database, user and token fixtures, the mock price provider) comes with #146.
+"""
+
+import os
+from collections.abc import Iterator
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.pool import StaticPool
+
+# Give the tests a JWT secret of a safe length unless one is already set.
+os.environ.setdefault("JWT_SECRET", "test-secret-that-is-long-enough-for-hs256")
+
+from app.core.db import get_db  # noqa: E402
+from app.main import create_app  # noqa: E402
+
+
+@pytest.fixture
+def db_session() -> Iterator[Session]:
+    """An in-memory SQLite session, enough for tests that do not need PostgreSQL features."""
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
+    session = sessionmaker(bind=engine)()
+    try:
+        yield session
+    finally:
+        session.close()
+        engine.dispose()
+
+
+@pytest.fixture
+def client(db_session: Session) -> Iterator[TestClient]:
+    app = create_app()
+    app.dependency_overrides[get_db] = lambda: db_session
+    with TestClient(app, raise_server_exceptions=False) as test_client:
+        yield test_client
