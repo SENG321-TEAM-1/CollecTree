@@ -55,13 +55,13 @@ export function AuthProvider({ children }) {
     return me;
   }, []);
 
+  // The account exists as soon as `register` returns 201, so a failure of the
+  // follow-up `getMe` must not be shown as a failed registration (a retry would
+  // get 409). The effect above loads the user when the token changes.
   const register = useCallback(async (payload) => {
     const { accessToken } = await apiClient.register(payload);
     setStoredToken(accessToken);
     setToken(accessToken);
-    const me = await apiClient.getMe();
-    setUser(me);
-    return me;
   }, []);
 
   const logout = useCallback(() => {
