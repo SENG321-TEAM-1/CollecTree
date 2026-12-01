@@ -5,6 +5,9 @@ import { splitFieldErrors } from '../api/fieldErrors';
 /** Fields of `UpdateCollectionItem` in api/openapi.yaml; the model cannot be changed (BR-19). */
 export const ITEM_FIELDS = ['purchasePrice', 'purchaseDate', 'openForTrade'];
 
+/** Fields of `NewCollectionItem` in api/openapi.yaml. */
+export const NEW_ITEM_FIELDS = ['modelId', ...ITEM_FIELDS];
+
 /** `purchase_price` is NUMERIC(12, 2): at most 10 digits before the point and 2 after it. */
 const PRICE_PATTERN = /^\d{1,10}(\.\d{1,2})?$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -76,6 +79,44 @@ export function describeUpdateError(error) {
   const pendingOffers =
     error instanceof ApiError && error.status === 409 && error.code === 'ITEM_HAS_PENDING_OFFERS';
   return { ...splitFieldErrors(error, ITEM_FIELDS), pendingOffers };
+}
+
+/**
+ * Today's local date as YYYY-MM-DD for checking that a purchase date is not in the future.
+ */
+export function todayIsoDate() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+/**
+ * Validate the Add Item form (`NewCollectionItem` in api/openapi.yaml).
+ *
+ * @param {{modelId: number|null, purchasePrice: string, purchaseDate: string}} values
+ * @returns {Record<string, string>}
+ */
+export function validateNewItemForm({ modelId, purchasePrice, purchaseDate }) {
+  const errors = validateItemForm({ purchasePrice, purchaseDate });
+  if (!modelId) {
+    errors.modelId = 'Select a model from the catalogue.';
+  }
+  if (!errors.purchaseDate && purchaseDate > todayIsoDate()) {
+    errors.purchaseDate = 'Purchase date cannot be in the future.';
+  }
+  return errors;
+}
+
+/**
+ * Split an error of `addItem` into messages under the fields and a message above the form.
+ *
+ * @param {unknown} error
+ * @returns {{fieldErrors: Record<string, string>, formError: string}}
+ */
+export function describeCreateError(error) {
+  return splitFieldErrors(error, NEW_ITEM_FIELDS);
 }
 
 const PAGE_SIZE = 50;
