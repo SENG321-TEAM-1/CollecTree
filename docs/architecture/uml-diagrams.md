@@ -156,7 +156,7 @@ sequenceDiagram
     participant EB as eBay Browse API
     participant DB as Database
 
-    SCH->>JOB: run() every day at 06:00 Europe/Istanbul
+    SCH->>JOB: run() every day at 16:00 Europe/Istanbul, after TCMB publishes the rate
     JOB->>RP: rate_for(today)
     RP->>TC: GET /kurlar/today.xml
     alt rate published for today
@@ -200,6 +200,7 @@ sequenceDiagram
 
 **Design notes**
 - One request per **model**, not per collection item: a model owned by many users is priced once (US-08).
+- The job runs at 16:00 Turkey time because TCMB publishes the rate of the day in the afternoon; a run in the morning would always use the rate of the previous day. The hour is set with `PRICE_JOB_HOUR`.
 - `UPSERT` on (`model_id`, `price_date`) means that running the job twice on one day does not create duplicate prices (BR-15).
 - One failing model never stops the job (NFR-REL-01). A missing rate never stops the job either: the last rate is reused and marked as stale (NFR-REL-02).
 - Nothing from eBay is stored except the median and the sample size: no listing, seller, or user data ([domain model](domain-model.md), section 2.2).
