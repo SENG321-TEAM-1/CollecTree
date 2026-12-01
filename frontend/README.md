@@ -16,9 +16,9 @@ The development server starts on `http://localhost:5173`. Requests to `/api/*` a
 
 ### Mock mode vs. live backend
 
-By default, the API client serves OpenAPI-aligned mock data from `src/api/mockData.js` so every screen can be developed and reviewed before all backend endpoints are merged.
+Mock data (`src/api/mockData.js`) is enabled **only during `npm run dev`** (unless `VITE_USE_MOCKS=false`), so every screen can be developed and reviewed before all backend endpoints are merged. Production builds (`npm run build`) always call the live `/api/v1` backend.
 
-To switch to the live backend API (`http://localhost:8000/api/v1`):
+To call the live backend (`http://localhost:8000/api/v1`) during local development:
 
 ```bash
 VITE_USE_MOCKS=false npm run dev

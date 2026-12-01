@@ -17,10 +17,10 @@ export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 export const TOKEN_STORAGE_KEY = 'collectree_access_token';
 
 /**
- * Mock mode is enabled by default so every screen renders sample data until
- * backend endpoints are ready. Set VITE_USE_MOCKS=false to call the live API.
+ * Mock mode is enabled only in the Vite dev server (unless VITE_USE_MOCKS=false).
+ * Production builds always call the live backend API.
  */
-export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS !== 'false';
+export const USE_MOCKS = import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS !== 'false';
 
 export function getStoredToken() {
   return window.localStorage.getItem(TOKEN_STORAGE_KEY);

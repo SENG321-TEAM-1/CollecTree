@@ -10,7 +10,9 @@
  * Used when the backend returns a known error code without a `detail` field.
  */
 const CODE_MESSAGES = {
-  DUPLICATE_USER: 'This username or email is already registered.',
+  USERNAME_TAKEN: 'This username is already taken.',
+  EMAIL_TAKEN: 'This email is already registered.',
+  ACCOUNT_EXISTS: 'This username or email is already registered.',
   INVALID_CREDENTIALS: 'Email or password is incorrect.',
   ITEM_IN_PENDING_OFFER:
     'This item is part of a pending offer. Accept, reject, or withdraw the offer first.',

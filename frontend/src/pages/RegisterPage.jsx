@@ -47,7 +47,7 @@ export function RegisterPage() {
             type="text"
             minLength={3}
             maxLength={30}
-            pattern="^[A-Za-z0-9_.-]+$"
+            pattern="[A-Za-z0-9_.\-]+"
             title="Use 3 to 30 characters: letters, digits, _, ., or -."
             value={username}
             onChange={(e) => setUsername(e.target.value)}
