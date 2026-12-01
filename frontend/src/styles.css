@@ -276,6 +276,24 @@ a:hover {
   font-size: 0.95rem;
 }
 
+.field input.input-error {
+  border-color: var(--danger-border);
+}
+
+.field-hint,
+.field-error {
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.field-hint {
+  color: var(--muted);
+}
+
+.field-error {
+  color: var(--danger-text);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
