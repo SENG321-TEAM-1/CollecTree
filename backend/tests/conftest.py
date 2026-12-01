@@ -15,17 +15,22 @@ from sqlalchemy.pool import StaticPool
 
 # Give the tests a JWT secret of a safe length unless one is already set.
 os.environ.setdefault("JWT_SECRET", "test-secret-that-is-long-enough-for-hs256")
+# Tests never start the daily price job in the background.
+os.environ.setdefault("PRICE_JOB_ENABLED", "false")
 
-from app.core.db import get_db  # noqa: E402
+import app.models  # noqa: E402, F401  (registers every table)
+from app.core.db import Base, get_db  # noqa: E402
 from app.main import create_app  # noqa: E402
 
 
 @pytest.fixture
 def db_session() -> Iterator[Session]:
-    """An in-memory SQLite session, enough for tests that do not need PostgreSQL features."""
+    """An in-memory SQLite database with every table, enough for tests that do not need
+    PostgreSQL features."""
     engine = create_engine(
         "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
     )
+    Base.metadata.create_all(engine)
     session = sessionmaker(bind=engine)()
     try:
         yield session

@@ -29,3 +29,15 @@ def add_models(db: Session, models: Iterable[NewModel]) -> dict[str, int]:
     db.add_all(rows)
     db.flush()
     return {row.search_keyword: row.id for row in rows}
+
+
+def get_model(db: Session, model_id: int) -> DiecastModel | None:
+    return db.get(DiecastModel, model_id)
+
+
+def list_search_keywords(db: Session) -> list[tuple[int, str]]:
+    """(id, search_keyword) of every catalogue model, for the daily price job."""
+    rows = db.execute(
+        select(DiecastModel.id, DiecastModel.search_keyword).order_by(DiecastModel.id)
+    )
+    return [(row.id, row.search_keyword) for row in rows]
