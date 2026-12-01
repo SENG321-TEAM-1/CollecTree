@@ -1,4 +1,5 @@
-import { ApiError, getErrorMessage } from '../api/errors';
+import { ApiError } from '../api/errors';
+import { splitFieldErrors } from '../api/fieldErrors';
 
 /**
  * Registration rules from US-01 (#4) and `RegisterRequest` in api/openapi.yaml.
@@ -59,8 +60,7 @@ const CONFLICT_FIELDS = {
  * above the form.
  *
  * - `409 USERNAME_TAKEN` / `EMAIL_TAKEN`: under the username or email field.
- * - `400`: the backend `detail` reads "field: message; field: message"; each
- *   part that names a field goes under that field.
+ * - `400`: each part of the backend `detail` that names a field goes under it.
  * - Anything else (for example `ACCOUNT_EXISTS` or a network error): above the form.
  *
  * @param {unknown} error
@@ -72,21 +72,7 @@ export function describeRegisterError(error) {
     if (error.status === 409 && field) {
       return { fieldErrors: { [field]: error.message }, formError: '' };
     }
-
-    if (error.status === 400 && error.detail) {
-      const fieldErrors = {};
-      const rest = [];
-      error.detail.split('; ').forEach((part) => {
-        const match = /^(\w+): (.+)$/.exec(part);
-        if (match && FIELDS.includes(match[1]) && !fieldErrors[match[1]]) {
-          fieldErrors[match[1]] = match[2];
-        } else {
-          rest.push(part);
-        }
-      });
-      return { fieldErrors, formError: rest.join('; ') };
-    }
   }
 
-  return { fieldErrors: {}, formError: getErrorMessage(error) };
+  return splitFieldErrors(error, FIELDS);
 }
