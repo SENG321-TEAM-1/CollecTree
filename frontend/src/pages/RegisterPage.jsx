@@ -42,11 +42,13 @@ export function RegisterPage() {
         )}
 
         <label className="field">
-          <span>Username (3–30 characters)</span>
+          <span>Username (3–30 characters: letters, digits, _, ., -)</span>
           <input
             type="text"
             minLength={3}
             maxLength={30}
+            pattern="^[A-Za-z0-9_.-]+$"
+            title="Use 3 to 30 characters: letters, digits, _, ., or -."
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required

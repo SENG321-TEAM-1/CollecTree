@@ -27,7 +27,7 @@ export function ModelPriceHistoryPage() {
   return (
     <PageShell
       title={`Model Price History (#${modelId})`}
-      subtitle="International listing price (eBay), converted to TRY."
+      subtitle="International listing price (eBay), converted to TRY. Updated daily at 16:00 Europe/Istanbul."
       operations={['getPriceHistory']}
     >
       {error && (
