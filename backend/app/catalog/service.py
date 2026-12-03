@@ -3,7 +3,7 @@
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.catalog.models import DiecastModel
@@ -29,3 +29,45 @@ def add_models(db: Session, models: Iterable[NewModel]) -> dict[str, int]:
     db.add_all(rows)
     db.flush()
     return {row.search_keyword: row.id for row in rows}
+
+
+def get_model(db: Session, model_id: int) -> DiecastModel | None:
+    """Return one catalogue model by id, or None when it does not exist."""
+    return db.get(DiecastModel, model_id)
+
+
+def search_models(
+    db: Session,
+    *,
+    q: str | None = None,
+    brand: str | None = None,
+    scale: str | None = None,
+    series: str | None = None,
+    limit: int = 20,
+    offset: int = 0,
+) -> list[DiecastModel]:
+    """Search catalogue models ordered by brand and name, paged by limit and offset."""
+    stmt = select(DiecastModel)
+
+    if q and q.strip():
+        pattern = f"%{q.strip()}%"
+        stmt = stmt.where(
+            or_(
+                DiecastModel.name.ilike(pattern),
+                DiecastModel.brand.ilike(pattern),
+                DiecastModel.series.ilike(pattern),
+            )
+        )
+    if brand and brand.strip():
+        stmt = stmt.where(func.lower(DiecastModel.brand) == brand.strip().lower())
+    if scale and scale.strip():
+        stmt = stmt.where(func.lower(DiecastModel.scale) == scale.strip().lower())
+    if series and series.strip():
+        stmt = stmt.where(func.lower(DiecastModel.series) == series.strip().lower())
+
+    stmt = (
+        stmt.order_by(DiecastModel.brand.asc(), DiecastModel.name.asc(), DiecastModel.id.asc())
+        .limit(limit)
+        .offset(offset)
+    )
+    return list(db.scalars(stmt))
