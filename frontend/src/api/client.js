@@ -154,15 +154,18 @@ export const apiClient = {
   // Catalog
   searchModels(params = {}) {
     if (USE_MOCKS) {
-      const q = (params.q || '').toLowerCase();
+      const q = (params.q || '').trim().toLowerCase();
       const filtered = mockModels.filter(
         (m) =>
-          (!q || m.name.toLowerCase().includes(q) || m.brand.toLowerCase().includes(q)) &&
+          (!q ||
+            m.name.toLowerCase().includes(q) ||
+            m.brand.toLowerCase().includes(q) ||
+            (m.series || '').toLowerCase().includes(q)) &&
           (!params.brand || m.brand === params.brand) &&
           (!params.scale || m.scale === params.scale) &&
           (!params.series || m.series === params.series),
       );
-      return Promise.resolve(filtered);
+      return Promise.resolve([...filtered]);
     }
     return apiRequest(`/models${buildQuery(params)}`);
   },
@@ -194,8 +197,8 @@ export const apiClient = {
     if (USE_MOCKS) {
       return Promise.resolve(
         username === mockCurrentUser.username
-          ? mockCollectionItems
-          : mockPublicCollectionItems,
+          ? [...mockCollectionItems]
+          : [...mockPublicCollectionItems],
       );
     }
     return apiRequest(`/users/${encodeURIComponent(username)}/items${buildQuery(params)}`);
@@ -204,14 +207,16 @@ export const apiClient = {
   addItem(payload) {
     if (USE_MOCKS) {
       const model = mockModels.find((m) => m.id === Number(payload.modelId)) || mockModels[0];
-      return Promise.resolve({
+      const created = {
         id: Date.now(),
         owner: mockCurrentUser.username,
         model,
         openForTrade: Boolean(payload.openForTrade),
         purchasePrice: Number(payload.purchasePrice),
         purchaseDate: payload.purchaseDate,
-      });
+      };
+      mockCollectionItems.unshift(created);
+      return Promise.resolve(created);
     }
     return apiRequest('/items', {
       method: 'POST',
