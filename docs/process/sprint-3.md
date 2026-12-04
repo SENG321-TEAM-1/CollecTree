@@ -83,9 +83,14 @@ Every member posts a written stand-up in the team chat by 21:00. The Scrum Maste
 | 2026-12-01 | Berke | Added the 24 MVP issues to the Sprint 3 milestone and moved them to To Do on the board | Rebase #149 onto `develop` after #148 is merged; start the registration endpoint (#52) | Waiting for the code owner review of #148 and #149 |
 | 2026-12-01 | Elif | Approved the Sprint 3 MVP scope; opened the US-10 tasks #150, #151, and #152 | Check the story pull requests against the acceptance criteria; start the portfolio endpoints (#70) | None |
 | 2026-12-01 | Feyza | Created the Sprint 3 process records | Add the stand-ups every evening | None |
+| 2026-12-01 | Ata | Opened and merged the frontend skeleton (#156); reviewed #148, #149, #153, #154, #155, #158, and #159; opened the add item form pull request (#160) | Implement the add item endpoints (#74) after the backend skeleton is merged | Waiting for the backend skeleton (#148) |
+| 2026-12-01 | Kemal | Approved the backend skeleton (#148); opened the test infrastructure branch | Set up the test infrastructure (#146) | None |
+| 2026-12-01 | Berke | Opened the registration endpoint (#153), the price provider (#154), and the daily price job (#155); opened and merged the registration page (#158) and the edit item screen (#159); reviewed the frontend skeleton (#156) and the process records (#157) | Merge the backend skeleton (#148) and rebase the stacked pull requests onto `develop` | Waiting for the code owner review of #148 |
+| 2026-12-01 | Çağrı | No stand-up posted and no activity on GitHub | – | – |
+| 2026-12-02 | Çağrı | No stand-up posted and no activity on GitHub | – | – |
 
 ## 4 Impediment Log
 
 | ID | Date | Impediment | Owner | Action | Status |
 |---|---|---|---|---|---|
-| – | – | No impediments recorded yet | – | – | – |
+| I-1 | 2026-12-03 | The Docker Compose setup (#144) and the CI pipeline (#145), planned for 2 December, have not started on GitHub; every pull request depends on the CI pipeline | Çağrı | Berke asked Çağrı to push both branches on 3 December and set new dates: CI on 3 December, Docker Compose on 4 December | Open |
