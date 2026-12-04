@@ -1,4 +1,9 @@
 # CollecTree
+
+[![CI](https://github.com/SENG321-TEAM-1/CollecTree/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/SENG321-TEAM-1/CollecTree/actions/workflows/ci.yml)
+[![Validate OpenAPI](https://github.com/SENG321-TEAM-1/CollecTree/actions/workflows/validate-openapi.yml/badge.svg?branch=develop)](https://github.com/SENG321-TEAM-1/CollecTree/actions/workflows/validate-openapi.yml)
+[![Check docs](https://github.com/SENG321-TEAM-1/CollecTree/actions/workflows/check-docs.yml/badge.svg?branch=develop)](https://github.com/SENG321-TEAM-1/CollecTree/actions/workflows/check-docs.yml)
+
 ## Git-Flow & Branching Rules
 As part of our CI/CD and DevOps infrastructure, we have established the following Git-Flow rules:
 * **`main` branch:** Protected branch. Direct commits are blocked. This branch is strictly for tested, working releases.
