@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { USE_MOCKS } from '../api/client';
 import { useAuth } from '../auth/authContext';
 
@@ -13,6 +13,12 @@ const NAV_ITEMS = [
 
 export function Layout() {
   const { isAuthenticated, user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate('/login', { replace: true });
+  }
 
   return (
     <div className="app-shell">
@@ -48,7 +54,7 @@ export function Layout() {
             {isAuthenticated ? (
               <>
                 <span className="user-pill">@{user?.username || 'collector'}</span>
-                <button type="button" className="btn btn-secondary" onClick={logout}>
+                <button type="button" className="btn btn-secondary" onClick={handleLogout}>
                   Log out
                 </button>
               </>

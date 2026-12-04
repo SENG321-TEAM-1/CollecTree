@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { USE_MOCKS } from '../api/client';
 import { getErrorMessage } from '../api/errors';
 import { useAuth } from '../auth/authContext';
 import { PageShell } from '../components/PageShell';
@@ -10,8 +11,9 @@ export function LoginPage() {
   const location = useLocation();
   const redirectTo = location.state?.from?.pathname || '/collection';
 
-  const [email, setEmail] = useState('ata@collectree.dev');
-  const [password, setPassword] = useState('password123');
+  // The mock user is filled in only in mock mode, so a real login starts empty.
+  const [email, setEmail] = useState(USE_MOCKS ? 'ata@collectree.dev' : '');
+  const [password, setPassword] = useState(USE_MOCKS ? 'password123' : '');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -24,6 +26,7 @@ export function LoginPage() {
       navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(getErrorMessage(err));
+      setPassword('');
     } finally {
       setSubmitting(false);
     }
