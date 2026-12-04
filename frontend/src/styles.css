@@ -525,3 +525,106 @@ a:hover {
   font-size: 0.82rem;
   color: var(--muted);
 }
+
+/* Portfolio history chart (US-03) */
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.chart-header .card-title {
+  margin: 0;
+}
+
+.chart-range {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.chart-range label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.chart-range input {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 0.85rem;
+}
+
+.chart-frame {
+  width: 100%;
+  min-height: 280px;
+}
+
+.chart-tooltip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.82rem;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.08);
+}
+
+.chart-tooltip-row {
+  display: grid;
+  grid-template-columns: 14px auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
+.chart-tooltip-value {
+  text-align: right;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-tooltip-total {
+  border-top: 1px solid var(--border);
+  padding-top: 0.3rem;
+}
+
+.chart-swatch {
+  width: 14px;
+  border-top: 2px solid;
+}
+
+.chart-table summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.chart-table table {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-table th,
+.chart-table td {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.chart-legend-label {
+  color: var(--text);
+}
