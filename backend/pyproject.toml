@@ -46,6 +46,7 @@ testpaths = ["tests"]
 markers = [
     "unit: tests that need no database or HTTP client",
     "api: tests that call the API through the TestClient",
+    "db: tests that need PostgreSQL (TEST_DATABASE_URL); skipped when it is not set",
 ]
 
 [tool.coverage.run]

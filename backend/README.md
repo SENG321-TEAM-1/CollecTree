@@ -24,6 +24,30 @@ uvicorn app.main:app --reload
 Settings come from environment variables or a `.env` file in the folder you start from
 (see [`.env.example`](../.env.example)). To use a local PostgreSQL, set `DATABASE_URL`.
 
+## Database
+
+The schema is in the SQLAlchemy models of each module (`app/<module>/models.py`) and in the
+Alembic migrations (`alembic/versions/`). Both follow
+[`docs/architecture/domain-model.md`](../docs/architecture/domain-model.md), section 2.
+
+```bash
+alembic upgrade head    # create or update the tables in DATABASE_URL
+python -m app.seed      # load data/seed/catalog.csv if the catalogue is empty
+alembic downgrade base  # remove every table
+```
+
+The backend container runs the first two commands before it starts (#114). The seed file is
+read from `SEED_CATALOG_PATH`; by default it is `data/seed/catalog.csv` in the repository.
+
+**Changing the schema:** change the model, then create a new migration and check it before you
+commit it. Never edit a migration that is already in `develop`. Tell Berke before a schema
+change, so that two pull requests do not add conflicting migrations.
+
+```bash
+alembic revision --autogenerate -m "Add the ... column"
+alembic check           # "No new upgrade operations detected" when models and migrations match
+```
+
 ## Checks before a pull request
 
 ```bash
@@ -33,12 +57,20 @@ pytest --cov            # tests with coverage (CI fails below 50%)
 pytest -m unit --cov    # unit tests only
 ```
 
+Tests marked `db` need PostgreSQL and are skipped unless `TEST_DATABASE_URL` points to an
+empty test database, for example
+`postgresql+psycopg://collectree:change-me@localhost:5432/collectree_test`.
+**These tests delete every table in that database**, so never use the development database.
+
 ## Folder structure
 
 ```text
 backend/
+├── alembic/             # migrations (versions/0001_initial_schema.py creates every table)
 ├── app/
 │   ├── main.py          # creates the app and registers every router under /api/v1
+│   ├── models.py        # imports every model, so that Alembic sees the whole schema
+│   ├── seed.py          # loads the seed catalogue
 │   ├── core/            # settings, database session, Problem errors, password and JWT helpers
 │   ├── system/          # /health: the example module to copy
 │   ├── auth/            # one folder per module (C4 model, section 3.1)
@@ -49,8 +81,9 @@ backend/
 │   ├── messaging/
 │   └── offers/
 └── tests/
-    ├── unit/            # no database or HTTP client (marker: unit)
-    └── api/             # calls through the TestClient (marker: api)
+    ├── unit/            # no PostgreSQL or HTTP client (marker: unit)
+    ├── api/             # calls through the TestClient (marker: api)
+    └── db/              # needs PostgreSQL (marker: db)
 ```
 
 ## Adding an endpoint
