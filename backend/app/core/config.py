@@ -1,9 +1,13 @@
 """Settings read from environment variables (.env.example, docs/architecture/deployment.md)."""
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# backend/app/core/config.py -> repository root
+_REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 class Settings(BaseSettings):
@@ -20,6 +24,8 @@ class Settings(BaseSettings):
     ebay_client_secret: str = ""
 
     tcmb_rates_url: str = "https://www.tcmb.gov.tr/kurlar/today.xml"
+
+    seed_catalog_path: str = str(_REPO_ROOT / "data" / "seed" / "catalog.csv")
 
 
 @lru_cache
