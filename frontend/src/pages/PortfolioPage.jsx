@@ -1,21 +1,25 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { apiClient } from '../api/client';
 import { getErrorMessage } from '../api/errors';
 import { PageShell } from '../components/PageShell';
 
+// Recharts is large, so the chart is loaded only when the portfolio page opens.
+const PortfolioHistoryChart = lazy(() =>
+  import('../components/PortfolioHistoryChart').then((module) => ({
+    default: module.PortfolioHistoryChart,
+  })),
+);
+
 export function PortfolioPage() {
   const [portfolio, setPortfolio] = useState(null);
-  const [history, setHistory] = useState([]);
   const [error, setError] = useState('');
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([apiClient.getMyPortfolio(), apiClient.getMyPortfolioHistory()])
-      .then(([summary, points]) => {
-        if (!cancelled) {
-          setPortfolio(summary);
-          setHistory(points);
-        }
+    apiClient
+      .getMyPortfolio()
+      .then((summary) => {
+        if (!cancelled) setPortfolio(summary);
       })
       .catch((err) => {
         if (!cancelled) setError(getErrorMessage(err));
@@ -63,12 +67,9 @@ export function PortfolioPage() {
         <div className="state-box">Loading portfolio...</div>
       )}
 
-      <div className="card">
-        <h2 className="card-title">History points ({history.length})</h2>
-        <p className="muted">
-          The Recharts line chart for purchase cost vs. market value will be mounted here.
-        </p>
-      </div>
+      <Suspense fallback={<div className="state-box">Loading chart...</div>}>
+        <PortfolioHistoryChart />
+      </Suspense>
     </PageShell>
   );
 }
