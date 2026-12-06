@@ -88,9 +88,28 @@ Every member posts a written stand-up in the team chat by 21:00. The Scrum Maste
 | 2026-12-01 | Berke | Opened the registration endpoint (#153), the price provider (#154), and the daily price job (#155); opened and merged the registration page (#158) and the edit item screen (#159); reviewed the frontend skeleton (#156) and the process records (#157) | Merge the backend skeleton (#148) and rebase the stacked pull requests onto `develop` | Waiting for the code owner review of #148 |
 | 2026-12-01 | Çağrı | No stand-up posted and no activity on GitHub | – | – |
 | 2026-12-02 | Çağrı | No stand-up posted and no activity on GitHub | – | – |
+| 2026-12-03 | Berke | Merged the backend skeleton (#148); rebased the database schema (#149) and the stacked pull requests onto `develop`; opened the portfolio history chart (#161); approved the add item form (#160) | Merge #149 after the code owner review; move #153, #154, and #155 onto `develop` | Waiting for the review of #149 |
+| 2026-12-03 | Ata | Merged the add item form (#160); approved #149 again after the rebase and approved #161; opened the catalogue search and add item endpoints (#162) | Apply the review of #162 | #162 waits for #149 |
+| 2026-12-03 | Feyza | Opened the stand-ups of 1 and 2 December (#163) | Add the stand-ups every evening | None |
+| 2026-12-03 | Elif | No activity on GitHub | Build the portfolio dashboard (#71); check #162 against the acceptance criteria of US-02 | None |
+| 2026-12-03 | Kemal | No activity on GitHub | Review the database tests of #149; add the test fixtures (#146) | None |
+| 2026-12-03 | Çağrı | No activity on GitHub | Push the CI pipeline (#145) and the Docker Compose setup (#144) | – |
+| 2026-12-04 | Berke | Rebased the portfolio history chart (#161) onto `develop`; reviewed and approved the Docker Compose setup (#164), the CI pipeline (#165), the login page (#166), and the stand-ups (#163); asked for one fix in #162 | Merge #149 after the code owner review | Waiting for the review of #149 |
+| 2026-12-04 | Ata | Approved #161 again after the rebase | Fix the purchase date check of #162 | None |
+| 2026-12-04 | Elif | Checked the add item endpoints (#162) against the acceptance criteria of US-02 and corrected the price rule of #5 | Build the portfolio dashboard (#71) | Waiting for #161 |
+| 2026-12-04 | Feyza | Merged the stand-ups of 1 and 2 December (#163) | Add the stand-ups every evening | None |
+| 2026-12-04 | Kemal | No activity on GitHub | Review the database tests of #149 | None |
+| 2026-12-04 | Çağrı | Opened and merged the Docker Compose setup (#164) and the CI pipeline (#165); made the CI checks required on `develop` and `main`; opened the login page (#166) | Implement the login endpoints (#57) after #149, #153, and #162 are merged | None |
+| 2026-12-05 | Kemal | Approved the database tests and the seed tests (#149) | Review the tests of #153, #154, and #167; add the test fixtures (#146) | None |
+| 2026-12-05 | Berke | No activity on GitHub | Merge #149 and #161; move #153, #154, #155, and #162 onto `develop` | None |
+| 2026-12-05 | Elif | No activity on GitHub | Build the portfolio dashboard (#71) | None |
+| 2026-12-05 | Feyza | No activity on GitHub | Add the stand-ups of 3 to 5 December | None |
+| 2026-12-05 | Ata | No activity on GitHub | Fix the purchase date check of #162 | None |
+| 2026-12-05 | Çağrı | No activity on GitHub | Merge the login page (#166) | None |
 
 ## 4 Impediment Log
 
 | ID | Date | Impediment | Owner | Action | Status |
 |---|---|---|---|---|---|
-| I-1 | 2026-12-03 | The Docker Compose setup (#144) and the CI pipeline (#145), planned for 2 December, have not started on GitHub; every pull request depends on the CI pipeline | Çağrı | Berke asked Çağrı to push both branches on 3 December and set new dates: CI on 3 December, Docker Compose on 4 December | Open |
+| I-1 | 2026-12-03 | The Docker Compose setup (#144) and the CI pipeline (#145), planned for 2 December, have not started on GitHub; every pull request depends on the CI pipeline | Çağrı | Berke asked Çağrı to push both branches on 3 December; both were merged on 4 December (#164, #165) and the CI checks became required on `develop` and `main` | Closed |
+| I-2 | 2026-12-04 | The database schema (#149) waited for the review of the backend tests from 3 December; #153, #154, #155, and #162 depended on it | Kemal | Berke asked Kemal to review #149 on 4 December; Kemal approved it on 5 December and #149 was merged on 6 December | Closed |
