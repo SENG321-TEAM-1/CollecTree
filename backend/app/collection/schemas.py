@@ -1,7 +1,8 @@
 """Request and response schemas of the collection module (api/openapi.yaml)."""
 
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
+from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -23,7 +24,7 @@ class NewCollectionItem(BaseModel):
     @field_validator("purchaseDate")
     @classmethod
     def purchase_date_not_in_future(cls, value: date) -> date:
-        if value > date.today():
+        if value > datetime.now(ZoneInfo("Europe/Istanbul")).date():
             raise ValueError("Purchase date cannot be in the future.")
         return value
 
