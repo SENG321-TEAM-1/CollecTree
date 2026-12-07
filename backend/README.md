@@ -122,3 +122,13 @@ unexpected errors return `500 INTERNAL_ERROR` without internal details.
 
 Add `db: Session = Depends(get_db)` to a router function and pass `db` to the service.
 The session is committed when the request succeeds and rolled back when it fails.
+
+### Shared test fixtures (tests/conftest.py)
+
+| Fixture | Purpose |
+|---|---|
+| `db_session` | Fresh in-memory SQLite `Session` with all tables created for each test. |
+| `client` | FastAPI `TestClient` wired to `db_session`. |
+| `user` | Registered `User` (`collector` / `collector@example.com`, password `password123`). |
+| `auth_headers` | `{"Authorization": "Bearer <token>"}` header for `user`. |
+| `price_provider` | `MockPriceProvider` with no prices configured; tests add the quotes they need. |

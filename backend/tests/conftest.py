@@ -1,8 +1,4 @@
-"""Shared test fixtures.
-
-This is the minimal setup of the backend skeleton (#141). The full test infrastructure
-(a PostgreSQL test database, user and token fixtures, the mock price provider) comes with #146.
-"""
+"""Shared test fixtures."""
 
 import os
 from collections.abc import Iterator
@@ -16,7 +12,10 @@ from sqlalchemy.pool import StaticPool
 # Give the tests a JWT secret of a safe length unless one is already set.
 os.environ.setdefault("JWT_SECRET", "test-secret-that-is-long-enough-for-hs256")
 
-from app.core.db import get_db  # noqa: E402
+import app.models  # noqa: E402, F401  (registers every table)
+from app.auth.models import User  # noqa: E402
+from app.core.db import Base, get_db  # noqa: E402
+from app.core.security import create_access_token, hash_password  # noqa: E402
 from app.main import create_app  # noqa: E402
 
 
@@ -26,6 +25,7 @@ def db_session() -> Iterator[Session]:
     engine = create_engine(
         "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
     )
+    Base.metadata.create_all(engine)
     session = sessionmaker(bind=engine)()
     try:
         yield session
@@ -40,3 +40,22 @@ def client(db_session: Session) -> Iterator[TestClient]:
     app.dependency_overrides[get_db] = lambda: db_session
     with TestClient(app, raise_server_exceptions=False) as test_client:
         yield test_client
+
+
+@pytest.fixture
+def user(db_session: Session) -> User:
+    """A registered user with the password "password123"."""
+    user = User(
+        username="collector",
+        email="collector@example.com",
+        password_hash=hash_password("password123"),
+    )
+    db_session.add(user)
+    db_session.flush()
+    return user
+
+
+@pytest.fixture
+def auth_headers(user: User) -> dict[str, str]:
+    """The Authorization header of `user`, for endpoints that need a login."""
+    return {"Authorization": f"Bearer {create_access_token(user.id)}"}
