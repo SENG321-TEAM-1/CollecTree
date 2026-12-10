@@ -25,6 +25,11 @@ def _ensure_free(db: Session, username: str, email: str) -> None:
         raise ProblemError(409, code="EMAIL_TAKEN", detail="This email is already registered.")
 
 
+def get_user_by_username(db: Session, username: str) -> User | None:
+    """Return the user with this username, ignoring case (BR-01), or None."""
+    return db.scalar(select(User).where(func.lower(User.username) == username.lower()))
+
+
 def register(db: Session, username: str, email: str, password: str) -> User:
     """Create an account. The password is stored only as a bcrypt hash."""
     email = email.lower()
