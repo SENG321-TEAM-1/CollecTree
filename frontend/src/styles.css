@@ -628,3 +628,47 @@ a:hover {
 .chart-legend-label {
   color: var(--text);
 }
+
+/* Portfolio dashboard (US-03) */
+.stat-positive {
+  background: #ecfdf3;
+  border-color: #86efac;
+}
+
+.stat-positive .stat-value {
+  color: #15803d;
+}
+
+.stat-negative {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.stat-negative .stat-value {
+  color: var(--danger-text);
+}
+
+.valuation-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.valuation-table th,
+.valuation-table td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.valuation-table td:nth-child(2),
+.valuation-table td:nth-child(3) {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.badge-fallback {
+  background: var(--notice-bg);
+  border: 1px solid var(--notice-border);
+  color: var(--notice-text);
+}
