@@ -1,4 +1,4 @@
-"""The pending-offer checks used by the collection service (BR-05, BR-18) on SQLite."""
+"""The pending-offer checks used by the collection router (BR-05, BR-18) on SQLite."""
 
 from collections.abc import Iterator
 from datetime import date
