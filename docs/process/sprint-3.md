@@ -106,6 +106,36 @@ Every member posts a written stand-up in the team chat by 21:00. The Scrum Maste
 | 2026-12-05 | Feyza | No activity on GitHub | Add the stand-ups of 3 to 5 December | None |
 | 2026-12-05 | Ata | No activity on GitHub | Fix the purchase date check of #162 | None |
 | 2026-12-05 | Çağrı | No activity on GitHub | Merge the login page (#166) | None |
+| 2026-12-06 | Berke | Merged the database schema (#149) and the portfolio history chart (#161); moved #153, #154, and #155 onto `develop`; opened the pending-offer checks (#167); approved #162, #168, and #170 | Merge #153, #154, and #167 after the test reviews; open the update item endpoint (#150) | Waiting for the test reviews of #153, #154, and #167 |
+| 2026-12-06 | Ata | Fixed the purchase date check of #162 and merged it; approved #153 and #167; opened the collection list task (#169) | Implement the collection list endpoint (#169) after #153 is merged | #169 waits for #153 |
+| 2026-12-06 | Elif | Opened and merged the portfolio dashboard (#168); approved #153; moved the collection list out of #62 into #169 | Implement the portfolio endpoints (#70) after #155 is merged | Waiting for #155 |
+| 2026-12-06 | Feyza | Opened and merged the stand-ups of 3 to 5 December (#170) | Implement the delete item endpoint (#60) | Waiting for #167 |
+| 2026-12-06 | Kemal | No activity on GitHub | Review the tests of #153, #154, and #167; add the test fixtures (#146) | None |
+| 2026-12-06 | Çağrı | No activity on GitHub | Merge the login page (#166); implement the login endpoints (#57) | None |
+| 2026-12-07 | Berke | No activity on GitHub | Merge #153, #154, and #167 after the test reviews | Waiting for the test reviews of #153, #154, and #167 |
+| 2026-12-07 | Ata | No activity on GitHub | Implement the collection list endpoint (#169) | Waiting for #153 |
+| 2026-12-07 | Elif | No activity on GitHub | Implement the portfolio endpoints (#70) | Waiting for #155 |
+| 2026-12-07 | Feyza | No activity on GitHub | Implement the delete item endpoint (#60) | Waiting for #167 |
+| 2026-12-07 | Kemal | No activity on GitHub | Review the tests of #153, #154, and #167 | None |
+| 2026-12-07 | Çağrı | No activity on GitHub | Merge the login page (#166); implement the login endpoints (#57) | None |
+| 2026-12-08 | Kemal | Approved the tests of #153, #154, and #167; opened the backend test infrastructure (#171) | Apply the review of #171 | None |
+| 2026-12-08 | Berke | No activity on GitHub | Merge #153 and #167; resolve the conflict of #154; open the update item endpoint (#150) | None |
+| 2026-12-08 | Ata | No activity on GitHub | Implement the collection list endpoint (#169) | Waiting for #153 |
+| 2026-12-08 | Elif | No activity on GitHub | Implement the portfolio endpoints (#70) | Waiting for #155 |
+| 2026-12-08 | Feyza | No activity on GitHub | Implement the delete item endpoint (#60) | Waiting for #167 |
+| 2026-12-08 | Çağrı | No activity on GitHub | Merge the login page (#166); implement the login endpoints (#57) | None |
+| 2026-12-09 | Berke | No activity on GitHub | Merge #153 and #167; resolve the conflict of #154; open the update item endpoint (#150) | None |
+| 2026-12-09 | Ata | No activity on GitHub | Implement the collection list endpoint (#169) | Waiting for #153 |
+| 2026-12-09 | Elif | No activity on GitHub | Implement the portfolio endpoints (#70) | Waiting for #155 |
+| 2026-12-09 | Feyza | No activity on GitHub | Implement the delete item endpoint (#60) | Waiting for #167 |
+| 2026-12-09 | Kemal | No activity on GitHub | Apply the review of #171 | None |
+| 2026-12-09 | Çağrı | No activity on GitHub | Merge the login page (#166); implement the login endpoints (#57) | None |
+| 2026-12-10 | Berke | Merged the registration endpoint (#153) and the pending-offer checks (#167); resolved the conflict of #154 with `develop`; opened the update item endpoint (#172); asked for changes in #171 | Merge #154 and #172; move #155 onto `develop` | Waiting for the reviews of #154 and #172 |
+| 2026-12-10 | Ata | Approved #154 and #172; opened the collection list endpoint (#173) | Apply the review of #173 | None |
+| 2026-12-10 | Kemal | Merged `develop` into #171 and restored the addItem tests with the Istanbul date; approved the tests of #154 and #172 | Finish the test fixtures (#171) | None |
+| 2026-12-10 | Elif | No activity on GitHub | Implement the portfolio endpoints (#70) | Waiting for #155 |
+| 2026-12-10 | Feyza | No activity on GitHub | Implement the delete item endpoint (#60) | None |
+| 2026-12-10 | Çağrı | No activity on GitHub | Merge the login page (#166); implement the login endpoints (#57) | None |
 
 ## 4 Impediment Log
 
@@ -113,3 +143,5 @@ Every member posts a written stand-up in the team chat by 21:00. The Scrum Maste
 |---|---|---|---|---|---|
 | I-1 | 2026-12-03 | The Docker Compose setup (#144) and the CI pipeline (#145), planned for 2 December, have not started on GitHub; every pull request depends on the CI pipeline | Çağrı | Berke asked Çağrı to push both branches on 3 December; both were merged on 4 December (#164, #165) and the CI checks became required on `develop` and `main` | Closed |
 | I-2 | 2026-12-04 | The database schema (#149) waited for the review of the backend tests from 3 December; #153, #154, #155, and #162 depended on it | Kemal | Berke asked Kemal to review #149 on 4 December; Kemal approved it on 5 December and #149 was merged on 6 December | Closed |
+| I-3 | 2026-12-06 | The collection list endpoint (`listUserItems`) was planned in #62 (US-04), which is outside the Sprint 3 MVP, but the collection page, the edit screen, and the portfolio table of the MVP need it | Ata | Elif moved it out of #62 into the new task #169 on 6 December; Ata opened the endpoint (#173) on 10 December | Open |
+| I-4 | 2026-12-10 | The login page (#166) has been approved since 4 December but is not merged, and the login endpoints (#57) have not started; the MVP journey needs login | Çağrı | Berke asked Çağrı to merge #166 and start #57; the tested code of #57 is ready for him | Open |
