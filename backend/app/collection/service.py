@@ -12,6 +12,17 @@ from app.collection.models import CollectionItem
 from app.core.errors import ProblemError
 
 
+def items_for_portfolio(db: Session, owner_id: int) -> list[CollectionItem]:
+    """Every item the owner has had, removed ones included, for the portfolio (BR-14)."""
+    return list(
+        db.scalars(
+            select(CollectionItem)
+            .where(CollectionItem.owner_id == owner_id)
+            .order_by(CollectionItem.id)
+        )
+    )
+
+
 def add_item(
     db: Session,
     *,
