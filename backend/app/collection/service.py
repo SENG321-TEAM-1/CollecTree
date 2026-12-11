@@ -3,7 +3,7 @@
 from datetime import date
 from decimal import Decimal
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.catalog import service as catalog
@@ -93,3 +93,38 @@ def update_item(
     model = catalog.get_model(db, item.model_id)
     assert model is not None  # the foreign key guarantees the model
     return item, model
+
+
+def list_items(
+    db: Session,
+    owner_id: int,
+    *,
+    brand: str | None = None,
+    scale: str | None = None,
+    series: str | None = None,
+    limit: int = 20,
+    offset: int = 0,
+) -> list[tuple[CollectionItem, DiecastModel]]:
+    """List active (not removed) items of an owner, newest first, with optional model filters."""
+    stmt = (
+        select(CollectionItem, DiecastModel)
+        .join(DiecastModel, CollectionItem.model_id == DiecastModel.id)
+        .where(
+            CollectionItem.owner_id == owner_id,
+            CollectionItem.removed_at.is_(None),
+        )
+    )
+
+    if brand and brand.strip():
+        stmt = stmt.where(func.lower(DiecastModel.brand) == brand.strip().lower())
+    if scale and scale.strip():
+        stmt = stmt.where(func.lower(DiecastModel.scale) == scale.strip().lower())
+    if series and series.strip():
+        stmt = stmt.where(func.lower(DiecastModel.series) == series.strip().lower())
+
+    stmt = (
+        stmt.order_by(CollectionItem.added_at.desc(), CollectionItem.id.desc())
+        .limit(limit)
+        .offset(offset)
+    )
+    return [(row[0], row[1]) for row in db.execute(stmt).all()]
