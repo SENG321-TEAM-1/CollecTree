@@ -45,6 +45,29 @@ def get_rate(db: Session, day: date) -> ExchangeRate | None:
     return db.get(ExchangeRate, day)
 
 
+def latest_prices(db: Session, model_ids: Iterable[int]) -> dict[int, Decimal]:
+    """Return the most recent TRY market price for each requested model id."""
+    ids = list(set(model_ids))
+    if not ids:
+        return {}
+
+    stmt = (
+        select(PriceSnapshot.model_id, PriceSnapshot.price_try)
+        .where(PriceSnapshot.model_id.in_(ids))
+        .order_by(PriceSnapshot.model_id.asc(), PriceSnapshot.price_date.desc())
+    )
+    prices: dict[int, Decimal] = {}
+    for model_id, price_try in db.execute(stmt):
+        if model_id not in prices:
+            prices[model_id] = price_try
+    return prices
+
+
+def latest_price(db: Session, model_id: int) -> Decimal | None:
+    """Return the most recent TRY market price of one model, or None if unavailable."""
+    return latest_prices(db, [model_id]).get(model_id)
+
+
 def rate_for_day(db: Session, day: date, rates: RateProvider) -> ExchangeRate | None:
     """The USD to TRY rate to use on `day`, stored once per day (ADR-003, decision 2).
 
