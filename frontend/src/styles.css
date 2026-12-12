@@ -672,3 +672,40 @@ a:hover {
   border: 1px solid var(--notice-border);
   color: var(--notice-text);
 }
+
+/* US-07 (#67): remove action on the collection page */
+.btn-danger {
+  background: #dc2626;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-danger-outline {
+  background: transparent;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.btn-danger-outline:hover {
+  background: #fef2f2;
+}
+
+.confirm-box {
+  margin-top: 0.85rem;
+  padding: 0.75rem;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  background: #fef2f2;
+}
+
+.confirm-box p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.card .alert {
+  margin-top: 0.75rem;
+}
