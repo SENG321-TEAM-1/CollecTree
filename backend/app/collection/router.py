@@ -1,6 +1,6 @@
 """HTTP layer of the collection module."""
 
-from fastapi import APIRouter, Depends, Path, Query
+from fastapi import APIRouter, Depends, Path, Query, Response
 from sqlalchemy.orm import Session
 
 from app.auth import service as auth_service
@@ -163,3 +163,30 @@ def update_item(
         open_for_trade=body.openForTrade,
     )
     return _owner_view(db, item, model, user.username)
+
+
+@router.delete(
+    "/items/{itemId}",
+    status_code=204,
+    operation_id="deleteItem",
+    summary="Remove an item from my collection",
+)
+def delete_item(
+    item_id: int = Path(alias="itemId"),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> Response:
+    item = service.get_owned_item_for_update(db, item_id=item_id, owner_id=user.id)
+
+    # BR-05: an item in a pending offer cannot be removed. The item row is locked above, so
+    # no offer can be created between this check and the removal.
+    if offers.is_in_pending_offer(db, item.id):
+        raise ProblemError(
+            409,
+            code="ITEM_IN_PENDING_OFFER",
+            title="Item is in a pending offer",
+            detail="This item is part of a pending offer, so it cannot be removed.",
+        )
+
+    service.remove_item(db, item)
+    return Response(status_code=204)

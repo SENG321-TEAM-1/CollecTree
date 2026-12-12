@@ -1,6 +1,6 @@
 """Business logic of the collection module."""
 
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
 from sqlalchemy import func, select
@@ -128,3 +128,13 @@ def list_items(
         .offset(offset)
     )
     return [(row[0], row[1]) for row in db.execute(stmt).all()]
+
+
+def remove_item(db: Session, item: CollectionItem) -> None:
+    """Remove an item from its owner's collection (US-07).
+
+    The row stays with `removed_at` set (soft delete), so the portfolio history and the
+    offers that point to the item stay readable (domain model, section 4).
+    """
+    item.removed_at = datetime.now(UTC)
+    db.flush()
