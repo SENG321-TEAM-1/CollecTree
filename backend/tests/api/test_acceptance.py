@@ -6,13 +6,17 @@ from decimal import Decimal
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.auth.models import User
 from app.catalog.models import DiecastModel
+from app.collection.models import CollectionItem
 from app.core.security import create_access_token
 from app.pricing import portfolio
+from app.pricing.job import run_price_job
 from app.pricing.models import PriceSnapshot
+from app.pricing.providers import PriceQuote, Rate
+from app.pricing.providers.fixed import MockPriceProvider, MockRateProvider
 
 pytestmark = pytest.mark.api
 
@@ -209,3 +213,80 @@ def test_us06_a_wrong_or_expired_token_returns_401(
 
     assert response.status_code == 401
     assert response.headers["content-type"].startswith("application/problem+json")
+
+
+# Tests that need #173 (collection list), #60 (remove item), and #155 (daily price job)
+
+
+def test_us02_an_added_item_is_listed_in_the_collection(
+    client: TestClient, user: User, auth_headers: dict[str, str], models: dict[str, int]
+) -> None:
+    item = _add(client, auth_headers, models["skyline"], 450)
+
+    response = client.get(f"/api/v1/users/{user.username}/items", headers=auth_headers)
+
+    assert response.status_code == 200
+    assert [listed["id"] for listed in response.json()] == [item["id"]]
+
+
+def test_us07_a_removed_item_leaves_the_list_and_the_totals(
+    client: TestClient, user: User, auth_headers: dict[str, str], models: dict[str, int]
+) -> None:
+    kept = _add(client, auth_headers, models["skyline"], 450)
+    removed = _add(client, auth_headers, models["enzo"], 4200)
+
+    assert client.delete(f"/api/v1/items/{removed['id']}", headers=auth_headers).status_code == 204
+
+    listed = client.get(f"/api/v1/users/{user.username}/items", headers=auth_headers).json()
+    assert [item["id"] for item in listed] == [kept["id"]]
+    assert _portfolio(client, auth_headers)["totalPurchasePrice"] == 450.0
+
+
+def test_us07_a_removed_item_stays_in_the_past_of_the_chart(
+    client: TestClient,
+    auth_headers: dict[str, str],
+    models: dict[str, int],
+    db_session: Session,
+) -> None:
+    item = _add(client, auth_headers, models["enzo"], 4200)
+    # The item was added three days ago, so the chart has points from before the removal.
+    db_session.get(CollectionItem, item["id"]).added_at = datetime.now(UTC) - timedelta(days=3)
+    db_session.commit()
+
+    assert client.delete(f"/api/v1/items/{item['id']}", headers=auth_headers).status_code == 204
+
+    today = portfolio.today()
+    points = client.get(
+        "/api/v1/me/portfolio/history",
+        headers=auth_headers,
+        params={"from": (today - timedelta(days=2)).isoformat(), "to": today.isoformat()},
+    ).json()
+    assert [point["totalPurchasePrice"] for point in points] == [4200.0, 4200.0, 0.0]
+
+
+def test_us08_a_model_owned_by_many_users_is_priced_once(
+    client: TestClient,
+    auth_headers: dict[str, str],
+    models: dict[str, int],
+    db_session: Session,
+    price_provider: MockPriceProvider,
+) -> None:
+    _add(client, auth_headers, models["skyline"], 450)
+    other = User(username="other", email="other@example.com", password_hash="x")
+    db_session.add(other)
+    db_session.commit()
+    _add(
+        client, {"Authorization": f"Bearer {create_access_token(other.id)}"}, models["skyline"], 500
+    )
+    price_provider.prices["r34"] = PriceQuote(Decimal("700.00"), "TRY", "seed")
+
+    run_price_job(
+        sessionmaker(bind=db_session.get_bind()),
+        price_provider,
+        MockRateProvider(Rate(portfolio.today(), Decimal("40"))),
+        portfolio.today(),
+    )
+
+    assert price_provider.calls.count("r34") == 1
+    assert sorted(price_provider.calls) == ["datsun", "enzo", "r34"]
+    assert _portfolio(client, auth_headers)["totalCurrentValue"] == 700.0
