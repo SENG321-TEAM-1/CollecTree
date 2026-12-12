@@ -17,6 +17,7 @@ from app.auth.models import User  # noqa: E402
 from app.core.db import Base, get_db  # noqa: E402
 from app.core.security import create_access_token, hash_password  # noqa: E402
 from app.main import create_app  # noqa: E402
+from app.pricing.providers.fixed import MockPriceProvider  # noqa: E402
 
 
 @pytest.fixture
@@ -59,3 +60,9 @@ def user(db_session: Session) -> User:
 def auth_headers(user: User) -> dict[str, str]:
     """The Authorization header of `user`, for endpoints that need a login."""
     return {"Authorization": f"Bearer {create_access_token(user.id)}"}
+
+
+@pytest.fixture
+def price_provider() -> MockPriceProvider:
+    """A mock price source with no prices; each test adds the quotes it needs."""
+    return MockPriceProvider()
