@@ -11,6 +11,8 @@ from sqlalchemy.pool import StaticPool
 
 # Give the tests a JWT secret of a safe length unless one is already set.
 os.environ.setdefault("JWT_SECRET", "test-secret-that-is-long-enough-for-hs256")
+# Tests never start the daily price job in the background.
+os.environ.setdefault("PRICE_JOB_ENABLED", "false")
 
 import app.models  # noqa: E402, F401  (registers every table)
 from app.auth.models import User  # noqa: E402

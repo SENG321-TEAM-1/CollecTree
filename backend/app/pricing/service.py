@@ -41,6 +41,10 @@ def save_seed_prices(db: Session, prices: Iterable[SeedPrice]) -> int:
     return len(rows)
 
 
+def get_rate(db: Session, day: date) -> ExchangeRate | None:
+    return db.get(ExchangeRate, day)
+
+
 def latest_prices(db: Session, model_ids: Iterable[int]) -> dict[int, Decimal]:
     """Return the most recent TRY market price for each requested model id."""
     ids = list(set(model_ids))
@@ -147,3 +151,14 @@ def update_model_price(
     db.add(snapshot)
     db.flush()
     return snapshot
+
+
+def price_history(db: Session, model_id: int) -> list[PriceSnapshot]:
+    """Every daily price of a model, oldest first."""
+    return list(
+        db.scalars(
+            select(PriceSnapshot)
+            .where(PriceSnapshot.model_id == model_id)
+            .order_by(PriceSnapshot.price_date)
+        )
+    )
