@@ -1,9 +1,9 @@
 """Business rules of the offers module that other modules use.
 
-The collection service calls these checks before it removes an item (BR-05) or
-closes it for trade (BR-18). Until the offers of US-09 exist, there are no
-`PENDING` offers, so both checks return `False`; the rules are still enforced
-and tested (Sprint 3 planning decision).
+The collection router calls these checks, after it locks the item row, before it removes
+an item (BR-05) or closes it for trade (BR-18) (C4 model, dependency rule 4). Until the
+offers of US-09 exist, there are no `PENDING` offers, so both checks return `False`; the
+rules are still enforced and tested (Sprint 3 planning decision).
 """
 
 from sqlalchemy import exists, select

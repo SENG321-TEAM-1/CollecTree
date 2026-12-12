@@ -3,12 +3,24 @@
 from datetime import date
 from decimal import Decimal
 
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.catalog import service as catalog
 from app.catalog.models import DiecastModel
 from app.collection.models import CollectionItem
 from app.core.errors import ProblemError
+
+
+def items_for_portfolio(db: Session, owner_id: int) -> list[CollectionItem]:
+    """Every item the owner has had, removed ones included, for the portfolio (BR-14)."""
+    return list(
+        db.scalars(
+            select(CollectionItem)
+            .where(CollectionItem.owner_id == owner_id)
+            .order_by(CollectionItem.id)
+        )
+    )
 
 
 def add_item(
@@ -40,3 +52,79 @@ def add_item(
     db.commit()
     db.refresh(item)
     return item, model
+
+
+def get_owned_item_for_update(db: Session, *, item_id: int, owner_id: int) -> CollectionItem:
+    """Lock an item of the collection for a change by its owner (US-10).
+
+    The row lock keeps the pending-offer check of the router valid until the change is
+    saved (C4 model, dependency rule 4). A removed item counts as missing.
+    """
+    item = db.scalar(
+        select(CollectionItem)
+        .where(CollectionItem.id == item_id, CollectionItem.removed_at.is_(None))
+        .with_for_update()
+    )
+    if item is None:
+        raise ProblemError(404, code="ITEM_NOT_FOUND", detail="This item does not exist.")
+    if item.owner_id != owner_id:
+        raise ProblemError(
+            403, code="NOT_ITEM_OWNER", detail="Only the owner can change this item."
+        )
+    return item
+
+
+def update_item(
+    db: Session,
+    item: CollectionItem,
+    *,
+    purchase_price: Decimal | None = None,
+    purchase_date: date | None = None,
+    open_for_trade: bool | None = None,
+) -> tuple[CollectionItem, DiecastModel]:
+    """Change only the given fields of an item; the model never changes (BR-19)."""
+    if purchase_price is not None:
+        item.purchase_price = purchase_price
+    if purchase_date is not None:
+        item.purchase_date = purchase_date
+    if open_for_trade is not None:
+        item.open_for_trade = open_for_trade
+    db.flush()
+    model = catalog.get_model(db, item.model_id)
+    assert model is not None  # the foreign key guarantees the model
+    return item, model
+
+
+def list_items(
+    db: Session,
+    owner_id: int,
+    *,
+    brand: str | None = None,
+    scale: str | None = None,
+    series: str | None = None,
+    limit: int = 20,
+    offset: int = 0,
+) -> list[tuple[CollectionItem, DiecastModel]]:
+    """List active (not removed) items of an owner, newest first, with optional model filters."""
+    stmt = (
+        select(CollectionItem, DiecastModel)
+        .join(DiecastModel, CollectionItem.model_id == DiecastModel.id)
+        .where(
+            CollectionItem.owner_id == owner_id,
+            CollectionItem.removed_at.is_(None),
+        )
+    )
+
+    if brand and brand.strip():
+        stmt = stmt.where(func.lower(DiecastModel.brand) == brand.strip().lower())
+    if scale and scale.strip():
+        stmt = stmt.where(func.lower(DiecastModel.scale) == scale.strip().lower())
+    if series and series.strip():
+        stmt = stmt.where(func.lower(DiecastModel.series) == series.strip().lower())
+
+    stmt = (
+        stmt.order_by(CollectionItem.added_at.desc(), CollectionItem.id.desc())
+        .limit(limit)
+        .offset(offset)
+    )
+    return [(row[0], row[1]) for row in db.execute(stmt).all()]
