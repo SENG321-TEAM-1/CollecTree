@@ -87,4 +87,3 @@ def test_authenticate_raises_the_same_401_for_any_wrong_credentials(
 
     assert error.value.status == 401
     assert error.value.code == "INVALID_CREDENTIALS"
-
