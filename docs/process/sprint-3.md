@@ -136,6 +136,12 @@ Every member posts a written stand-up in the team chat by 21:00. The Scrum Maste
 | 2026-12-10 | Elif | No activity on GitHub | Implement the portfolio endpoints (#70) | Waiting for #155 |
 | 2026-12-10 | Feyza | No activity on GitHub | Implement the delete item endpoint (#60) | None |
 | 2026-12-10 | Çağrı | No activity on GitHub | Merge the login page (#166); implement the login endpoints (#57) | None |
+| 2026-12-11 | Berke | Merged the price provider adapter (#154) and the update item endpoint (#172); approved the portfolio endpoints (#174) and the collection list endpoint (#173); moved #155 onto `develop` after #174; asked for changes in #171; closed #151 because the edit screen already works with the real backend | Merge #155 after the test review; review the pull requests before the feature freeze | Waiting for the test review of #155 |
+| 2026-12-11 | Ata | Applied the review of the collection list endpoint (#173) and merged it; approved #155 | Review the pull requests before the feature freeze | None |
+| 2026-12-11 | Elif | Opened and merged the portfolio endpoints (#174) | Check the portfolio page against the real backend | None |
+| 2026-12-11 | Feyza | Prepared the stand-ups of 6 to 10 December on a new branch | Implement the delete item endpoint (#60) and the remove action of the collection page (#67) | None |
+| 2026-12-11 | Kemal | No activity on GitHub | Restore the backend README in #171 and add the price provider fixture | None |
+| 2026-12-11 | Çağrı | No activity on GitHub | Merge the login page (#166); implement the login endpoints (#57) | None |
 
 ## 4 Impediment Log
 
@@ -143,5 +149,5 @@ Every member posts a written stand-up in the team chat by 21:00. The Scrum Maste
 |---|---|---|---|---|---|
 | I-1 | 2026-12-03 | The Docker Compose setup (#144) and the CI pipeline (#145), planned for 2 December, have not started on GitHub; every pull request depends on the CI pipeline | Çağrı | Berke asked Çağrı to push both branches on 3 December; both were merged on 4 December (#164, #165) and the CI checks became required on `develop` and `main` | Closed |
 | I-2 | 2026-12-04 | The database schema (#149) waited for the review of the backend tests from 3 December; #153, #154, #155, and #162 depended on it | Kemal | Berke asked Kemal to review #149 on 4 December; Kemal approved it on 5 December and #149 was merged on 6 December | Closed |
-| I-3 | 2026-12-06 | The collection list endpoint (`listUserItems`) was planned in #62 (US-04), which is outside the Sprint 3 MVP, but the collection page, the edit screen, and the portfolio table of the MVP need it | Ata | Elif moved it out of #62 into the new task #169 on 6 December; Ata opened the endpoint (#173) on 10 December | Open |
-| I-4 | 2026-12-10 | The login page (#166) has been approved since 4 December but is not merged, and the login endpoints (#57) have not started; the MVP journey needs login | Çağrı | Berke asked Çağrı to merge #166 and start #57; the tested code of #57 is ready for him | Open |
+| I-3 | 2026-12-06 | The collection list endpoint (`listUserItems`) was planned in #62 (US-04), which is outside the Sprint 3 MVP, but the collection page, the edit screen, and the portfolio table of the MVP need it | Ata | Elif moved it out of #62 into the new task #169 on 6 December; Ata opened the endpoint (#173) on 10 December and merged it on 11 December | Closed |
+| I-4 | 2026-12-10 | The login page (#166) has been approved since 4 December but is not merged, and the login endpoints (#57) have not started; the MVP journey needs login | Çağrı | Berke asked Çağrı to merge #166 and start #57 and prepared the tested code of #57; Çağrı merged #166 and the login endpoints (#176) on 12 December | Closed |
