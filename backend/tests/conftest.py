@@ -1,8 +1,4 @@
-"""Shared test fixtures.
-
-This is the minimal setup of the backend skeleton (#141). The full test infrastructure
-(a PostgreSQL test database, user and token fixtures, the mock price provider) comes with #146.
-"""
+"""Shared test fixtures."""
 
 import os
 from collections.abc import Iterator
@@ -17,14 +13,16 @@ from sqlalchemy.pool import StaticPool
 os.environ.setdefault("JWT_SECRET", "test-secret-that-is-long-enough-for-hs256")
 
 import app.models  # noqa: E402, F401  (registers every table)
+from app.auth.models import User  # noqa: E402
 from app.core.db import Base, get_db  # noqa: E402
+from app.core.security import create_access_token, hash_password  # noqa: E402
 from app.main import create_app  # noqa: E402
+from app.pricing.providers.fixed import MockPriceProvider  # noqa: E402
 
 
 @pytest.fixture
 def db_session() -> Iterator[Session]:
-    """An in-memory SQLite database with every table, enough for tests that do not need
-    PostgreSQL features."""
+    """An in-memory SQLite session, enough for tests that do not need PostgreSQL features."""
     engine = create_engine(
         "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
     )
@@ -43,3 +41,28 @@ def client(db_session: Session) -> Iterator[TestClient]:
     app.dependency_overrides[get_db] = lambda: db_session
     with TestClient(app, raise_server_exceptions=False) as test_client:
         yield test_client
+
+
+@pytest.fixture
+def user(db_session: Session) -> User:
+    """A registered user with the password "password123"."""
+    user = User(
+        username="collector",
+        email="collector@example.com",
+        password_hash=hash_password("password123"),
+    )
+    db_session.add(user)
+    db_session.flush()
+    return user
+
+
+@pytest.fixture
+def auth_headers(user: User) -> dict[str, str]:
+    """The Authorization header of `user`, for endpoints that need a login."""
+    return {"Authorization": f"Bearer {create_access_token(user.id)}"}
+
+
+@pytest.fixture
+def price_provider() -> MockPriceProvider:
+    """A mock price source with no prices; each test adds the quotes it needs."""
+    return MockPriceProvider()

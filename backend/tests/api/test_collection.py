@@ -1,7 +1,8 @@
 """API tests for POST /api/v1/items (addItem, #74)."""
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from decimal import Decimal
+from zoneinfo import ZoneInfo
 
 import pytest
 from fastapi.testclient import TestClient
@@ -100,7 +101,7 @@ def test_add_item_rejects_negative_price_and_future_date_400(auth_setup: dict[st
     client: TestClient = auth_setup["client"]  # type: ignore[assignment]
     token: str = auth_setup["token"]  # type: ignore[assignment]
     model_id: int = auth_setup["model_id"]  # type: ignore[assignment]
-    tomorrow = (date.today() + timedelta(days=1)).isoformat()
+    tomorrow = (datetime.now(ZoneInfo("Europe/Istanbul")).date() + timedelta(days=1)).isoformat()
 
     neg = client.post(
         "/api/v1/items",
