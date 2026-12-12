@@ -4,6 +4,54 @@
 [![Validate OpenAPI](https://github.com/SENG321-TEAM-1/CollecTree/actions/workflows/validate-openapi.yml/badge.svg?branch=develop)](https://github.com/SENG321-TEAM-1/CollecTree/actions/workflows/validate-openapi.yml)
 [![Check docs](https://github.com/SENG321-TEAM-1/CollecTree/actions/workflows/check-docs.yml/badge.svg?branch=develop)](https://github.com/SENG321-TEAM-1/CollecTree/actions/workflows/check-docs.yml)
 
+## Run CollecTree
+
+### With Docker (recommended)
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) (with Docker Compose v2) and Git.
+
+```bash
+git clone https://github.com/SENG321-TEAM-1/CollecTree.git
+cd CollecTree
+cp .env.example .env
+docker compose up --build
+```
+
+Then open:
+
+| What | Address |
+|---|---|
+| The app | http://localhost:8080 |
+| The API | http://localhost:8080/api/v1 (health check: http://localhost:8080/api/v1/health) |
+
+The first start takes a few minutes. The backend creates the database tables and loads the catalogue seed (`data/seed/catalog.csv`) by itself; a later start keeps the data and skips the seed.
+
+| Task | Command |
+|---|---|
+| Stop the system | `Ctrl + C`, or `docker compose down` |
+| Start it again in the background | `docker compose up -d` |
+| See the logs of the backend | `docker compose logs -f backend` |
+| Delete all data and start empty | `docker compose down -v` |
+
+**The `.env` file** holds the database password, the JWT secret, and the price provider. The values of `.env.example` are enough to try the system on your computer. For any other use, set a long random `JWT_SECRET` and a new `POSTGRES_PASSWORD` (change the password in `DATABASE_URL` too). Never commit `.env`.
+
+### Without Docker (for development)
+
+- Backend: [`backend/README.md`](backend/README.md)
+- Frontend: [`frontend/README.md`](frontend/README.md)
+
+### Checks on every pull request
+
+A pull request to `develop` or `main` can be merged only when these checks pass ([`.github/workflows/`](.github/workflows/)):
+
+| Check | What it does |
+|---|---|
+| `backend-tests` | `ruff` lint and format, `pytest` with PostgreSQL 16, fails below 50% coverage |
+| `frontend-build` | ESLint and the production build |
+| `docker-smoke` | Starts the system with Docker Compose and waits for the health check |
+| `validate-openapi` | Validates `api/openapi.yaml` |
+| `render-mermaid` | Renders every Mermaid diagram of the documents |
+
 ## Git-Flow & Branching Rules
 As part of our CI/CD and DevOps infrastructure, we have established the following Git-Flow rules:
 * **`main` branch:** Protected branch. Direct commits are blocked. This branch is strictly for tested, working releases.
