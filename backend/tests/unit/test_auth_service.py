@@ -65,3 +65,26 @@ def test_database_constraint_is_the_last_safeguard(
 
     assert (error.value.status, error.value.code) == (409, "ACCOUNT_EXISTS")
     assert db.query(User).count() == 1
+
+
+def test_authenticate_returns_the_user_for_the_right_password(db: Session) -> None:
+    user = service.register(db, "cagri", "cagri@example.com", "s3cret-pass")
+
+    assert service.authenticate(db, "CAGRI@example.com", "s3cret-pass") is user
+
+
+@pytest.mark.parametrize(
+    ("email", "password"),
+    [("cagri@example.com", "wrong-pass"), ("nobody@example.com", "s3cret-pass")],
+)
+def test_authenticate_raises_the_same_401_for_any_wrong_credentials(
+    db: Session, email: str, password: str
+) -> None:
+    service.register(db, "cagri", "cagri@example.com", "s3cret-pass")
+
+    with pytest.raises(ProblemError) as error:
+        service.authenticate(db, email, password)
+
+    assert error.value.status == 401
+    assert error.value.code == "INVALID_CREDENTIALS"
+
