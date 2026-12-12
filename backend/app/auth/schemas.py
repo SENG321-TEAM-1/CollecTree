@@ -23,3 +23,15 @@ class RegisterRequest(BaseModel):
 
 class Token(BaseModel):
     accessToken: str  # noqa: N815 (name from the API contract)
+
+
+class LoginRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: EmailStr
+    password: str = Field(min_length=1)
+
+
+class UserOut(BaseModel):
+    id: int
+    username: str

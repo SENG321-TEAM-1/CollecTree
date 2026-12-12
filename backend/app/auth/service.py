@@ -1,12 +1,14 @@
 """Business logic of the auth module: accounts, passwords and login tokens."""
 
+from functools import cache
+
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.auth.models import User
 from app.core.errors import ProblemError
-from app.core.security import hash_password
+from app.core.security import hash_password, verify_password
 
 
 def _ensure_free(db: Session, username: str, email: str) -> None:
@@ -45,3 +47,25 @@ def register(db: Session, username: str, email: str, password: str) -> User:
             409, code="ACCOUNT_EXISTS", detail="This username or email is already used."
         ) from exc
     return user
+
+
+@cache
+def _dummy_hash() -> str:
+    """A bcrypt hash that matches no real password, made once on the first login."""
+    return hash_password("no-account-has-this-password")
+
+
+def authenticate(db: Session, email: str, password: str) -> User:
+    """Return the user with this email and password, or raise 401 (US-06).
+
+    The error does not say whether the email or the password was wrong. An unknown email
+    still checks a bcrypt hash, so it takes as long as a wrong password.
+    """
+    user = db.scalar(select(User).where(func.lower(User.email) == email.lower()))
+    if user is None:
+        verify_password(password, _dummy_hash())
+    elif verify_password(password, user.password_hash):
+        return user
+    raise ProblemError(
+        401, code="INVALID_CREDENTIALS", detail="The email or password is incorrect."
+    )
