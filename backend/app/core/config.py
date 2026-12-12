@@ -4,6 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # backend/app/core/config.py -> repository root
@@ -24,6 +25,11 @@ class Settings(BaseSettings):
     ebay_client_secret: str = ""
 
     tcmb_rates_url: str = "https://www.tcmb.gov.tr/kurlar/today.xml"
+
+    # The daily price job runs after TCMB publishes the rate of the day (in the afternoon).
+    price_job_enabled: bool = True
+    price_job_hour: int = Field(default=16, ge=0, le=23)
+    price_job_timezone: str = "Europe/Istanbul"
 
     seed_catalog_path: str = str(_REPO_ROOT / "data" / "seed" / "catalog.csv")
 

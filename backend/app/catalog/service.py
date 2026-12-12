@@ -71,3 +71,11 @@ def search_models(
         .offset(offset)
     )
     return list(db.scalars(stmt))
+
+
+def list_search_keywords(db: Session) -> list[tuple[int, str]]:
+    """(id, search_keyword) of every catalogue model, for the daily price job."""
+    rows = db.execute(
+        select(DiecastModel.id, DiecastModel.search_keyword).order_by(DiecastModel.id)
+    )
+    return [(row.id, row.search_keyword) for row in rows]
