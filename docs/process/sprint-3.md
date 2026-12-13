@@ -148,6 +148,12 @@ Every member posts a written stand-up in the team chat by 21:00. The Scrum Maste
 | 2026-12-12 | Kemal | Approved the tests of #155; merged the backend test infrastructure (#171); opened and merged the acceptance tests of the Sprint 3 stories (#181), which closed the test tasks #77, #79, #80, #81, #82, #83, and #152 | Report the test coverage of the release commit | None |
 | 2026-12-12 | Elif | Approved #155; closed US-03 (#6) and US-10 (#107) after their acceptance tests passed | Review the Sprint 3 release | None |
 | 2026-12-12 | Ata | Approved the login endpoints (#176); closed US-02 (#5) after its acceptance tests passed | Review the Sprint 3 release | None |
+| 2026-12-13 | Berke | Approved the stand-ups of 11 and 12 December (#182, #183); opened the Sprint 3 review, retrospective, RACI, and contributions (#184) and merged it after the review | Open the release pull request and publish `v0.3.0-sprint3`; record the demo video on the release commit; prepare the submission | None |
+| 2026-12-13 | Feyza | Merged the stand-ups of 11 December (#182); opened and merged the stand-ups of 12 December (#183) | Close the process records task (#147) with the stand-ups of 13 December | None |
+| 2026-12-13 | Elif | Approved the Sprint 3 review and retrospective (#184) | Plan US-04, US-05, and US-09 for the final release | None |
+| 2026-12-13 | Çağrı | Closed US-06 (#21) after its acceptance tests passed | Plan the SonarQube analysis for the final release | None |
+| 2026-12-13 | Kemal | No activity on GitHub | Plan the integration and end-to-end test report for the final release | None |
+| 2026-12-13 | Ata | No activity on GitHub | Review the Sprint 3 release | None |
 
 ## 4 Impediment Log
 
