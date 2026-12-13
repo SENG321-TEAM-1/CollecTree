@@ -142,6 +142,12 @@ Every member posts a written stand-up in the team chat by 21:00. The Scrum Maste
 | 2026-12-11 | Feyza | Prepared the stand-ups of 6 to 10 December on a new branch | Implement the delete item endpoint (#60) and the remove action of the collection page (#67) | None |
 | 2026-12-11 | Kemal | No activity on GitHub | Restore the backend README in #171 and add the price provider fixture | None |
 | 2026-12-11 | Çağrı | No activity on GitHub | Merge the login page (#166); implement the login endpoints (#57) | None |
+| 2026-12-12 | Berke | Approved the login endpoints (#176), the Docker run guide (#178), the stand-ups of 6 to 10 December (#175), the delete item endpoint (#179), the remove action (#180), the test infrastructure (#171), and the acceptance tests (#181); merged the daily price job and the price history endpoint (#155); closed US-01 (#4) and US-08 (#23) after their acceptance tests passed | Open the Sprint 3 release pull request; record the demo video on the release commit | None |
+| 2026-12-12 | Çağrı | Merged the login page (#166); opened and merged the login and current user endpoints (#176); opened #177 and merged the guide for running CollecTree with Docker (#178) | Close US-06 (#21) | None |
+| 2026-12-12 | Feyza | Opened and merged the stand-ups of 6 to 10 December (#175); opened and merged the delete item endpoint (#179) and the remove action of the collection page (#180); closed US-07 (#22); opened the stand-ups of 11 December (#182) | Merge the stand-ups of 11 December (#182); add the stand-ups of 12 December | None |
+| 2026-12-12 | Kemal | Approved the tests of #155; merged the backend test infrastructure (#171); opened and merged the acceptance tests of the Sprint 3 stories (#181), which closed the test tasks #77, #79, #80, #81, #82, #83, and #152 | Report the test coverage of the release commit | None |
+| 2026-12-12 | Elif | Approved #155; closed US-03 (#6) and US-10 (#107) after their acceptance tests passed | Review the Sprint 3 release | None |
+| 2026-12-12 | Ata | Approved the login endpoints (#176); closed US-02 (#5) after its acceptance tests passed | Review the Sprint 3 release | None |
 
 ## 4 Impediment Log
 
