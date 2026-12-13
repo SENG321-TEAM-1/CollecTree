@@ -123,6 +123,55 @@ The ADR-003 tests use saved listing titles and prices, not live eBay calls.
 
 ---
 
+
+### 5.2 Sprint 3 acceptance criteria and their tests
+
+Each acceptance criterion of the Sprint 3 stories has at least one test (#77, #79, #80, #81, #82, #83, #152). File names are under `backend/tests/`. Criteria about the screens are checked by hand on the release commit (manual end-to-end test, 13 December).
+
+| Story | Acceptance criterion | Test |
+|---|---|---|
+| US-01 | Unique username (3–30), valid email, password of at least 8 characters; otherwise `400` | `api/test_register.py::test_invalid_or_missing_field_returns_400`, `::test_longest_allowed_values_are_accepted` |
+| US-01 | Taken email or username returns `409` | `api/test_register.py::test_taken_username_or_email_returns_409`, `unit/test_auth_service.py::test_username_check_ignores_case` |
+| US-01 | Successful registration returns `201`; the user is taken to the dashboard | `api/test_register.py::test_valid_registration_returns_201_and_a_token_for_the_new_user`; redirect: manual |
+| US-01 | Passwords are never stored or shown in plain text | `api/test_register.py::test_password_is_stored_only_as_a_hash`, `unit/test_auth_service.py::test_register_creates_the_user_with_a_hashed_password` |
+| US-06 | The user logs in with email and password (`200`) | `api/test_login.py::test_correct_credentials_return_200_and_a_token`, `::test_the_email_is_matched_ignoring_case` |
+| US-06 | A wrong email or password gives the same `401` | `api/test_login.py::test_wrong_credentials_return_the_same_401` |
+| US-06 | Pages that need a login return `401` without a valid token | `api/test_login.py::test_me_without_a_valid_token_returns_401`, `api/test_acceptance.py::test_us06_a_wrong_or_expired_token_returns_401` |
+| US-06 | The session survives a refresh until logout; logout closes protected pages | Manual (the token is kept in the browser) |
+| US-02 | Search the catalogue by name and filter by brand, scale, and series | `api/test_catalog.py::test_search_models_filters_by_query_and_brand`, `api/test_acceptance.py::test_us02_the_catalogue_is_filtered_by_scale_and_series` |
+| US-02 | Price and date are required; a negative price or a future date returns `400` | `api/test_collection.py::test_add_item_rejects_negative_price_and_future_date_400`, `api/test_acceptance.py::test_us02_price_and_date_are_required_and_the_market_value_is_not_entered` |
+| US-02 | An unknown model returns `404` | `api/test_collection.py::test_add_item_unknown_model_returns_404` |
+| US-02 | The user does not enter a market value; the system fills it | `api/test_acceptance.py::test_us02_the_market_value_is_filled_by_the_system` |
+| US-02 | The item can be marked "open for trade"; after saving (`201`) it is listed in the collection | `api/test_collection.py::test_add_item_returns_201`, `api/test_acceptance.py::test_us02_an_added_item_is_listed_in_the_collection` |
+| US-02 | Only logged-in users can add items (`401`) | `api/test_collection.py::test_add_item_requires_token_401` |
+| US-07 | Only the owner can remove an item (`403`); an unknown item returns `404` | `api/test_remove_item.py::test_another_users_item_returns_403`, `::test_an_unknown_item_returns_404` |
+| US-07 | The system asks for confirmation | Manual (collection page, #67) |
+| US-07 | An item in a pending offer cannot be removed (`409`, BR-05) | `api/test_remove_item.py::test_the_target_of_a_pending_offer_returns_409`, `::test_an_item_offered_in_a_pending_offer_returns_409` |
+| US-07 | After removal (`204`) the item is not listed and the totals change | `api/test_remove_item.py::test_the_owner_removes_an_item`, `api/test_acceptance.py::test_us07_a_removed_item_leaves_the_list_and_the_totals` |
+| US-07 | Only logged-in users can remove items (`401`) | `api/test_remove_item.py::test_no_token_returns_401` |
+| US-07 | A removed item stays in the past points of the chart (soft delete) | `api/test_acceptance.py::test_us07_a_removed_item_stays_in_the_past_of_the_chart` |
+| US-08 | A daily job gets the price of each model from the source | `unit/test_price_job.py::test_each_model_is_priced_and_failures_do_not_stop_the_job`, `::test_scheduler_runs_the_job_every_day_at_the_configured_hour` |
+| US-08 | One request per model, not per item | `api/test_acceptance.py::test_us08_a_model_owned_by_many_users_is_priced_once` |
+| US-08 | USD prices are converted to TRY with the daily rate | `unit/test_pricing_service.py::test_usd_price_is_converted_to_try_with_the_daily_rate` |
+| US-08 | Each price keeps its date, source, and collection time | `unit/test_pricing_service.py::test_usd_price_is_converted_to_try_with_the_daily_rate`, `::test_try_price_is_stored_without_usd_and_rate` |
+| US-08 | No answer or no price keeps the last price and the job goes on | `unit/test_pricing_service.py::test_last_price_is_kept_when_there_is_no_new_price`, `unit/test_price_job.py::test_unexpected_error_of_one_model_is_counted_and_the_job_goes_on` |
+| US-08 | No exchange rate: the last rate is used and marked as old | `unit/test_pricing_service.py::test_unreachable_bank_reuses_the_last_stored_rate_as_stale`, `::test_weekend_reuses_the_last_published_rate_as_stale` |
+| US-08 | Anyone sees the price history, oldest first (`200`); an unknown model returns `404` | `api/test_price_history.py::test_history_is_in_try_from_oldest_to_newest`, `::test_history_needs_no_token`, `::test_unknown_model_returns_404` |
+| US-08 | The price is the median of at least 5 eBay listings (ADR-003) | `unit/test_price_matching.py::test_median_of_consistent_prices`, `::test_fewer_than_five_prices_give_no_price`, `unit/test_price_providers.py::test_ebay_quote_is_the_median_of_the_matching_listings` |
+| US-08 | The price is labelled "International listing price (eBay), converted to TRY" | Manual (portfolio page) |
+| US-03 | Item count, total cost, total value, and profit or loss (`200`) in TRY | `api/test_portfolio.py::test_the_portfolio_totals_the_items_i_have_now` |
+| US-03 | A model without a price counts at its purchase price | `api/test_portfolio.py::test_the_portfolio_totals_the_items_i_have_now`, `::test_the_history_has_one_point_per_day` |
+| US-03 | One chart point per day; the user chooses the dates | `api/test_portfolio.py::test_the_history_has_one_point_per_day`, `::test_the_history_ends_today_and_covers_30_days_by_default` |
+| US-03 | An invalid date or an end before the start returns `400` | `api/test_portfolio.py::test_an_invalid_range_returns_400` |
+| US-03 | Only the owner sees the portfolio; no login returns `401` | `api/test_portfolio.py::test_only_my_own_items_count`, `::test_no_token_returns_401`, `api/test_acceptance.py::test_us03_the_portfolio_of_another_user_is_not_shown` |
+| US-03 | Totals change after an item is added or removed and after the daily price update | `api/test_acceptance.py::test_us03_adding_an_item_updates_the_totals`, `::test_us03_a_new_daily_price_updates_the_totals`, `::test_us07_a_removed_item_leaves_the_list_and_the_totals` |
+| US-10 | The owner changes only the fields sent (`200`) | `api/test_update_item.py::test_the_owner_changes_only_the_fields_sent`, `::test_the_owner_changes_every_field` |
+| US-10 | The model cannot be changed; invalid input returns `400` | `api/test_update_item.py::test_invalid_changes_return_400`, `::test_a_future_purchase_date_returns_400` |
+| US-10 | Another user's item returns `403`; an unknown or removed item returns `404` | `api/test_update_item.py::test_another_users_item_returns_403`, `::test_an_unknown_item_returns_404`, `::test_a_removed_item_returns_404` |
+| US-10 | An item with a pending offer cannot be closed for trade (`409`, BR-18) | `api/test_update_item.py::test_closing_for_trade_with_a_pending_offer_returns_409`, `::test_closing_for_trade_after_the_offer_is_answered_works` |
+| US-10 | A price or date change updates the totals | `api/test_acceptance.py::test_us10_a_price_change_updates_the_totals` |
+| US-10 | Only logged-in users can edit (`401`) | `api/test_update_item.py::test_no_token_returns_401` |
+
 ## 6. Risk Management and Defect Reporting
 
 ### 6.1 Testing Risks and Mitigations

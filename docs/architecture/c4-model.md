@@ -197,7 +197,7 @@ These rules keep the modules independent, so that each can be built and tested b
 
 ### 3.3 Daily price job
 
-1. At 06:00 Europe/Istanbul, the job asks `TcmbRateProvider` for today's USD to TRY rate. If there is no new rate (weekend or holiday), it reuses the last one and marks it as stale.
+1. At 16:00 Europe/Istanbul (after TCMB publishes the rate of the day), the job asks `TcmbRateProvider` for today's USD to TRY rate. If there is no new rate (weekend or holiday), it reuses the last one and marks it as stale.
 2. It asks `catalog` for every model and its search keyword.
 3. For each model it asks the selected `PriceProvider` for the median price, the sample size, and the p75/p25 ratio. The provider keeps only listings whose titles match the model's keyword (ADR-003).
 4. If at least 5 listings remain **and** p75/p25 is at most 2.0, it stores the price in USD and TRY with the rate date (BR-15: one row per model per day). Otherwise it keeps the last price.

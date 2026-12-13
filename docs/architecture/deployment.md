@@ -81,6 +81,7 @@ Only port **8080** of the `frontend` container is published to the host. The `ba
 | `DATABASE_URL` | `backend` | Connection string to `db` |
 | `JWT_SECRET`, `JWT_EXPIRE_MINUTES` | `backend` | Signing and lifetime of login tokens |
 | `PRICE_PROVIDER` | `backend` | `seed` (default) or `ebay` ([ADR-003](../adr/ADR-003-market-price-and-exchange-rate-source.md)) |
+| `PRICE_JOB_ENABLED`, `PRICE_JOB_HOUR`, `PRICE_JOB_TIMEZONE` | `backend` | Whether and when the daily price job runs (default: every day at 16:00 Europe/Istanbul) |
 | `EBAY_ENVIRONMENT`, `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET` | `backend` | eBay keyset; only needed when `PRICE_PROVIDER=ebay` |
 | `TCMB_RATES_URL` | `backend` | Address of the daily exchange rates |
 
