@@ -8,6 +8,154 @@ This file lists what each team member did in each sprint and links to the GitHub
 
 Changes reach `develop` through squash-merged pull requests, so each merged pull request is one commit on `develop` with the pull request author as the commit author.
 
+## Sprint 3: MVP, CI Pipeline, and Unit Tests
+
+Sprint 3 ran from 30 November to 14 December 2026. The counts below cover the work from the start of Sprint 3 until 13 December, before this update and the release pull request. Most Sprint 3 issues and pull requests are in the [Sprint 3 milestone](https://github.com/SENG321-TEAM-1/CollecTree/milestone/2).
+
+### Summary
+
+| Name | GitHub | Role | Issues opened | Commits on `develop` / `main` | Pull requests merged | Pull request approvals given |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| Elif Zahide Arat | [@elifarat](https://github.com/elifarat) | Product Owner and Requirements Engineer | 3 | 2 | 2 | 3 |
+| Feyza Sayar | [@feyzasayar001](https://github.com/feyzasayar001) | Scrum Master and Agile Process Coach | 0 | 8 | 8 | 0 |
+| Berke Akman | [@berkeakman0](https://github.com/berkeakman0) | Lead Software Architect and Technical Lead | 7 | 10 | 10 | 21 |
+| Kemal Yusuf Ateşer | [@kemalyusufateser](https://github.com/kemalyusufateser) | Quality Assurance and Test Automation Engineer | 0 | 2 | 2 | 7 |
+| Çağrı Baynal | [@CagriBaynal](https://github.com/CagriBaynal) | DevOps and CI/CD Infrastructure Engineer | 1 | 5 | 5 | 0 |
+| Ata Eren Atlı | [@atalirr](https://github.com/atalirr) | Implementation and Integration Engineer | 1 | 4 | 4 | 11 |
+
+Approvals count the pull requests of other members that the member approved. A story issue closed by its owner after the acceptance tests is listed under the work of that owner.
+
+---
+
+### Elif Zahide Arat
+
+- **Responsibilities:** MVP scope, Product Owner acceptance, and the portfolio story (RACI rows "MVP scope and Product Owner acceptance" and "Portfolio": Accountable).
+
+**Work done**
+
+- Approved the Sprint 3 MVP scope on 1 December (7 stories, 27 story points) and opened the US-10 tasks.
+- Built the portfolio dashboard cards and the valuation breakdown (`frontend/src/pages/PortfolioPage.jsx`).
+- Implemented the portfolio endpoints (`backend/app/pricing/portfolio.py`): totals, profit or loss, and the daily value history, with their API tests.
+- Checked the add item endpoints against the acceptance criteria of US-02 and corrected the price rule of [#5](https://github.com/SENG321-TEAM-1/CollecTree/issues/5).
+- Closed US-03 ([#6](https://github.com/SENG321-TEAM-1/CollecTree/issues/6)) and US-10 ([#107](https://github.com/SENG321-TEAM-1/CollecTree/issues/107)) after their acceptance tests passed.
+
+**Issues:** [#150](https://github.com/SENG321-TEAM-1/CollecTree/issues/150), [#151](https://github.com/SENG321-TEAM-1/CollecTree/issues/151), [#152](https://github.com/SENG321-TEAM-1/CollecTree/issues/152).
+
+**Pull requests:** [#168](https://github.com/SENG321-TEAM-1/CollecTree/pull/168) Build the portfolio dashboard cards and the valuation breakdown, [#174](https://github.com/SENG321-TEAM-1/CollecTree/pull/174) Implement the portfolio endpoints.
+
+**Commits:** [`e7c2da8`](https://github.com/SENG321-TEAM-1/CollecTree/commit/e7c2da88850b141c8e05c34a54bd12e46aed6f01), [`0e7d912`](https://github.com/SENG321-TEAM-1/CollecTree/commit/0e7d912be6e6a665b69042aa6d6a606a9d9bfc7a).
+
+**Reviews (approved):** [#153](https://github.com/SENG321-TEAM-1/CollecTree/pull/153), [#155](https://github.com/SENG321-TEAM-1/CollecTree/pull/155), [#162](https://github.com/SENG321-TEAM-1/CollecTree/pull/162).
+
+---
+
+### Feyza Sayar
+
+- **Responsibilities:** Sprint 3 process records, the stand-up and impediment logs, and the remove item story (RACI rows "Process records" and "Remove item": Accountable).
+
+**Work done**
+
+- Created the Sprint 3 process records (`docs/process/sprint-3.md`) and added the stand-ups of 1 to 12 December in five pull requests.
+- Implemented the delete item endpoint (`DELETE /items/{itemId}`, soft delete, blocked while an offer is pending) and the remove action of the collection page.
+- Closed US-07 ([#22](https://github.com/SENG321-TEAM-1/CollecTree/issues/22)) after its acceptance tests passed.
+
+**Issues:** none opened.
+
+**Pull requests:** [#157](https://github.com/SENG321-TEAM-1/CollecTree/pull/157) Create the Sprint 3 process records, [#163](https://github.com/SENG321-TEAM-1/CollecTree/pull/163) Add the stand-ups of 1 and 2 December, [#170](https://github.com/SENG321-TEAM-1/CollecTree/pull/170) Add the stand-ups of 3 to 5 December, [#175](https://github.com/SENG321-TEAM-1/CollecTree/pull/175) Add the stand-ups of 6 to 10 December, [#179](https://github.com/SENG321-TEAM-1/CollecTree/pull/179) Implement the delete item endpoint, [#180](https://github.com/SENG321-TEAM-1/CollecTree/pull/180) Add the remove action to the collection page, [#182](https://github.com/SENG321-TEAM-1/CollecTree/pull/182) Add the stand-ups of 11 December, [#183](https://github.com/SENG321-TEAM-1/CollecTree/pull/183) Add the stand-ups of 12 December.
+
+**Commits:** [`00e2752`](https://github.com/SENG321-TEAM-1/CollecTree/commit/00e27528affc96121b6cfd111224816087d20b37), [`ef739bb`](https://github.com/SENG321-TEAM-1/CollecTree/commit/ef739bb420b0695866308c68b76b6aee18d019aa), [`a65b12a`](https://github.com/SENG321-TEAM-1/CollecTree/commit/a65b12a99c1cbe149e1a99a44b37f7f45cd67c9c), [`17c5229`](https://github.com/SENG321-TEAM-1/CollecTree/commit/17c522932265987a2007327ed89605bfe705d9b8), [`bbe58b8`](https://github.com/SENG321-TEAM-1/CollecTree/commit/bbe58b88c1077cf47f2d481d29396e09dc9693f2), [`6f923f7`](https://github.com/SENG321-TEAM-1/CollecTree/commit/6f923f7007fb7411a8148b20271ddce4e0e747e4), [`87379c6`](https://github.com/SENG321-TEAM-1/CollecTree/commit/87379c6e37bc6a4f6a83e80ea5233db6cf676a8e), [`d795695`](https://github.com/SENG321-TEAM-1/CollecTree/commit/d795695c839cd102cbb543b34a974bf4f51fa3a3).
+
+**Reviews (approved):** none.
+
+---
+
+### Berke Akman
+
+- **Responsibilities:** Backend architecture, the shared foundation, registration, market prices, edit item, code reviews, the release, and the submission (RACI rows "Backend skeleton, database schema, registration, market prices, edit item" and "Release and Sprint 3 submission": Accountable).
+
+**Work done**
+
+- Created the Sprint 3 milestone and the Phase 0 issues #141 to #147, and added the MVP issues to the board.
+- Set up the backend skeleton and the `core` module (FastAPI, settings, database session, RFC 7807 errors, JWT and bcrypt helpers, health endpoint).
+- Wrote the database schema migration (Alembic, all tables of the domain model) and the catalogue seed (40 models, 39 seed prices).
+- Implemented the registration endpoint and the registration page.
+- Implemented the price provider adapter (eBay, seed, and mock providers) and the daily price job with the price history endpoint, following ADR-003; moved the job to 16:00 in the architecture documents because the TCMB rate of the day is published in the afternoon.
+- Implemented the edit item screen, the update item endpoint, and the pending-offer checks for removing and closing items; added the portfolio history chart.
+- Reviewed the pull requests of the other members as code owner of the backend, the frontend, the CI, and the Docker files; closed US-01 ([#4](https://github.com/SENG321-TEAM-1/CollecTree/issues/4)) and US-08 ([#23](https://github.com/SENG321-TEAM-1/CollecTree/issues/23)) after their acceptance tests passed.
+- Wrote the Sprint 3 review and retrospective, this Sprint 3 section of `CONTRIBUTIONS.md`, the release, and the Sprint 3 submission.
+
+**Issues:** [#141](https://github.com/SENG321-TEAM-1/CollecTree/issues/141), [#142](https://github.com/SENG321-TEAM-1/CollecTree/issues/142), [#143](https://github.com/SENG321-TEAM-1/CollecTree/issues/143), [#144](https://github.com/SENG321-TEAM-1/CollecTree/issues/144), [#145](https://github.com/SENG321-TEAM-1/CollecTree/issues/145), [#146](https://github.com/SENG321-TEAM-1/CollecTree/issues/146), [#147](https://github.com/SENG321-TEAM-1/CollecTree/issues/147).
+
+**Pull requests:** [#148](https://github.com/SENG321-TEAM-1/CollecTree/pull/148) Set up the backend skeleton and the core module, [#149](https://github.com/SENG321-TEAM-1/CollecTree/pull/149) Create the database schema migration and load the catalogue seed, [#153](https://github.com/SENG321-TEAM-1/CollecTree/pull/153) Implement the registration endpoint, [#154](https://github.com/SENG321-TEAM-1/CollecTree/pull/154) Add the price provider adapter with the eBay, seed and mock providers, [#155](https://github.com/SENG321-TEAM-1/CollecTree/pull/155) Add the daily price job and the price history endpoint, [#158](https://github.com/SENG321-TEAM-1/CollecTree/pull/158) Build the registration page, [#159](https://github.com/SENG321-TEAM-1/CollecTree/pull/159) Build the edit item screen, [#161](https://github.com/SENG321-TEAM-1/CollecTree/pull/161) Add the portfolio history chart, [#167](https://github.com/SENG321-TEAM-1/CollecTree/pull/167) Add the pending-offer checks for removing and closing items, [#172](https://github.com/SENG321-TEAM-1/CollecTree/pull/172) Implement the update item endpoint.
+
+**Commits:** [`6224c72`](https://github.com/SENG321-TEAM-1/CollecTree/commit/6224c723faaa11f230c9f666b5ff7be7ab36da4f), [`7d173be`](https://github.com/SENG321-TEAM-1/CollecTree/commit/7d173bea9ca6f2a671124eab1742cdecb31a360e), [`60877db`](https://github.com/SENG321-TEAM-1/CollecTree/commit/60877db80ad7fd0481def622d311945f87a6c203), [`0e519de`](https://github.com/SENG321-TEAM-1/CollecTree/commit/0e519dedc7698341a595c418740a672d60644272), [`f3fae74`](https://github.com/SENG321-TEAM-1/CollecTree/commit/f3fae743c046ef0bfa9e0a305b6d95df27a734dd), [`ad70b0b`](https://github.com/SENG321-TEAM-1/CollecTree/commit/ad70b0baf72576904edbc5e62c8bc701b71389f3), [`d1b953b`](https://github.com/SENG321-TEAM-1/CollecTree/commit/d1b953b075a555d345cd243c08d341830655048b), [`77e0f74`](https://github.com/SENG321-TEAM-1/CollecTree/commit/77e0f7418113f284117ebfbbfd14265b99546099), [`0c1e60e`](https://github.com/SENG321-TEAM-1/CollecTree/commit/0c1e60e73e60b5f85a21375d81b96ed912e40f77), [`b81fedd`](https://github.com/SENG321-TEAM-1/CollecTree/commit/b81feddee2de40e487a104639201670546d7c13a).
+
+**Reviews (approved):** [#156](https://github.com/SENG321-TEAM-1/CollecTree/pull/156) (after requesting changes first), [#157](https://github.com/SENG321-TEAM-1/CollecTree/pull/157), [#160](https://github.com/SENG321-TEAM-1/CollecTree/pull/160), [#162](https://github.com/SENG321-TEAM-1/CollecTree/pull/162), [#163](https://github.com/SENG321-TEAM-1/CollecTree/pull/163), [#164](https://github.com/SENG321-TEAM-1/CollecTree/pull/164), [#165](https://github.com/SENG321-TEAM-1/CollecTree/pull/165), [#166](https://github.com/SENG321-TEAM-1/CollecTree/pull/166), [#168](https://github.com/SENG321-TEAM-1/CollecTree/pull/168), [#170](https://github.com/SENG321-TEAM-1/CollecTree/pull/170), [#171](https://github.com/SENG321-TEAM-1/CollecTree/pull/171) (after requesting changes first), [#173](https://github.com/SENG321-TEAM-1/CollecTree/pull/173), [#174](https://github.com/SENG321-TEAM-1/CollecTree/pull/174), [#175](https://github.com/SENG321-TEAM-1/CollecTree/pull/175), [#176](https://github.com/SENG321-TEAM-1/CollecTree/pull/176), [#178](https://github.com/SENG321-TEAM-1/CollecTree/pull/178), [#179](https://github.com/SENG321-TEAM-1/CollecTree/pull/179), [#180](https://github.com/SENG321-TEAM-1/CollecTree/pull/180), [#181](https://github.com/SENG321-TEAM-1/CollecTree/pull/181), [#182](https://github.com/SENG321-TEAM-1/CollecTree/pull/182), [#183](https://github.com/SENG321-TEAM-1/CollecTree/pull/183).
+
+---
+
+### Kemal Yusuf Ateşer
+
+- **Responsibilities:** Backend test infrastructure, the acceptance tests, and the test reviews (RACI row "Test infrastructure and acceptance tests": Accountable).
+
+**Work done**
+
+- Set up the backend test infrastructure (`backend/tests/conftest.py`): fixtures for users, access tokens, and the mock price provider, and the testing section of the backend README.
+- Wrote the acceptance tests of the 7 Sprint 3 stories (`backend/tests/api/test_acceptance.py`) and mapped every acceptance criterion to its test in the test plan (`docs/testing/test-plan.md`, section 5.2); this closed the test tasks [#77](https://github.com/SENG321-TEAM-1/CollecTree/issues/77), [#79](https://github.com/SENG321-TEAM-1/CollecTree/issues/79), [#80](https://github.com/SENG321-TEAM-1/CollecTree/issues/80), [#81](https://github.com/SENG321-TEAM-1/CollecTree/issues/81), [#82](https://github.com/SENG321-TEAM-1/CollecTree/issues/82), [#83](https://github.com/SENG321-TEAM-1/CollecTree/issues/83), [#152](https://github.com/SENG321-TEAM-1/CollecTree/issues/152).
+- Reviewed the tests of the backend pull requests as code owner of `backend/tests/`.
+
+**Issues:** none opened.
+
+**Pull requests:** [#171](https://github.com/SENG321-TEAM-1/CollecTree/pull/171) Set up the backend test infrastructure, [#181](https://github.com/SENG321-TEAM-1/CollecTree/pull/181) Add the acceptance tests of the Sprint 3 stories.
+
+**Commits:** [`a5b54c7`](https://github.com/SENG321-TEAM-1/CollecTree/commit/a5b54c776254464005c4c280785e53e2f9751953), [`a0fdd43`](https://github.com/SENG321-TEAM-1/CollecTree/commit/a0fdd433de09ddd01b98b336f1541dfae2f343b0).
+
+**Reviews (approved):** [#148](https://github.com/SENG321-TEAM-1/CollecTree/pull/148), [#149](https://github.com/SENG321-TEAM-1/CollecTree/pull/149), [#153](https://github.com/SENG321-TEAM-1/CollecTree/pull/153), [#154](https://github.com/SENG321-TEAM-1/CollecTree/pull/154), [#155](https://github.com/SENG321-TEAM-1/CollecTree/pull/155), [#167](https://github.com/SENG321-TEAM-1/CollecTree/pull/167), [#172](https://github.com/SENG321-TEAM-1/CollecTree/pull/172).
+
+---
+
+### Çağrı Baynal
+
+- **Responsibilities:** Docker Compose, the CI pipeline, and the login story (RACI rows "Docker Compose and CI pipeline" and "Login": Accountable).
+
+**Work done**
+
+- Added the Docker Compose setup and the Dockerfiles: PostgreSQL 16, the backend with the migration and the seed at start, and nginx serving the frontend and proxying `/api/`.
+- Added the CI pipeline (`.github/workflows/ci.yml`): `backend-tests` with `ruff`, `pytest`, and the 50% coverage gate, `frontend-build`, and `docker-smoke`; made the checks required on `develop` and `main`.
+- Built the login page and implemented the login and current user endpoints.
+- Documented how to run CollecTree with Docker in the README.
+
+**Issues:** [#177](https://github.com/SENG321-TEAM-1/CollecTree/issues/177).
+
+**Pull requests:** [#164](https://github.com/SENG321-TEAM-1/CollecTree/pull/164) Add Docker Compose setup and service Dockerfiles, [#165](https://github.com/SENG321-TEAM-1/CollecTree/pull/165) Add CI pipeline for backend tests, frontend build, and Docker smoke test, [#166](https://github.com/SENG321-TEAM-1/CollecTree/pull/166) Build the login page and keep the session, [#176](https://github.com/SENG321-TEAM-1/CollecTree/pull/176) Implement the login and current user endpoints, [#178](https://github.com/SENG321-TEAM-1/CollecTree/pull/178) Document how to run CollecTree with Docker.
+
+**Commits:** [`cf8b809`](https://github.com/SENG321-TEAM-1/CollecTree/commit/cf8b809c1c0c7e155c96d17ac51b825444ea7652), [`e57df16`](https://github.com/SENG321-TEAM-1/CollecTree/commit/e57df16ca60bb5b1ecbf3a5c0d4306db8059d9db), [`79713a5`](https://github.com/SENG321-TEAM-1/CollecTree/commit/79713a5fbd4044700989e33ee5f91c4b1a33e944), [`c2a158e`](https://github.com/SENG321-TEAM-1/CollecTree/commit/c2a158ed884fd2d509df2f059dd01235ef55333d), [`c942e56`](https://github.com/SENG321-TEAM-1/CollecTree/commit/c942e5695467449cd571edee52a5eb4589f144b3).
+
+**Reviews (approved):** none.
+
+---
+
+### Ata Eren Atlı
+
+- **Responsibilities:** Frontend skeleton, the add item story, the collection list, and implementation reviews (RACI row "Frontend skeleton, add item, collection list": Accountable).
+
+**Work done**
+
+- Set up the frontend skeleton (Vite, React 18, React Router, API client, auth context, 12 routes).
+- Built the add item form with live catalogue search and implemented the catalogue search and add item endpoints.
+- Opened [#169](https://github.com/SENG321-TEAM-1/CollecTree/issues/169) and implemented the collection list endpoint (`GET /users/{username}/items`).
+- Reviewed the backend and frontend pull requests as code owner of the application code; closed US-02 ([#5](https://github.com/SENG321-TEAM-1/CollecTree/issues/5)) after its acceptance tests passed.
+
+**Issues:** [#169](https://github.com/SENG321-TEAM-1/CollecTree/issues/169).
+
+**Pull requests:** [#156](https://github.com/SENG321-TEAM-1/CollecTree/pull/156) Set up the frontend skeleton (Vite + React 18 + Router), [#160](https://github.com/SENG321-TEAM-1/CollecTree/pull/160) Build the add item form with live catalogue search (US-02.2), [#162](https://github.com/SENG321-TEAM-1/CollecTree/pull/162) Implement the catalogue search and add item endpoints, [#173](https://github.com/SENG321-TEAM-1/CollecTree/pull/173) Implement the collection list endpoint (GET /users/{username}/items).
+
+**Commits:** [`146692f`](https://github.com/SENG321-TEAM-1/CollecTree/commit/146692fb3a7eef011d69f2504d7bed1fa6118769), [`4114b83`](https://github.com/SENG321-TEAM-1/CollecTree/commit/4114b83b64b3769dbc03026319600a2f006a42fa), [`ed47918`](https://github.com/SENG321-TEAM-1/CollecTree/commit/ed47918694949eec652fde3c82e4705d3cd71016), [`abaab89`](https://github.com/SENG321-TEAM-1/CollecTree/commit/abaab89e5562f53da7d804d3f7f2e5211722256e).
+
+**Reviews (approved):** [#148](https://github.com/SENG321-TEAM-1/CollecTree/pull/148), [#149](https://github.com/SENG321-TEAM-1/CollecTree/pull/149), [#153](https://github.com/SENG321-TEAM-1/CollecTree/pull/153), [#154](https://github.com/SENG321-TEAM-1/CollecTree/pull/154), [#155](https://github.com/SENG321-TEAM-1/CollecTree/pull/155), [#158](https://github.com/SENG321-TEAM-1/CollecTree/pull/158), [#159](https://github.com/SENG321-TEAM-1/CollecTree/pull/159), [#161](https://github.com/SENG321-TEAM-1/CollecTree/pull/161), [#167](https://github.com/SENG321-TEAM-1/CollecTree/pull/167), [#172](https://github.com/SENG321-TEAM-1/CollecTree/pull/172), [#176](https://github.com/SENG321-TEAM-1/CollecTree/pull/176).
+
+---
+
 ## Sprint 2: Requirements and Architecture
 
 Sprint 2 ran from 14 November to 24 November 2026. The counts below cover the work from the start of Sprint 2 to the `v0.2.0-sprint2` release. Most Sprint 2 issues and pull requests are in the [Sprint 2 milestone](https://github.com/SENG321-TEAM-1/CollecTree/milestone/1?closed=1).

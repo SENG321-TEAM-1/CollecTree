@@ -12,10 +12,10 @@ The actions agreed in the Sprint 2 retrospective ([sprint-2.md](sprint-2.md), se
 
 | Action | Owner | Status |
 |---|---|---|
-| Post the stand-up in the team chat before 21:00; Feyza reminds the members who have not posted by 20:00 | Feyza, everyone | In progress |
-| Review the pull requests that need your code owner approval within one day; tell the team when you cannot | Elif, Berke | In progress |
-| Check a pull request against its issue and the review checklist before asking for a review | Everyone | In progress |
-| Split the implementation into small pull requests per user story, so that reviews stay short | Ata, Berke | In progress: the backend skeleton (#148) and the database schema (#149) are separate pull requests |
+| Post the stand-up in the team chat before 21:00; Feyza reminds the members who have not posted by 20:00 | Feyza, everyone | Not met: most stand-ups were not posted in the chat, so the log was completed from the GitHub activity of each day |
+| Review the pull requests that need your code owner approval within one day; tell the team when you cannot | Elif, Berke | Partly met: the architecture and implementation reviews came within a day, but the test reviews of #149, #153, #154, and #167 waited up to five days (I-2) |
+| Check a pull request against its issue and the review checklist before asking for a review | Everyone | Met: every merged pull request links its issue, and all but one (#171) fill in the pull request template |
+| Split the implementation into small pull requests per user story, so that reviews stay short | Ata, Berke | Met: every story has separate backend and frontend pull requests; 31 pull requests were merged into `develop` |
 
 ## 2 Sprint 3 Planning
 
@@ -157,3 +157,61 @@ Every member posts a written stand-up in the team chat by 21:00. The Scrum Maste
 | I-2 | 2026-12-04 | The database schema (#149) waited for the review of the backend tests from 3 December; #153, #154, #155, and #162 depended on it | Kemal | Berke asked Kemal to review #149 on 4 December; Kemal approved it on 5 December and #149 was merged on 6 December | Closed |
 | I-3 | 2026-12-06 | The collection list endpoint (`listUserItems`) was planned in #62 (US-04), which is outside the Sprint 3 MVP, but the collection page, the edit screen, and the portfolio table of the MVP need it | Ata | Elif moved it out of #62 into the new task #169 on 6 December; Ata opened the endpoint (#173) on 10 December and merged it on 11 December | Closed |
 | I-4 | 2026-12-10 | The login page (#166) has been approved since 4 December but is not merged, and the login endpoints (#57) have not started; the MVP journey needs login | Çağrı | Berke asked Çağrı to merge #166 and start #57 and prepared the tested code of #57; Çağrı merged #166 and the login endpoints (#176) on 12 December | Closed |
+
+## 5 Sprint 3 Review and Retrospective
+
+Prepared by Berke on 2026-12-13 from the GitHub records of the sprint and reviewed in the pull request of this update. As in Sprint 2, there is no presentation at the end of the sprint; the sprint work is submitted.
+
+### Delivered
+
+| Course deliverable | Result | Owner |
+|---|---|---|
+| (1) First working version of the MVP | Done: all 7 MVP stories (27 story points) work end to end: registration, login, add item, remove item, edit item, market prices with price history, and the portfolio with its daily chart. The system starts with `docker compose up --build`. Each story was closed after its acceptance tests passed (#181) | Elif (scope and acceptance), story owners (see 2.3) |
+| (3) GitHub Actions CI pipeline with at least 50% unit-test coverage | Done: five required checks on `develop` and `main` since 4 December (`backend-tests`, `frontend-build`, `docker-smoke`, `validate-openapi`, `render-mermaid`). On 13 December: 221 backend tests pass, total coverage 99%, coverage of the unit tests alone 81%; the job fails below 50% | Çağrı (pipeline), Kemal (tests) |
+| Release | `v0.3.0-sprint3`, merged from `develop` into `main` with a merge commit | Berke |
+
+### Not delivered
+
+- US-04 Social discovery (#7) was planned "if time allows"; Wave 2 finished on 12 December instead of 10 December, so US-04 moves to the final release, as agreed in planning (2.4). US-05 and US-09 stay in the final release.
+- The eBay run of 1 December updated the price of 18 of the 40 catalogue models; the other 22 keep their seed price. Better search keywords move to the final release.
+
+### What went well
+
+- The CI pipeline with the 50% coverage gate was required from 4 December, so every later pull request was tested, built, and started with Docker before it was merged.
+- Every acceptance criterion of the 7 stories has an API test (#181), and each story was closed only after its tests passed.
+- The work was split into small pull requests: 31 pull requests were merged, each with a review, and no change reached `develop` without one.
+- The feature freeze on 12 December left one day for the release and the submission.
+
+### What did not go well
+
+- Phase 0 was late: the Docker Compose setup and the CI pipeline, planned for 2 December, were merged on 4 December (I-1), and the database schema waited for its test review until 6 December (I-2). The stacked pull requests had to be rebased several times.
+- Test reviews were the bottleneck: #153, #154, and #167 waited from 6 to 8 December for the test review.
+- Much of the work came at the end: the login endpoints, the remove item story, and the acceptance tests were merged on the day of the feature freeze (I-4).
+- On many days members had no activity on GitHub and posted no stand-up.
+
+### Actions for the final release
+
+| Action | Owner |
+|---|---|
+| Open a draft pull request on the first day of each task, so that blocked work is visible early | Everyone |
+| When the QA review of a pull request is not done within one day, the second code owner reviews it | Kemal, Berke |
+| Complete the stand-up log every evening from the GitHub activity of the day | Feyza |
+| Plan the final deliverables in the first two days: integration and end-to-end test report, SonarQube report, US-04, US-05, and US-09 | Elif, Kemal, Çağrı |
+| Keep a feature freeze two days before the final submission | Elif, Berke |
+
+## 6 Sprint 3 RACI
+
+R = Responsible, A = Accountable, C = Consulted, I = Informed.
+
+| Deliverable | Elif | Feyza | Berke | Kemal | Çağrı | Ata |
+|---|---|---|---|---|---|---|
+| MVP scope and Product Owner acceptance | A/R | I | C | C | I | C |
+| Backend skeleton, database schema, registration, market prices, edit item | C | I | A/R | C | I | C |
+| Frontend skeleton, add item, collection list | C | I | C | C | I | A/R |
+| Login | C | I | C | C | A/R | C |
+| Remove item | C | A/R | C | C | I | C |
+| Portfolio | A/R | I | C | C | I | C |
+| Docker Compose and CI pipeline | I | I | C | C | A/R | I |
+| Test infrastructure and acceptance tests | C | I | C | A/R | C | I |
+| Process records | C | A/R | C | I | I | I |
+| Release and Sprint 3 submission | C | C | A/R | C | C | C |
