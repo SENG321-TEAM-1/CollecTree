@@ -135,3 +135,5 @@ The non-functional requirements are in [`non-functional-requirements.md`](non-fu
 | US-08 | FR-11, FR-12, FR-13 | `(background job)`, `getPriceHistory` | BR-13, BR-15 |
 | US-09 | FR-19, FR-20, FR-21, FR-22 | `createOffer`, `updateOfferStatus`, `listMyOffers` | BR-06, BR-07, BR-08, BR-09, BR-10, BR-16, BR-17 |
 | US-10 | FR-07 | `updateItem` | BR-03, BR-18, BR-19 |
+
+The implementation side of each story (tasks, pull requests, and tests) is traced in [traceability-matrix.md](traceability-matrix.md).
