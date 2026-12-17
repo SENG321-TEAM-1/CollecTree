@@ -22,6 +22,7 @@ dev = [
     "pytest>=8.3",
     "pytest-cov>=6.0",
     "ruff>=0.8",
+    "import-linter>=2.1",
 ]
 
 [build-system]
@@ -56,3 +57,27 @@ branch = true
 [tool.coverage.report]
 show_missing = true
 skip_empty = true
+
+# Module boundaries of the modular monolith (C4 model, section 3.2, technical debt TD-4).
+# `lint-imports` runs in CI and fails when a module imports a module above it.
+[tool.importlinter]
+root_package = "app"
+
+[[tool.importlinter.contracts]]
+name = "Rule 2: services depend only on lower modules; offers and messaging never use each other"
+type = "layers"
+layers = [
+    "app.offers | app.messaging | app.users",
+    "app.pricing",
+    "app.collection",
+    "app.catalog",
+    "app.auth",
+    "app.core",
+]
+# Rule 3: a router may combine the services of several modules to build one response.
+# Rule 4: the collection router asks offers about pending offers in the same transaction.
+ignore_imports = [
+    "app.catalog.router -> app.pricing.service",
+    "app.collection.router -> app.pricing.service",
+    "app.collection.router -> app.offers.service",
+]
