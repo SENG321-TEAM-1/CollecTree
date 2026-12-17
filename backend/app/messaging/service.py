@@ -79,8 +79,7 @@ def list_conversations(db: Session, user_id: int) -> list[tuple[Conversation, st
     if not conversations:
         return []
 
-    other_ids = {other_user_id(c, user_id) for c in conversations}
-    usernames = dict(db.execute(select(User.id, User.username).where(User.id.in_(other_ids))).all())
+    usernames = auth_service.usernames_by_id(db, (other_user_id(c, user_id) for c in conversations))
 
     last: dict[int, Message] = {}
     messages = db.scalars(
@@ -123,13 +122,15 @@ def get_conversation_for_user(db: Session, *, conversation_id: int, user_id: int
 def list_messages(db: Session, *, conversation_id: int, user_id: int) -> list[tuple[Message, str]]:
     """The messages of a conversation from oldest to newest, with the sender's username."""
     get_conversation_for_user(db, conversation_id=conversation_id, user_id=user_id)
-    rows = db.execute(
-        select(Message, User.username)
-        .join(User, User.id == Message.sender_id)
-        .where(Message.conversation_id == conversation_id)
-        .order_by(Message.sent_at, Message.id)
-    ).all()
-    return [(message, username) for message, username in rows]
+    messages = list(
+        db.scalars(
+            select(Message)
+            .where(Message.conversation_id == conversation_id)
+            .order_by(Message.sent_at, Message.id)
+        )
+    )
+    usernames = auth_service.usernames_by_id(db, (m.sender_id for m in messages))
+    return [(message, usernames[message.sender_id]) for message in messages]
 
 
 def send_message(db: Session, *, conversation_id: int, sender: User, text: str) -> Message:
