@@ -16,6 +16,7 @@ router = APIRouter(tags=["Messaging"])
     "/conversations",
     operation_id="listConversations",
     response_model=list[ConversationOut],
+    response_model_exclude_none=True,
     summary="List my conversations",
 )
 def list_conversations(

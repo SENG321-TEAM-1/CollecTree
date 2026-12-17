@@ -46,6 +46,8 @@ def test_a_user_starts_a_conversation_with_a_collector(client: TestClient, peopl
     body = response.json()
     assert body["otherUser"] == "ata"
     assert isinstance(body["id"], int)
+    inbox = client.get(BASE, headers=people["ata"]).json()
+    assert inbox == [{"id": body["id"], "otherUser": "elif"}]  # no lastMessage yet
 
 
 def test_an_unknown_collector_is_not_found(client: TestClient, people: dict) -> None:
