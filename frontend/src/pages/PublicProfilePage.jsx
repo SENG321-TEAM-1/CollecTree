@@ -1,14 +1,20 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { apiClient } from '../api/client';
 import { getErrorMessage } from '../api/errors';
+import { useAuth } from '../auth/authContext';
 import { PageShell } from '../components/PageShell';
+import { openConversationWith } from '../messaging/openConversation';
 
 export function PublicProfilePage() {
   const { username } = useParams();
   const [profile, setProfile] = useState(null);
   const [items, setItems] = useState([]);
   const [error, setError] = useState('');
+  const { isAuthenticated, user } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [opening, setOpening] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -30,6 +36,22 @@ export function PublicProfilePage() {
     };
   }, [username]);
 
+  // US-05: a visitor is asked to log in first; an existing conversation is opened again.
+  async function handleSendMessage() {
+    if (!isAuthenticated) {
+      navigate('/login', { state: { from: location } });
+      return;
+    }
+    setOpening(true);
+    try {
+      const conversationId = await openConversationWith(username);
+      navigate(`/messages/${conversationId}`);
+    } catch (err) {
+      setError(getErrorMessage(err));
+      setOpening(false);
+    }
+  }
+
   return (
     <PageShell
       title={`@${profile?.username || username}`}
@@ -42,11 +64,18 @@ export function PublicProfilePage() {
         </div>
       )}
 
-      <div className="toolbar">
-        <Link to="/messages" className="btn btn-primary">
-          Send message
-        </Link>
-      </div>
+      {user?.username !== username && (
+        <div className="toolbar">
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={handleSendMessage}
+            disabled={opening}
+          >
+            {opening ? 'Opening...' : 'Send message'}
+          </button>
+        </div>
+      )}
 
       <div className="card-grid">
         {items.map((item) => (
