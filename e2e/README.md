@@ -23,7 +23,7 @@ You need Docker Desktop and Node.js 22.
 
    ```
    cd e2e
-   npm install
+   npm ci
    npx playwright install chromium
    npm test
    ```

@@ -195,6 +195,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: e2e/package-lock.json
 
       - name: Prepare environment file
         run: cp .env.example .env
@@ -217,7 +219,7 @@ jobs:
       - name: Install Playwright
         working-directory: e2e
         run: |
-          npm install
+          npm ci
           npx playwright install --with-deps chromium
 
       - name: Run end-to-end tests
