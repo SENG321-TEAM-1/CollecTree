@@ -4,6 +4,7 @@ import { apiClient } from '../api/client';
 import { getErrorMessage } from '../api/errors';
 import { splitFieldErrors } from '../api/fieldErrors';
 import { useAuth } from '../auth/authContext';
+import { loadAllUserItems } from '../collection/loadAllUserItems';
 import { PageShell } from '../components/PageShell';
 import { OFFER_FIELDS, validateOfferForm } from '../offers/offerForm';
 
@@ -30,8 +31,9 @@ export function MakeOfferPage() {
     let cancelled = false;
     setLoadError('');
 
-    apiClient
-      .listUserItems(user.username, { limit: 50, offset: 0 })
+    loadAllUserItems(user.username, (username, params) =>
+      apiClient.listUserItems(username, params),
+    )
       .then((data) => {
         if (!cancelled) setMyItems(data);
       })
@@ -88,7 +90,7 @@ export function MakeOfferPage() {
       await apiClient.createOffer(payload);
       navigate('/offers', {
         replace: true,
-        state: { notice: 'Offer sent with status Pending.' },
+        state: { notice: 'Offer sent with status Pending.', tab: 'sent' },
       });
     } catch (err) {
       const described = splitFieldErrors(err, OFFER_FIELDS);

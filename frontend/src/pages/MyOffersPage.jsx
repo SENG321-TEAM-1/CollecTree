@@ -16,7 +16,7 @@ export function MyOffersPage() {
   const location = useLocation();
 
   const [offers, setOffers] = useState(null);
-  const [tab, setTab] = useState('received');
+  const [tab, setTab] = useState(() => (location.state?.tab === 'sent' ? 'sent' : 'received'));
   const [error, setError] = useState('');
   const [notice, setNotice] = useState(() => location.state?.notice || '');
   const [busyOfferId, setBusyOfferId] = useState(null);
