@@ -3,12 +3,16 @@
 Each test is named after the acceptance criterion of US-05 (#8) that it checks.
 """
 
+from datetime import datetime
+
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.auth.models import User
 from app.core.security import create_access_token
+from app.messaging.models import Message
 
 pytestmark = pytest.mark.api
 
@@ -162,3 +166,63 @@ def test_a_missing_conversation_is_not_found(client: TestClient, people: dict) -
 
     assert client.get(url, headers=people["elif"]).status_code == 404
     assert client.post(url, json={"text": "Hi"}, headers=people["elif"]).status_code == 404
+
+
+# ---------------------------------------------------------------- US-05.T (#85)
+
+
+def test_reading_and_sending_messages_need_a_login(client: TestClient, people: dict) -> None:
+    conversation_id = _start(client, people["elif"], "ata")
+    url = f"{BASE}/{conversation_id}/messages"
+
+    assert client.get(url).status_code == 401
+    assert client.post(url, json={"text": "Hi"}).status_code == 401
+
+
+@pytest.mark.parametrize("body", [{}, {"username": ""}])
+def test_starting_a_conversation_needs_a_username(
+    client: TestClient, people: dict, body: dict
+) -> None:
+    response = client.post(BASE, json=body, headers=people["elif"])
+
+    assert response.status_code == 400
+
+
+def test_the_inbox_shows_the_conversation_with_the_latest_message_first(
+    client: TestClient, people: dict, db_session: Session
+) -> None:
+    with_ata = _start(client, people["elif"], "ata")
+    with_kemal = _start(client, people["elif"], "kemal")
+    elif_id = db_session.scalar(select(User.id).where(User.username == "elif"))
+    # Fixed times, because SQLite stores the server time only to the second.
+    db_session.add_all(
+        [
+            Message(
+                conversation_id=with_kemal,
+                sender_id=elif_id,
+                text="Older",
+                sent_at=datetime(2020, 1, 1, 10, 0),
+            ),
+            Message(
+                conversation_id=with_ata,
+                sender_id=elif_id,
+                text="Newer",
+                sent_at=datetime(2020, 1, 1, 11, 0),
+            ),
+        ]
+    )
+    db_session.commit()
+
+    inbox = client.get(BASE, headers=people["elif"]).json()
+    assert [(c["otherUser"], c["lastMessage"]) for c in inbox] == [
+        ("ata", "Newer"),
+        ("kemal", "Older"),
+    ]
+
+    client.post(f"{BASE}/{with_kemal}/messages", json={"text": "Now"}, headers=people["kemal"])
+
+    inbox = client.get(BASE, headers=people["elif"]).json()
+    assert [(c["otherUser"], c["lastMessage"]) for c in inbox] == [
+        ("kemal", "Now"),
+        ("ata", "Newer"),
+    ]
