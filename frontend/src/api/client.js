@@ -248,14 +248,14 @@ export const apiClient = {
   // Offers
   listMyOffers() {
     if (USE_MOCKS) {
-      return Promise.resolve(mockOffers);
+      return Promise.resolve(mockOffers.map((o) => ({ ...o })));
     }
     return apiRequest('/offers');
   },
 
   createOffer(payload) {
     if (USE_MOCKS) {
-      return Promise.resolve({
+      const created = {
         id: Date.now(),
         sender: mockCurrentUser.username,
         receiver: mockPublicUser.username,
@@ -264,7 +264,9 @@ export const apiClient = {
         cashAmount: payload.cashAmount ?? 0,
         status: 'PENDING',
         createdAt: new Date().toISOString(),
-      });
+      };
+      mockOffers.unshift(created);
+      return Promise.resolve({ ...created });
     }
     return apiRequest('/offers', {
       method: 'POST',
@@ -274,8 +276,23 @@ export const apiClient = {
 
   updateOfferStatus(offerId, status) {
     if (USE_MOCKS) {
-      const existing = mockOffers.find((o) => o.id === Number(offerId)) || mockOffers[0];
-      return Promise.resolve({ ...existing, status });
+      const target = mockOffers.find((o) => o.id === Number(offerId));
+      if (target) {
+        target.status = status;
+        if (status === 'ACCEPTED') {
+          const usedIds = new Set([target.targetItemId, ...(target.offeredItemIds || [])]);
+          mockOffers.forEach((other) => {
+            if (other.id !== target.id && other.status === 'PENDING') {
+              const otherIds = [other.targetItemId, ...(other.offeredItemIds || [])];
+              if (otherIds.some((id) => usedIds.has(id))) {
+                other.status = 'CANCELLED';
+              }
+            }
+          });
+        }
+        return Promise.resolve({ ...target });
+      }
+      return Promise.resolve({ ...mockOffers[0], status });
     }
     return apiRequest(`/offers/${encodeURIComponent(offerId)}`, {
       method: 'PATCH',
