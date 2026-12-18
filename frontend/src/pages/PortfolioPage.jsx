@@ -4,6 +4,7 @@ import { apiClient } from '../api/client';
 import { getErrorMessage } from '../api/errors';
 import { useAuth } from '../auth/authContext';
 import { PageShell } from '../components/PageShell';
+import { formatModelCount } from './portfolioFormat';
 
 // Recharts is large, so the chart is loaded only when the portfolio page opens.
 const PortfolioHistoryChart = lazy(() =>
@@ -98,7 +99,7 @@ export function PortfolioPage() {
         <div className="stats-grid">
           <div className="card">
             <span className="muted">Models owned</span>
-            <strong className="stat-value">{portfolio.itemCount} models</strong>
+            <strong className="stat-value">{formatModelCount(portfolio.itemCount)}</strong>
           </div>
           <div className="card">
             <span className="muted">Total purchase cost</span>
