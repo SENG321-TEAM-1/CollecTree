@@ -52,6 +52,12 @@ A pull request to `develop` or `main` can be merged only when these checks pass 
 | `validate-openapi` | Validates `api/openapi.yaml` |
 | `render-mermaid` | Renders every Mermaid diagram of the documents |
 
+### Static code analysis (SonarQube Cloud)
+
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=SENG321-TEAM-1_CollecTree&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=SENG321-TEAM-1_CollecTree)
+
+Every pull request and push to `develop` or `main` runs the `sonarqube` job in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) after `backend-tests`, analysing `backend/app` and `frontend/src` with the backend `coverage.xml` report on [SonarQube Cloud (`SENG321-TEAM-1_CollecTree`)](https://sonarcloud.io/project/overview?id=SENG321-TEAM-1_CollecTree).
+
 ## Git-Flow & Branching Rules
 As part of our CI/CD and DevOps infrastructure, we have established the following Git-Flow rules:
 * **`main` branch:** Protected branch. Direct commits are blocked. This branch is strictly for tested, working releases.
