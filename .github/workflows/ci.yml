@@ -52,6 +52,10 @@ jobs:
           ruff check .
           ruff format --check .
 
+      - name: Check the module boundaries (C4 model, section 3.2)
+        working-directory: backend
+        run: lint-imports
+
       - name: Run pytest with coverage (>= 50%)
         working-directory: backend
         run: |
