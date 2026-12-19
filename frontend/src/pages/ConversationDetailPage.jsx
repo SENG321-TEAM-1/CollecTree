@@ -36,7 +36,7 @@ export function ConversationDetailPage() {
         .catch((err) => {
           if (!cancelled) setError(getErrorMessage(err));
         });
-    load();
+    void load();
     apiClient
       .listConversations()
       .then((data) => {

@@ -23,7 +23,7 @@ export function ConversationsPage() {
         .catch((err) => {
           if (!cancelled) setError(getErrorMessage(err));
         });
-    load();
+    void load();
     const timer = window.setInterval(load, MESSAGE_REFRESH_MS);
     return () => {
       cancelled = true;

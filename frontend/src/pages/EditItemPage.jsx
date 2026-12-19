@@ -195,21 +195,22 @@ export function EditItemPage() {
           </div>
         </div>
 
-        <label className="toggle-row" htmlFor="edit-openForTrade">
+        <div className="toggle-row">
           <input
             id="edit-openForTrade"
             name="openForTrade"
             type="checkbox"
+            aria-describedby="edit-openForTrade-hint"
             checked={values.openForTrade}
             onChange={handleChange}
           />
-          <span>
-            <strong>Open for trade</strong>
-            <small className="muted">
+          <div>
+            <label htmlFor="edit-openForTrade">Open for trade</label>
+            <small id="edit-openForTrade-hint" className="muted">
               Cannot be turned off while a pending offer targets this item.
             </small>
-          </span>
-        </label>
+          </div>
+        </div>
         {fieldMessage('openForTrade')}
 
         <div className="form-actions">
