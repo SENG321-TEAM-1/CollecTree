@@ -164,3 +164,16 @@ def close_for_trade(db: Session, item_ids: Iterable[int]) -> None:
         update(CollectionItem).where(CollectionItem.id.in_(ids)).values(open_for_trade=False)
     )
     db.flush()
+
+
+def count_active_items(db: Session, owner_id: int) -> int:
+    """Count active (not removed) items in a collector's collection."""
+    stmt = (
+        select(func.count())
+        .select_from(CollectionItem)
+        .where(
+            CollectionItem.owner_id == owner_id,
+            CollectionItem.removed_at.is_(None),
+        )
+    )
+    return int(db.scalar(stmt) or 0)
