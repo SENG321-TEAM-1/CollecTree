@@ -1,5 +1,6 @@
 ﻿import { expect, test } from '@playwright/test';
 
+const MODEL_CODE = 'MGT00762';
 const STAMP = Date.now();
 const SENDER = {
   username: `offer_sender_${STAMP}`,
@@ -14,11 +15,12 @@ const RECEIVER = {
 
 async function registerUser(page, user) {
   await page.goto('/register');
-  await page.getByLabel('Username').fill(user.username);
-  await page.getByLabel('Email').fill(user.email);
-  await page.getByLabel('Password').fill(user.password);
-  await page.getByRole('button', { name: /register|create account|sign up/i }).click();
-  await expect(page).not.toHaveURL(/\/register$/);
+  await page.getByLabel(/Username/).fill(user.username);
+  await page.getByLabel('Email address').fill(user.email);
+  await page.getByLabel(/Password/).fill(user.password);
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await expect(page).toHaveURL(/\/collection$/);
+  await expect(page.getByText(`@${user.username}`)).toBeVisible();
 }
 
 test('sender creates a cash offer and receiver accepts it', async ({ browser }) => {
@@ -36,23 +38,22 @@ test('sender creates a cash offer and receiver accepts it', async ({ browser }) 
     });
 
     await test.step('Receiver adds an item to their collection', async () => {
-      await receiverPage.goto('/items/new');
-      await receiverPage.locator('select, input[name="modelId"], .model-option').first().waitFor();
-      const firstModel = receiverPage.locator('.model-option').first();
-      if (await firstModel.count()) {
-        await firstModel.click();
-      }
-      const priceInput = receiverPage.getByLabel(/purchase price/i);
-      if (await priceInput.count()) {
-        await priceInput.fill('500.00');
-      }
-      await receiverPage.getByRole('button', { name: /add item|save/i }).click();
+      await receiverPage.getByRole('link', { name: '+ Add item', exact: true }).click();
+      await expect(receiverPage).toHaveURL(/\/collection\/new$/);
+
+      await receiverPage.getByLabel('1. Search catalogue model').fill(MODEL_CODE);
+      const option = receiverPage.getByRole('option', { name: new RegExp(MODEL_CODE) });
+      await expect(option).toHaveCount(1);
+      await option.click();
+      await expect(option).toHaveAttribute('aria-selected', 'true');
+
+      await receiverPage.getByLabel('2. Purchase price (TRY)').fill('500.00');
+      await receiverPage.getByRole('button', { name: 'Add to My Collection' }).click();
       await expect(receiverPage).toHaveURL(/\/collection$/);
 
-      const editHref = await receiverPage
-        .getByRole('link', { name: 'Edit item' })
-        .first()
-        .getAttribute('href');
+      const card = receiverPage.locator('article.card').filter({ hasText: MODEL_CODE });
+      await expect(card).toHaveCount(1);
+      const editHref = await card.getByRole('link', { name: 'Edit item' }).getAttribute('href');
       const match = editHref && editHref.match(/\/items\/(\d+)\/edit/);
       expect(match, 'expected created item id in edit link').not.toBeNull();
       targetItemId = match[1];
