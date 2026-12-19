@@ -10,6 +10,7 @@
  * Used when the backend returns a known error code without a `detail` field.
  */
 const CODE_MESSAGES = {
+  USER_NOT_FOUND: 'User not found.',
   USERNAME_TAKEN: 'This username is already taken.',
   EMAIL_TAKEN: 'This email is already registered.',
   ACCOUNT_EXISTS: 'This username or email is already registered.',
