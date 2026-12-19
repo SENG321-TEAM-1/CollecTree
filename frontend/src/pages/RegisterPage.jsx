@@ -106,7 +106,7 @@ export function RegisterPage() {
           <label htmlFor="register-username">
             Username ({USERNAME_MIN}–{USERNAME_MAX} characters, unique)
           </label>
-          <input type="text" autoComplete="username" autoFocus {...fieldProps('username')} />
+          <input type="text" autoComplete="username" {...fieldProps('username')} />
           {fieldMessage('username', 'Letters, digits, and _ . - only.')}
         </div>
 
