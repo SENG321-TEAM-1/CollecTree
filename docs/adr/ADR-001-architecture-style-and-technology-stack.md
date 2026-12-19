@@ -55,7 +55,7 @@ The OpenAPI contract in `api/openapi.yaml` is written first and reviewed before 
 
 ## Consequences
 
-- **Positive:** One language on the backend, automatic interactive API documentation (`/docs`), simple testing, a small Docker Compose file (`db`, `backend`, `frontend`).
+- **Positive:** One language on the backend, automatic interactive API documentation (`/api/v1/docs`), simple testing, a small Docker Compose file (`db`, `backend`, `frontend`).
 - **Positive:** The price source is hidden behind a `PriceProvider` interface, so a mock provider can be used in tests and demos.
 - **Negative:** All modules scale together; acceptable for the expected load.
 - **Negative:** Polling chat is less instant than WebSocket; recorded as a deferred improvement.
