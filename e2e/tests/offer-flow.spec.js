@@ -2,14 +2,19 @@
 
 const MODEL_CODE = 'MGT00762';
 const STAMP = Date.now();
-const SENDER = {
-  username: `offer_sender_${STAMP}`,
-  email: `offer_sender_${STAMP}@example.com`,
+const SENDER_1 = {
+  username: `offer_s1_${STAMP}`,
+  email: `offer_s1_${STAMP}@example.com`,
+  password: 'Password123!',
+};
+const SENDER_2 = {
+  username: `offer_s2_${STAMP}`,
+  email: `offer_s2_${STAMP}@example.com`,
   password: 'Password123!',
 };
 const RECEIVER = {
-  username: `offer_receiver_${STAMP}`,
-  email: `offer_receiver_${STAMP}@example.com`,
+  username: `offer_rc_${STAMP}`,
+  email: `offer_rc_${STAMP}@example.com`,
   password: 'Password123!',
 };
 
@@ -23,18 +28,21 @@ async function registerUser(page, user) {
   await expect(page.getByText(`@${user.username}`)).toBeVisible();
 }
 
-test('sender creates a cash offer and receiver accepts it', async ({ browser }) => {
-  const senderContext = await browser.newContext();
+test('accepting one offer cancels the competing offer on the same item', async ({ browser }) => {
+  const sender1Context = await browser.newContext();
+  const sender2Context = await browser.newContext();
   const receiverContext = await browser.newContext();
-  const senderPage = await senderContext.newPage();
+  const sender1Page = await sender1Context.newPage();
+  const sender2Page = await sender2Context.newPage();
   const receiverPage = await receiverContext.newPage();
 
   let targetItemId;
 
   try {
-    await test.step('Register sender and receiver accounts', async () => {
-      await registerUser(senderPage, SENDER);
+    await test.step('Register receiver and two senders', async () => {
       await registerUser(receiverPage, RECEIVER);
+      await registerUser(sender1Page, SENDER_1);
+      await registerUser(sender2Page, SENDER_2);
     });
 
     await test.step('Receiver adds an item and opens it for trade', async () => {
@@ -65,41 +73,51 @@ test('sender creates a cash offer and receiver accepts it', async ({ browser }) 
       await expect(receiverPage.getByText('Changes saved.')).toBeVisible();
     });
 
-    await test.step('Sender submits a cash offer for the item', async () => {
-      await senderPage.goto(`/items/${targetItemId}/offer`);
-      await expect(
-        senderPage.getByText(`Make Offer for Item #${targetItemId}`),
-      ).toBeVisible();
+    await test.step('Both senders submit cash offers for the same item', async () => {
+      for (const [page, amount] of [
+        [sender1Page, '250.00'],
+        [sender2Page, '300.00'],
+      ]) {
+        await page.goto(`/items/${targetItemId}/offer`);
+        await expect(
+          page.getByText(`Make Offer for Item #${targetItemId}`),
+        ).toBeVisible();
 
-      await senderPage.getByLabel(/Cash amount to add in TRY/i).fill('250.00');
-      await senderPage.getByRole('button', { name: 'Send offer' }).click();
+        await page.getByLabel(/Cash amount to add in TRY/i).fill(amount);
+        await page.getByRole('button', { name: 'Send offer' }).click();
 
-      await expect(senderPage).toHaveURL(/\/offers$/);
-      await expect(senderPage.getByText('Offer sent with status Pending.')).toBeVisible();
-      await expect(
-        senderPage.getByText(`Target item #${targetItemId}`),
-      ).toBeVisible();
+        await expect(page).toHaveURL(/\/offers$/);
+        await expect(page.getByText('Offer sent with status Pending.')).toBeVisible();
+        await expect(
+          page.getByText(`Target item #${targetItemId}`),
+        ).toBeVisible();
+      }
     });
 
-    await test.step('Receiver sees the pending offer and accepts it', async () => {
+    await test.step('Receiver accepts first offer and second offer becomes Cancelled', async () => {
       await receiverPage.goto('/offers');
-      const card = receiverPage
+      const offer1Card = receiverPage
         .locator('article.card')
-        .filter({ hasText: `Target item #${targetItemId}` });
-      await expect(card).toHaveCount(1);
-      await expect(card).toContainText(`From @${SENDER.username}`);
-      await expect(card).toContainText('Cash: 250.00 TRY');
+        .filter({ hasText: `From @${SENDER_1.username}` });
+      await expect(offer1Card).toHaveCount(1);
+      await expect(offer1Card).toContainText('Cash: 250.00 TRY');
 
-      await card.getByRole('button', { name: 'Accept' }).click();
+      await offer1Card.getByRole('button', { name: 'Accept' }).click();
 
       await expect(
         receiverPage.getByText(
           'Offer accepted. Payment and delivery are handled by the users outside the platform.',
         ),
       ).toBeVisible();
+
+      const offer2Card = receiverPage
+        .locator('article.card')
+        .filter({ hasText: `From @${SENDER_2.username}` });
+      await expect(offer2Card).toContainText('Cancelled');
     });
   } finally {
-    await senderContext.close();
+    await sender1Context.close();
+    await sender2Context.close();
     await receiverContext.close();
   }
 });
