@@ -1,6 +1,6 @@
 [project]
 name = "collectree-backend"
-version = "0.3.0"
+version = "1.0.0"
 description = "CollecTree REST API (FastAPI modular monolith, ADR-001)"
 requires-python = ">=3.12"
 dependencies = [
