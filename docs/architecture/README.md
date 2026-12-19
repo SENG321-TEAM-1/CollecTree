@@ -99,7 +99,7 @@ Each quality attribute from the non-functional requirements is reached through a
 | TD-1 | The price job runs inside the API process | A long or failing job uses API resources | The job is light; it can move to its own container without code changes | Accepted for the first release |
 | TD-2 | Messages and offers are refreshed by polling | Updates arrive with a delay | WebSocket is a later improvement (ADR-001) | Accepted for the first release |
 | TD-3 | Prices are US asking prices, not Turkish sale prices | Values can differ from the Turkish market | Clear label in the interface; a better source can be added behind the interface | Accepted, documented in ADR-003 |
-| TD-4 | Dependency rules are checked only in code review | A wrong import can break module boundaries | Add an automated import check in CI in Sprint 3 | Planned |
+| TD-4 | Dependency rules were checked only in code review | A wrong import could break module boundaries | `import-linter` checks rule 2 of the C4 model (section 3.2) in the `backend-tests` CI job (#193) | Resolved in the final release |
 
 ---
 

@@ -710,6 +710,56 @@ a:hover {
   margin-top: 0.75rem;
 }
 
+/* Messages (US-05) */
+.message-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.message {
+  max-width: 75%;
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.85rem;
+}
+
+.message-mine {
+  align-self: flex-end;
+  background: #eaf0ff;
+  border-color: var(--primary);
+}
+
+.message-meta {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-size: 0.85rem;
+}
+
+.message-text {
+  margin: 0.25rem 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-end {
+  height: 0;
+}
+
+.field textarea {
+  font: inherit;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  resize: vertical;
+}
+
 /* Offers (US-09.2) */
 .field-label {
   font-size: 0.9rem;

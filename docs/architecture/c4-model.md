@@ -187,7 +187,7 @@ Arrows show "uses the service of". Every module also uses `core`; those arrows a
 
 ### 3.2 Dependency rules
 
-These rules keep the modules independent, so that each can be built and tested by a different team member. Reviewers check them (code review guidelines, "module boundaries").
+These rules keep the modules independent, so that each can be built and tested by a different team member. Reviewers check them (code review guidelines, "module boundaries"), and since the final release the `backend-tests` CI job checks rule 2 with `import-linter` (`[tool.importlinter]` in `backend/pyproject.toml`): the job fails when a module imports a module above it, or when `offers`, `messaging`, and `users` import each other. The router imports of rules 3 and 4 are listed there as the only exceptions.
 
 1. **A module reads and writes only its own tables.** It uses another module only by calling that module's service, never its tables or SQLAlchemy models. Example: `offers` asks `collection` whether an item belongs to the sender; it does not query `collection_items`.
 2. **Services depend only on modules lower in this order:** `core` → `auth` → `catalog` → `collection` → `pricing` → (`offers`, `messaging`, `users`). There are no cycles. `offers` and `messaging` never use each other.
