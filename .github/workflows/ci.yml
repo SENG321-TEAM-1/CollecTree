@@ -133,6 +133,25 @@ jobs:
           path: backend/junit.xml
           if-no-files-found: warn
 
+  sonarqube:
+    runs-on: ubuntu-latest
+    needs: backend-tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download backend coverage report
+        uses: actions/download-artifact@v4
+        with:
+          name: backend-coverage-report
+          path: backend
+
+      - name: Run SonarQube Cloud analysis
+        uses: SonarSource/sonarqube-scan-action@v9
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
   frontend-build:
     runs-on: ubuntu-latest
     defaults:
