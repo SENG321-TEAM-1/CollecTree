@@ -37,7 +37,7 @@ test('sender creates a cash offer and receiver accepts it', async ({ browser }) 
       await registerUser(receiverPage, RECEIVER);
     });
 
-    await test.step('Receiver adds an item to their collection', async () => {
+    await test.step('Receiver adds an item and opens it for trade', async () => {
       await receiverPage.getByRole('link', { name: '+ Add item', exact: true }).click();
       await expect(receiverPage).toHaveURL(/\/collection\/new$/);
 
@@ -57,6 +57,12 @@ test('sender creates a cash offer and receiver accepts it', async ({ browser }) 
       const match = editHref && editHref.match(/\/items\/(\d+)\/edit/);
       expect(match, 'expected created item id in edit link').not.toBeNull();
       targetItemId = match[1];
+
+      await card.getByRole('link', { name: 'Edit item' }).click();
+      await expect(receiverPage).toHaveURL(new RegExp(`/items/${targetItemId}/edit$`));
+      await receiverPage.getByLabel('Open for trade').check();
+      await receiverPage.getByRole('button', { name: 'Save changes' }).click();
+      await expect(receiverPage.getByText('Changes saved.')).toBeVisible();
     });
 
     await test.step('Sender submits a cash offer for the item', async () => {
