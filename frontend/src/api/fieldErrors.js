@@ -1,4 +1,4 @@
-import { ApiError, getErrorMessage } from './errors';
+import { ApiError, getErrorMessage } from './errors.js';
 
 /**
  * Split an API error into messages under form fields and one message above the form.

@@ -50,7 +50,7 @@ Every sprint release on `main` gets a tag and a GitHub release with the list of 
 
 **Readability**
 - [ ] Names explain what things are; no unused code or commented-out blocks.
-- [ ] The module boundaries in ADR-001 are respected (for example, `offers` does not query `messaging` tables directly).
+- [ ] The module boundaries in ADR-001 are respected (for example, `offers` does not query `messaging` tables directly). The import order of the modules is checked by `lint-imports` in CI; the reviewer checks that a module uses another module only through its service.
 
 **Security**
 - [ ] No passwords, tokens, or `.env` files are committed.
