@@ -1,9 +1,9 @@
 openapi: 3.1.0
 info:
   title: CollecTree API
-  version: 0.2.0
+  version: 1.0.0
   description: |
-    API contract, Sprint 2 draft. Data model and business rules: docs/architecture/domain-model.md.
+    API contract of the final release. Data model and business rules: docs/architecture/domain-model.md.
     All prices are in Turkish lira (TRY).
     The platform does not process payments; cash amounts in offers are only information.
 

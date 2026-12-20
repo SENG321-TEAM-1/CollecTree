@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Project | CollecTree |
-| Course | BM 321 / SENG 321 Software Engineering — Sprint 1, updated in Sprint 2 |
-| Version | 0.2.0 (draft) |
+| Course | BM 321 / SENG 321 Software Engineering — Sprint 1, updated in Sprint 2 and for the final release |
+| Version | 1.0.0 |
 | Owner (Accountable) | Berke Akman — Lead Software Architect |
 | Consulted | Elif Zahide Arat (Product Owner), Ata Eren Atlı (Implementation), Kemal Yusuf Ateşer (QA) |
 | Informed | Feyza Sayar (Scrum Master), Çağrı Baynal (DevOps) |
@@ -47,7 +47,7 @@ flowchart TB
 
 | ID | Assumption | Validation action |
 |---|---|---|
-| AS-1 | A public source for diecast market prices is reachable. Proposed source: the eBay Browse API (ADR-003). | Price source spike in Sprint 2 (#96); the result accepts or changes ADR-003. |
+| AS-1 | A public source for diecast market prices is reachable. Source: the eBay Browse API (ADR-003). | Confirmed by the price source spike in Sprint 2 (#96); ADR-003 was accepted on 2026-11-19. |
 | AS-2 | Daily price updates are sufficient; collectors do not need minute-by-minute prices. | Product Owner confirms with 3–5 collectors. |
 | AS-3 | A pre-filled catalogue of popular models can be prepared by the team for the demo. | Implementation engineer prepares a seed file. |
 | AS-4 | TRY is the display currency for all users in the first release. | Product Owner confirms. |
