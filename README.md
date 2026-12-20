@@ -4,6 +4,35 @@
 [![Validate OpenAPI](https://github.com/SENG321-TEAM-1/CollecTree/actions/workflows/validate-openapi.yml/badge.svg?branch=develop)](https://github.com/SENG321-TEAM-1/CollecTree/actions/workflows/validate-openapi.yml)
 [![Check docs](https://github.com/SENG321-TEAM-1/CollecTree/actions/workflows/check-docs.yml/badge.svg?branch=develop)](https://github.com/SENG321-TEAM-1/CollecTree/actions/workflows/check-docs.yml)
 
+CollecTree is a web platform for diecast model collectors. They keep their collection with purchase prices, see its daily market value in Turkish lira, and trade with other collectors through direct messages and formal offers. Version 1.0.0 delivers all ten user stories of the product backlog (48 story points).
+
+## What you can do
+
+| Feature | User story | Page in the app |
+|---|---|---|
+| Register and log in | [US-01](https://github.com/SENG321-TEAM-1/CollecTree/issues/4), [US-06](https://github.com/SENG321-TEAM-1/CollecTree/issues/21) | Register, Log in |
+| Add a model from the catalogue with its purchase price, then edit or remove it | [US-02](https://github.com/SENG321-TEAM-1/CollecTree/issues/5), [US-10](https://github.com/SENG321-TEAM-1/CollecTree/issues/107), [US-07](https://github.com/SENG321-TEAM-1/CollecTree/issues/22) | Add Item, My Collection |
+| See the daily market price of each model | [US-08](https://github.com/SENG321-TEAM-1/CollecTree/issues/23) | Price history |
+| See the value and the profit or loss of the collection over time | [US-03](https://github.com/SENG321-TEAM-1/CollecTree/issues/6) | Portfolio |
+| View the collection of another collector, filtered by brand, scale, and series; purchase prices stay private | [US-04](https://github.com/SENG321-TEAM-1/CollecTree/issues/7) | Public profile (`/users/<username>`) |
+| Send direct messages to another collector | [US-05](https://github.com/SENG321-TEAM-1/CollecTree/issues/8) | Messages |
+| Offer items, cash, or both for an item; accept, reject, or withdraw | [US-09](https://github.com/SENG321-TEAM-1/CollecTree/issues/24) | Make offer, My Offers |
+
+CollecTree does not process payments or deliveries: the users agree on them outside the platform.
+
+## Documentation
+
+| Topic | Where |
+|---|---|
+| Requirements: SRS, product backlog, non-functional requirements | [`docs/requirements/`](docs/requirements/) |
+| Architecture: C4 model, UML, domain model, deployment, technical debt | [`docs/architecture/README.md`](docs/architecture/README.md) |
+| Architecture decisions | [`docs/adr/`](docs/adr/) |
+| API contract (OpenAPI 3.1) | [`api/openapi.yaml`](api/openapi.yaml) |
+| Screens and user flows | [`docs/design/`](docs/design/) |
+| Test plan and reports | [`docs/testing/`](docs/testing/) |
+| Sprint and release records | [`docs/process/`](docs/process/) |
+| Individual contributions | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) |
+
 ## Run CollecTree
 
 ### With Docker (recommended)
@@ -33,6 +62,8 @@ The first start takes a few minutes. The backend creates the database tables and
 | See the logs of the backend | `docker compose logs -f backend` |
 | Delete all data and start empty | `docker compose down -v` |
 
+**A first tour:** register an account, add two models with "Add Item", and open "Portfolio" to see their market value and your profit or loss. Register a second account in a private window, open the profile of the first one (`http://localhost:8080/users/<username>`), send a message, and make an offer for an item that is open for trade. The first account answers the offer on "My Offers".
+
 **The `.env` file** holds the database password, the JWT secret, and the price provider. The values of `.env.example` are enough to try the system on your computer. For any other use, set a long random `JWT_SECRET` and a new `POSTGRES_PASSWORD` (change the password in `DATABASE_URL` too). Never commit `.env`.
 
 ### Without Docker (for development)
@@ -49,6 +80,8 @@ A pull request to `develop` or `main` can be merged only when these checks pass 
 | `backend-tests` | `ruff` lint and format, `pytest` with PostgreSQL 16, fails below 50% coverage |
 | `frontend-build` | ESLint and the production build |
 | `docker-smoke` | Starts the system with Docker Compose and waits for the health check |
+| `e2e` | Starts the system with Docker Compose and runs the Playwright end-to-end tests of [`e2e/`](e2e/) |
+| `sonarqube` | Static code analysis on SonarQube Cloud (see below) |
 | `validate-openapi` | Validates `api/openapi.yaml` |
 | `render-mermaid` | Renders every Mermaid diagram of the documents |
 
@@ -248,7 +281,8 @@ To simplify and digitalize diecast collection management, show collectors the re
 
 ### 5.3 Agile Process Management, Stand-up, and Retrospective Records
 Sprint 2 records: [docs/process/sprint-2.md](docs/process/sprint-2.md)  
-Sprint 3 records: [docs/process/sprint-3.md](docs/process/sprint-3.md)
+Sprint 3 records: [docs/process/sprint-3.md](docs/process/sprint-3.md)  
+Final release records: [docs/process/final.md](docs/process/final.md)
 
 #### A. Board Administration (GitHub Projects)
 Our board has five columns, so every requirement can be traced to its delivery:
