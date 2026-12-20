@@ -165,7 +165,6 @@ export function AddItemPage() {
             placeholder="Type a model name, brand, or series (e.g. Skyline, MiniGT, Boulevard)..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            autoFocus
           />
           <small className="field-hint">
             Results update as you type. Market values show international listing prices (eBay),
@@ -254,21 +253,22 @@ export function AddItemPage() {
           </div>
         </div>
 
-        <label className="toggle-row" htmlFor="add-openForTrade">
+        <div className="toggle-row">
           <input
             id="add-openForTrade"
             name="openForTrade"
             type="checkbox"
+            aria-describedby="add-openForTrade-hint"
             checked={values.openForTrade}
             onChange={handleChange}
           />
-          <span>
-            <strong>Open for trade</strong>
-            <small className="muted">
+          <div>
+            <label htmlFor="add-openForTrade">Open for trade</label>
+            <small id="add-openForTrade-hint" className="muted">
               Allow other collectors to send trade or cash offers for this item.
             </small>
-          </span>
-        </label>
+          </div>
+        </div>
         {fieldMessage('openForTrade')}
 
         <div className="form-actions">

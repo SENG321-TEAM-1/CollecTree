@@ -1,5 +1,5 @@
-import { ApiError } from '../api/errors';
-import { splitFieldErrors } from '../api/fieldErrors';
+import { ApiError } from '../api/errors.js';
+import { splitFieldErrors } from '../api/fieldErrors.js';
 
 /**
  * Registration rules from US-01 (#4) and `RegisterRequest` in api/openapi.yaml.
@@ -13,7 +13,8 @@ export const PASSWORD_MIN = 8;
 /** bcrypt refuses passwords longer than 72 bytes (not characters). */
 export const PASSWORD_MAX_BYTES = 72;
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** The parts of the domain never contain a dot, so the check takes linear time. */
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 
 export const FIELDS = ['username', 'email', 'password'];
 
