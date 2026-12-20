@@ -8,6 +8,157 @@ This file lists what each team member did in each sprint and links to the GitHub
 
 Changes reach `develop` through squash-merged pull requests, so each merged pull request is one commit on `develop` with the pull request author as the commit author.
 
+## Final Release: Social Discovery, Messaging, Offers, and Quality Reports
+
+<!-- DRAFT: covers 14 to 20 December 2026. Complete on 26 December with the work until the release, then remove this line. -->
+
+The final release ran from 14 to 27 December 2026. Its issues and pull requests are in the [Final milestone](https://github.com/SENG321-TEAM-1/CollecTree/milestone/3). The counts below cover 14 to 20 December.
+
+### Summary
+
+| Name | GitHub | Role | Issues opened | Commits on `develop` / `main` | Pull requests merged | Pull requests reviewed |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| Elif Zahide Arat | [@elifarat](https://github.com/elifarat) | Product Owner and Requirements Engineer | 0 | 0 | 0 | 2 |
+| Feyza Sayar | [@feyzasayar001](https://github.com/feyzasayar001) | Scrum Master and Agile Process Coach | 0 | 1 | 1 | 0 |
+| Berke Akman | [@berkeakman0](https://github.com/berkeakman0) | Lead Software Architect and Technical Lead | 15 | 6 | 6 | 13 |
+| Kemal Yusuf Ateşer | [@kemalyusufateser](https://github.com/kemalyusufateser) | Quality Assurance and Test Automation Engineer | 0 | 2 | 2 | 2 |
+| Çağrı Baynal | [@CagriBaynal](https://github.com/CagriBaynal) | DevOps and CI/CD Infrastructure Engineer | 0 | 3 | 3 | 1 |
+| Ata Eren Atlı | [@atalirr](https://github.com/atalirr) | Implementation and Integration Engineer | 0 | 3 | 3 | 5 |
+
+Reviews count the pull requests of other members that the member reviewed (approved, commented, or requested changes).
+
+---
+
+### Elif Zahide Arat
+
+- **Responsibilities:** Product Owner acceptance of the final stories and the traceability matrix (#195).
+
+**Work done**
+
+- Tested US-04, US-05, and US-09 in the running system with two and three users and accepted them on their issues ([#7](https://github.com/SENG321-TEAM-1/CollecTree/issues/7), [#8](https://github.com/SENG321-TEAM-1/CollecTree/issues/8), [#24](https://github.com/SENG321-TEAM-1/CollecTree/issues/24)); closed US-05.
+- Reviewed the module dependency rules (#201) and the final architecture documents (#216) as code owner of the architecture documents.
+
+**Issues:** none opened.
+
+**Pull requests:** none merged yet.
+
+**Commits:** none yet.
+
+**Reviews:** [#201](https://github.com/SENG321-TEAM-1/CollecTree/pull/201), [#216](https://github.com/SENG321-TEAM-1/CollecTree/pull/216).
+
+**Open at the time of this draft:** [#202](https://github.com/SENG321-TEAM-1/CollecTree/pull/202) Add the traceability matrix (draft).
+
+---
+
+### Feyza Sayar
+
+- **Responsibilities:** Final release process records: planning, stand-up and impediment logs, review, and retrospective (#196).
+
+**Work done**
+
+- Created the final release process records (`docs/process/final.md`): the Sprint 3 retrospective actions, the scope, the timeline, and the tasks of the final release.
+
+**Issues:** none opened.
+
+**Pull requests:** [#204](https://github.com/SENG321-TEAM-1/CollecTree/pull/204) Add the final release process records.
+
+**Commits:** [`72b6788`](https://github.com/SENG321-TEAM-1/CollecTree/commit/72b678842089c9d32743159cbd991d154d13d84f).
+
+**Reviews:** none.
+
+---
+
+### Berke Akman
+
+- **Responsibilities:** Architecture, direct messaging (US-05), code reviews, the release, and the submission (#193, #194, #197, #198).
+
+**Work done**
+
+- Created the final milestone tasks #187 to #198 and assigned them by role.
+- Implemented US-05: the conversation and message endpoints with the rules BR-11 and BR-12, and the inbox and conversation pages.
+- Added the module dependency rules of the C4 model to CI with import-linter (TD-4).
+- Fixed the six SonarQube findings of the frontend and aligned the architecture documents and the OpenAPI contract with the final code.
+- Reviewed the pull requests of the other members as code owner; tested the offer flow and the public profile in the browser and found the concurrent-accept race in #207.
+- Prepared the slides, the demo script, the jury questions, and the drafts of the release notes and the submission.
+
+**Issues:** [#187](https://github.com/SENG321-TEAM-1/CollecTree/issues/187), [#188](https://github.com/SENG321-TEAM-1/CollecTree/issues/188), [#189](https://github.com/SENG321-TEAM-1/CollecTree/issues/189), [#190](https://github.com/SENG321-TEAM-1/CollecTree/issues/190), [#191](https://github.com/SENG321-TEAM-1/CollecTree/issues/191), [#192](https://github.com/SENG321-TEAM-1/CollecTree/issues/192), [#193](https://github.com/SENG321-TEAM-1/CollecTree/issues/193), [#194](https://github.com/SENG321-TEAM-1/CollecTree/issues/194), [#195](https://github.com/SENG321-TEAM-1/CollecTree/issues/195), [#196](https://github.com/SENG321-TEAM-1/CollecTree/issues/196), [#197](https://github.com/SENG321-TEAM-1/CollecTree/issues/197), [#198](https://github.com/SENG321-TEAM-1/CollecTree/issues/198), [#214](https://github.com/SENG321-TEAM-1/CollecTree/issues/214), [#221](https://github.com/SENG321-TEAM-1/CollecTree/issues/221), [#222](https://github.com/SENG321-TEAM-1/CollecTree/issues/222).
+
+**Pull requests:** [#199](https://github.com/SENG321-TEAM-1/CollecTree/pull/199) Add the conversation and message endpoints, [#200](https://github.com/SENG321-TEAM-1/CollecTree/pull/200) Build the inbox and conversation pages, [#201](https://github.com/SENG321-TEAM-1/CollecTree/pull/201) Check the module dependency rules in CI, [#215](https://github.com/SENG321-TEAM-1/CollecTree/pull/215) Fix the SonarQube findings in the frontend code, [#216](https://github.com/SENG321-TEAM-1/CollecTree/pull/216) Align the architecture documents with the final release, [#217](https://github.com/SENG321-TEAM-1/CollecTree/pull/217) Set the version to 1.0.0 for the final release.
+
+**Commits:** [`d2aa82a`](https://github.com/SENG321-TEAM-1/CollecTree/commit/d2aa82a58b58e46272e18525ebed32310732af09), [`92713b6`](https://github.com/SENG321-TEAM-1/CollecTree/commit/92713b69d8999f2e7097c4c1eaeef9006a6b78a8), [`4409f52`](https://github.com/SENG321-TEAM-1/CollecTree/commit/4409f52fb2f7dc47f77e593c7bea22ef8afe69aa), [`7947c2a`](https://github.com/SENG321-TEAM-1/CollecTree/commit/7947c2a060b06d5196591cc2d6e4f13a5530c377), [`a0b0057`](https://github.com/SENG321-TEAM-1/CollecTree/commit/a0b0057da024adfda9883c75849bf488be8a7a36), [`0bf7f4e`](https://github.com/SENG321-TEAM-1/CollecTree/commit/0bf7f4e91672e2ca6f52011240d173d64baa824b).
+
+**Reviews:** [#204](https://github.com/SENG321-TEAM-1/CollecTree/pull/204), [#205](https://github.com/SENG321-TEAM-1/CollecTree/pull/205), [#206](https://github.com/SENG321-TEAM-1/CollecTree/pull/206), [#207](https://github.com/SENG321-TEAM-1/CollecTree/pull/207), [#208](https://github.com/SENG321-TEAM-1/CollecTree/pull/208), [#209](https://github.com/SENG321-TEAM-1/CollecTree/pull/209), [#210](https://github.com/SENG321-TEAM-1/CollecTree/pull/210), [#211](https://github.com/SENG321-TEAM-1/CollecTree/pull/211), [#212](https://github.com/SENG321-TEAM-1/CollecTree/pull/212), [#213](https://github.com/SENG321-TEAM-1/CollecTree/pull/213), [#218](https://github.com/SENG321-TEAM-1/CollecTree/pull/218), [#219](https://github.com/SENG321-TEAM-1/CollecTree/pull/219), [#220](https://github.com/SENG321-TEAM-1/CollecTree/pull/220).
+
+**Open at the time of this draft:** [#223](https://github.com/SENG321-TEAM-1/CollecTree/pull/223) price history page, [#224](https://github.com/SENG321-TEAM-1/CollecTree/pull/224) README.
+
+---
+
+### Kemal Yusuf Ateşer
+
+- **Responsibilities:** Test automation of the final release: end-to-end tests, API tests of the final stories, and the test report (#189, #190, #191, #84, #85, #86).
+
+**Work done**
+
+- Set up Playwright end-to-end tests that run in CI against the system started with Docker Compose, with the main journey of the MVP.
+- Added the missing API tests of the US-05 acceptance criteria.
+- Wrote the end-to-end tests of the messaging and the offer flows and the missing API tests of US-09.
+
+**Issues:** none opened.
+
+**Pull requests:** [#206](https://github.com/SENG321-TEAM-1/CollecTree/pull/206) Set up the end-to-end tests with Playwright, [#209](https://github.com/SENG321-TEAM-1/CollecTree/pull/209) Add the missing API tests of the US-05 acceptance criteria.
+
+**Commits:** [`0975bb3`](https://github.com/SENG321-TEAM-1/CollecTree/commit/0975bb35928c9407ea62cd9e67bdfc4fabc44e7a), [`d2b86d6`](https://github.com/SENG321-TEAM-1/CollecTree/commit/d2b86d6edb58b3410c554d4311372139a8a69165).
+
+**Reviews:** [#199](https://github.com/SENG321-TEAM-1/CollecTree/pull/199), [#207](https://github.com/SENG321-TEAM-1/CollecTree/pull/207).
+
+**Open at the time of this draft:** [#210](https://github.com/SENG321-TEAM-1/CollecTree/pull/210), [#218](https://github.com/SENG321-TEAM-1/CollecTree/pull/218), [#219](https://github.com/SENG321-TEAM-1/CollecTree/pull/219).
+
+---
+
+### Çağrı Baynal
+
+- **Responsibilities:** SonarQube analysis and report, and the social discovery story US-04 (#187, #188, #62, #63).
+
+**Work done**
+
+- Added the SonarQube Cloud analysis to CI with the backend coverage report.
+- Implemented the public profile endpoint and connected the public profile page to the API with the brand, scale, and series filters.
+- Wrote the draft of the SonarQube and technical-debt report with a reason for each of the 19 first security warnings.
+
+**Issues:** none opened.
+
+**Pull requests:** [#211](https://github.com/SENG321-TEAM-1/CollecTree/pull/211) Analyse the code with SonarQube in CI, [#212](https://github.com/SENG321-TEAM-1/CollecTree/pull/212) Implement the public user profile endpoint, [#213](https://github.com/SENG321-TEAM-1/CollecTree/pull/213) Connect the public profile page to the API and add collection filters.
+
+**Commits:** [`abf283d`](https://github.com/SENG321-TEAM-1/CollecTree/commit/abf283dd57070f0588669aabb69def5ff84aec17), [`58df90f`](https://github.com/SENG321-TEAM-1/CollecTree/commit/58df90f2ebde2b83d1ef301678b142058453275f), [`ec626b2`](https://github.com/SENG321-TEAM-1/CollecTree/commit/ec626b276d26fbfc44f15c62b3e0502a32961b79).
+
+**Reviews:** [#201](https://github.com/SENG321-TEAM-1/CollecTree/pull/201).
+
+**Open at the time of this draft:** [#220](https://github.com/SENG321-TEAM-1/CollecTree/pull/220) SonarQube report (draft).
+
+---
+
+### Ata Eren Atlı
+
+- **Responsibilities:** Trade and cash offers (US-09) and the portfolio fix (#76, #78, #192).
+
+**Work done**
+
+- Implemented the offer endpoints with row locks and atomic status changes, and fixed the concurrent-accept race found in the review.
+- Built the make offer and my offers pages.
+- Fixed the "1 model" label of the portfolio card.
+
+**Issues:** none opened.
+
+**Pull requests:** [#205](https://github.com/SENG321-TEAM-1/CollecTree/pull/205) Fix the "1 model" label on the portfolio card, [#207](https://github.com/SENG321-TEAM-1/CollecTree/pull/207) Implement the offer endpoints and atomic status transitions, [#208](https://github.com/SENG321-TEAM-1/CollecTree/pull/208) Implement the make offer and my offers pages.
+
+**Commits:** [`a983c2a`](https://github.com/SENG321-TEAM-1/CollecTree/commit/a983c2a485458c8de3af45cba9ede416e9665f6d), [`e25eabb`](https://github.com/SENG321-TEAM-1/CollecTree/commit/e25eabbe535e1651ca627dfc3d304770b01d3909), [`488708f`](https://github.com/SENG321-TEAM-1/CollecTree/commit/488708fd399f357b40c0474a8253930c5dbdc30f).
+
+**Reviews:** [#199](https://github.com/SENG321-TEAM-1/CollecTree/pull/199), [#200](https://github.com/SENG321-TEAM-1/CollecTree/pull/200), [#201](https://github.com/SENG321-TEAM-1/CollecTree/pull/201), [#215](https://github.com/SENG321-TEAM-1/CollecTree/pull/215), [#217](https://github.com/SENG321-TEAM-1/CollecTree/pull/217).
+
+**Open at the time of this draft:** [#221](https://github.com/SENG321-TEAM-1/CollecTree/issues/221) Explore page.
+
+---
+
 ## Sprint 3: MVP, CI Pipeline, and Unit Tests
 
 Sprint 3 ran from 30 November to 14 December 2026. The counts below cover the work from the start of Sprint 3 until 13 December, before this update and the release pull request. Most Sprint 3 issues and pull requests are in the [Sprint 3 milestone](https://github.com/SENG321-TEAM-1/CollecTree/milestone/2).
