@@ -142,10 +142,19 @@ export const apiClient = {
   // Users
   getUserProfile(username) {
     if (USE_MOCKS) {
-      return Promise.resolve(
-        username === mockCurrentUser.username
-          ? mockCurrentUser
-          : { ...mockPublicUser, username: username || mockPublicUser.username },
+      const normalized = (username || '').trim().toLowerCase();
+      if (normalized === mockCurrentUser.username.toLowerCase()) {
+        return Promise.resolve(mockCurrentUser);
+      }
+      if (normalized === mockPublicUser.username.toLowerCase()) {
+        return Promise.resolve(mockPublicUser);
+      }
+      return Promise.reject(
+        new ApiError({
+          message: 'This user does not exist.',
+          status: 404,
+          code: 'USER_NOT_FOUND',
+        }),
       );
     }
     return apiRequest(`/users/${encodeURIComponent(username)}`);
@@ -195,11 +204,33 @@ export const apiClient = {
   // Collection
   listUserItems(username, params = {}) {
     if (USE_MOCKS) {
-      return Promise.resolve(
-        username === mockCurrentUser.username
-          ? [...mockCollectionItems]
-          : [...mockPublicCollectionItems],
+      const normalized = (username || '').trim().toLowerCase();
+      let source;
+      if (normalized === mockCurrentUser.username.toLowerCase()) {
+        source = mockCollectionItems;
+      } else if (normalized === mockPublicUser.username.toLowerCase()) {
+        source = mockPublicCollectionItems;
+      } else {
+        return Promise.reject(
+          new ApiError({
+            message: 'This user does not exist.',
+            status: 404,
+            code: 'USER_NOT_FOUND',
+          }),
+        );
+      }
+      const brand = (params.brand || '').trim().toLowerCase();
+      const scale = (params.scale || '').trim().toLowerCase();
+      const series = (params.series || '').trim().toLowerCase();
+      const filtered = source.filter(
+        (item) =>
+          (!brand || item.model.brand.toLowerCase() === brand) &&
+          (!scale || item.model.scale.toLowerCase() === scale) &&
+          (!series || (item.model.series || '').toLowerCase() === series),
       );
+      const offset = Number(params.offset ?? 0);
+      const limit = Number(params.limit ?? 20);
+      return Promise.resolve(filtered.slice(offset, offset + limit));
     }
     return apiRequest(`/users/${encodeURIComponent(username)}/items${buildQuery(params)}`);
   },

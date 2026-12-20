@@ -269,11 +269,15 @@ a:hover {
   font-weight: 500;
 }
 
-.field input {
+.field input,
+.field select {
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: 7px;
   font-size: 0.95rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
 }
 
 .field input.input-error {
@@ -805,4 +809,25 @@ a:hover {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
+}
+
+/* Public profile collection filters (US-04, #63) */
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.filter-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filter-bar-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
 }
