@@ -78,7 +78,7 @@ A pull request to `develop` or `main` can be merged only when these checks pass 
 | Check | What it does |
 |---|---|
 | `backend-tests` | `ruff` lint and format, `pytest` with PostgreSQL 16, fails below 50% coverage |
-| `frontend-build` | ESLint and the production build |
+| `frontend-build` | ESLint, the frontend unit tests (`npm test`), and the production build |
 | `docker-smoke` | Starts the system with Docker Compose and waits for the health check |
 | `e2e` | Starts the system with Docker Compose and runs the Playwright end-to-end tests of [`e2e/`](e2e/) |
 | `sonarqube` | Static code analysis on SonarQube Cloud (see below) |
