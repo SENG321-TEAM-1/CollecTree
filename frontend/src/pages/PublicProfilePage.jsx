@@ -124,7 +124,11 @@ function PublicCollectionSection({ loading, items, activeFilters, isOwnProfile }
                   Make offer
                 </Link>
               )}
-              <Link to={`/models/${item.model.id}/prices`} className="btn btn-secondary">
+              <Link
+                  to={`/models/${item.model.id}/prices`}
+                  state={{ model: item.model }}
+                  className="btn btn-secondary"
+                >
                 Price history
               </Link>
             </div>
