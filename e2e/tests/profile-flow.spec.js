@@ -55,7 +55,7 @@ test('Public profile flow: view profile and Send message visibility', async ({
   await test.step('Viewer sees owner public profile and Send message button', async () => {
     await page.goto(`/users/${owner.username}`);
 
-    await expect(page.getByText(`@${owner.username}`)).toBeVisible();
+    await expect(page.getByRole('heading', { name: `@${owner.username}` })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Send message' })).toBeVisible();
   });
 
@@ -64,7 +64,7 @@ test('Public profile flow: view profile and Send message visibility', async ({
     await login(page, owner.email, owner.password);
 
     await page.goto(`/users/${owner.username}`);
-    await expect(page.getByText(`@${owner.username}`)).toBeVisible();
+    await expect(page.getByRole('heading', { name: `@${owner.username}` })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Send message' })).toHaveCount(0);
   });
 });
