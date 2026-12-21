@@ -8,7 +8,7 @@ const NAV_ITEMS = [
   { to: '/portfolio', label: 'Portfolio' },
   { to: '/offers', label: 'My Offers' },
   { to: '/messages', label: 'Messages' },
-  { to: '/users/berke_diecast', label: 'Explore' },
+  { to: '/explore', label: 'Explore' },
 ];
 
 export function Layout() {
