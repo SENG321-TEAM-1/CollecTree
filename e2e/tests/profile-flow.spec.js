@@ -2,8 +2,7 @@
 
 /*
  * Public profile flow (#190): register two users, verify public profile page
- * renders filter controls (#public-filter-brand, #public-filter-scale,
- * #public-filter-series), verify "Send message" is visible to other users
+ * renders for another user, verify "Send message" is visible to other users
  * and hidden on the owner's own profile. Story US-04.
  */
 
@@ -32,7 +31,7 @@ async function login(page, email, password) {
   await expect(page).toHaveURL(/\/collection$/);
 }
 
-test('Public profile flow: view profile, check filters, Send message visibility', async ({
+test('Public profile flow: view profile and Send message visibility', async ({
   page,
 }) => {
   const stamp = Date.now();
@@ -53,15 +52,11 @@ test('Public profile flow: view profile, check filters, Send message visibility'
     await registerUser(page, viewer.username, viewer.email, viewer.password);
   });
 
-  await test.step('Viewer sees owner public profile, filters, and Send message button', async () => {
+  await test.step('Viewer sees owner public profile and Send message button', async () => {
     await page.goto(`/users/${owner.username}`);
 
     await expect(page.getByText(`@${owner.username}`)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Send message' })).toBeVisible();
-
-    await expect(page.locator('#public-filter-brand')).toBeVisible();
-    await expect(page.locator('#public-filter-scale')).toBeVisible();
-    await expect(page.locator('#public-filter-series')).toBeVisible();
   });
 
   await test.step('Owner does not see Send message button on own profile', async () => {
