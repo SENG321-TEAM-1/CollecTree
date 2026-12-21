@@ -12,6 +12,7 @@ import {
 import { apiClient } from '../api/client';
 import { getErrorMessage } from '../api/errors';
 import { PageShell } from '../components/PageShell';
+import { PRIMARY_COLOR } from '../theme';
 import { latestPrice, priceHistoryTitle } from './priceHistory';
 
 const tryFormat = new Intl.NumberFormat('en-US', {
@@ -131,9 +132,9 @@ export function ModelPriceHistoryPage() {
                   type="monotone"
                   dataKey="price"
                   name="Market price"
-                  stroke="#1f5eff"
+                  stroke={PRIMARY_COLOR}
                   strokeWidth={2}
-                  dot={{ r: 4, fill: '#1f5eff' }}
+                  dot={{ r: 4, fill: PRIMARY_COLOR }}
                   isAnimationActive={false}
                 />
               </LineChart>
