@@ -166,7 +166,12 @@ def update_offer_status(
     item_ids = sorted({offer.target_item_id, *offered_ids})
     collection.lock_items(db, item_ids, active_only=False)
 
-    locked_offer = db.scalar(select(Offer).where(Offer.id == offer_id).with_for_update())
+    locked_offer = db.scalar(
+        select(Offer)
+        .where(Offer.id == offer_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
     if locked_offer is None or locked_offer.status != PENDING:
         raise ProblemError(
             409,

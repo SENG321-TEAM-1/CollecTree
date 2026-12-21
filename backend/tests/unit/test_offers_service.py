@@ -5,7 +5,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 
 import pytest
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, update
 from sqlalchemy.orm import Session
 
 import app.models  # noqa: F401
@@ -237,3 +237,38 @@ def test_accepting_offer_cancels_overlapping_offers_and_closes_items(
         )
     assert already_answered.value.status == 409
     assert already_answered.value.code == "OFFER_NOT_PENDING"
+
+
+def test_concurrent_status_change_after_initial_read_returns_409(
+    db: Session, trade_setup: dict[str, object], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Locked offer query refreshes identity-map state modified before row lock completes."""
+    berke: User = trade_setup["berke"]  # type: ignore[assignment]
+    ata: User = trade_setup["ata"]  # type: ignore[assignment]
+    berke_open: CollectionItem = trade_setup["berke_open"]  # type: ignore[assignment]
+
+    offer, _ = service.create_offer(
+        db, sender=ata, target_item_id=berke_open.id, cash_amount=Decimal("250.00")
+    )
+
+    real_lock_items = service.collection.lock_items
+
+    def _simulate_concurrent_cancel(
+        session: Session, item_ids: list[int], *, active_only: bool = True
+    ) -> dict[int, CollectionItem]:
+        result = real_lock_items(session, item_ids, active_only=active_only)
+        # Update DB row without updating session identity map (mimics another committed tx).
+        session.execute(
+            update(Offer)
+            .where(Offer.id == offer.id)
+            .values(status="CANCELLED")
+            .execution_options(synchronize_session=False)
+        )
+        return result
+
+    monkeypatch.setattr(service.collection, "lock_items", _simulate_concurrent_cancel)
+
+    with pytest.raises(ProblemError) as exc:
+        service.update_offer_status(db, user_id=berke.id, offer_id=offer.id, status="ACCEPTED")
+    assert exc.value.status == 409
+    assert exc.value.code == "OFFER_NOT_PENDING"
