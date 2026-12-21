@@ -1,4 +1,4 @@
-﻿"""API tests for GET /api/v1/users/{username} (getUserProfile, US-04, #62)."""
+"""API tests for GET /api/v1/users/{username} (getUserProfile, US-04, #62)."""
 
 from datetime import UTC, date, datetime
 from decimal import Decimal
@@ -133,4 +133,3 @@ def test_public_items_expose_open_for_trade_to_anonymous_visitors(
 
     assert by_name["Nissan Skyline GT-R (R34)"]["openForTrade"] is True
     assert by_name["Porsche 911 GT3 RS"]["openForTrade"] is False
-
