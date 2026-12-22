@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
   <rect width="1440" height="900" fill="#F8FAFC"/>
   <rect x="0" y="0" width="1440" height="64" fill="#0F172A"/>
-  <rect x="32" y="16" width="32" height="32" rx="8" fill="#2563EB"/>
+  <rect x="32" y="16" width="32" height="32" rx="8" fill="#2D6A4F"/>
   <text x="48" y="38" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">CT</text>
   <text x="76" y="38" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">CollecTree</text>
   <g id="Frame/RegisterCard">
@@ -22,11 +22,11 @@
     <rect x="508" y="508" width="424" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
     <text x="524" y="535" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#0F172A">••••••••••••</text>
     <g id="Button/Primary">
-      <rect x="508" y="582" width="424" height="48" rx="8" fill="#2563EB" stroke="#2563EB" stroke-width="1.5"/>
+      <rect x="508" y="582" width="424" height="48" rx="8" fill="#2D6A4F" stroke="#2D6A4F" stroke-width="1.5"/>
       <text x="720" y="611" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Create account</text>
     </g>
     <line x1="508" y1="660" x2="932" y2="660" stroke="#E2E8F0"/>
-    <text x="720" y="698" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Already registered? <tspan fill="#2563EB" font-weight="600">Log in</tspan></text>
+    <text x="720" y="698" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Already registered? <tspan fill="#2D6A4F" font-weight="600">Log in</tspan></text>
   </g>
   <g id="Footer/Meta">
     <rect x="0" y="864" width="1440" height="36" fill="#F1F5F9" stroke="#E2E8F0"/>

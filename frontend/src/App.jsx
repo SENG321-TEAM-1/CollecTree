@@ -6,6 +6,7 @@ import { AddItemPage } from './pages/AddItemPage';
 import { ConversationDetailPage } from './pages/ConversationDetailPage';
 import { ConversationsPage } from './pages/ConversationsPage';
 import { EditItemPage } from './pages/EditItemPage';
+import { ExplorePage } from './pages/ExplorePage';
 import { LoginPage } from './pages/LoginPage';
 import { MakeOfferPage } from './pages/MakeOfferPage';
 import { ModelPriceHistoryPage } from './pages/ModelPriceHistoryPage';
@@ -26,6 +27,7 @@ export function App() {
             {/* Public routes */}
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/explore" element={<ExplorePage />} />
             <Route path="/users/:username" element={<PublicProfilePage />} />
             <Route path="/models/:modelId/prices" element={<ModelPriceHistoryPage />} />
 

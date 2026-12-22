@@ -108,7 +108,11 @@ export function MyCollectionPage() {
                 <Link to={`/items/${item.id}/edit`} className="btn btn-secondary">
                   Edit item
                 </Link>
-                <Link to={`/models/${item.model.id}/prices`} className="btn btn-secondary">
+                <Link
+                  to={`/models/${item.model.id}/prices`}
+                  state={{ model: item.model }}
+                  className="btn btn-secondary"
+                >
                   Price history
                 </Link>
                 {confirmingId !== item.id && (

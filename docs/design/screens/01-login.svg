@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
   <rect width="1440" height="900" fill="#F8FAFC"/>
   <rect x="0" y="0" width="1440" height="64" fill="#0F172A"/>
-  <rect x="32" y="16" width="32" height="32" rx="8" fill="#2563EB"/>
+  <rect x="32" y="16" width="32" height="32" rx="8" fill="#2D6A4F"/>
   <text x="48" y="38" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">CT</text>
   <text x="76" y="38" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">CollecTree</text>
   <text x="1408" y="38" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#CBD5E1">Diecast Collector Portfolio &amp; Social Trading</text>
@@ -19,11 +19,11 @@
     <rect x="508" y="448" width="424" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
     <text x="524" y="475" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#0F172A">••••••••••••</text>
     <g id="Button/Primary">
-      <rect x="508" y="524" width="424" height="48" rx="8" fill="#2563EB" stroke="#2563EB" stroke-width="1.5"/>
+      <rect x="508" y="524" width="424" height="48" rx="8" fill="#2D6A4F" stroke="#2D6A4F" stroke-width="1.5"/>
       <text x="720" y="553" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Log in</text>
     </g>
     <line x1="508" y1="606" x2="932" y2="606" stroke="#E2E8F0"/>
-    <text x="720" y="642" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Don't have an account yet? <tspan fill="#2563EB" font-weight="600">Create an account</tspan></text>
+    <text x="720" y="642" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Don't have an account yet? <tspan fill="#2D6A4F" font-weight="600">Create an account</tspan></text>
     <text x="720" y="678" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#64748B">Or browse public collections as a Visitor</text>
   </g>
   <g id="Footer/Meta">
