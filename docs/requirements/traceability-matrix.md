@@ -11,9 +11,9 @@ This table traces every user story of the product backlog to the work that deliv
 | US-10 Edit item | 3 | Done (Sprint 3) | [#107](https://github.com/SENG321-TEAM-1/CollecTree/issues/107) | #150, #151, #152 | #172, #159, #181 | `tests/api/test_update_item.py`, `tests/api/test_acceptance.py` (`test_us10_*`) | Closed after the acceptance tests passed |
 | US-08 Market prices | 8 | Done (Sprint 3) | [#23](https://github.com/SENG321-TEAM-1/CollecTree/issues/23) | #54, #55, #82 | #154, #155, #181 | `tests/api/test_price_history.py`, `tests/unit/test_price_job.py`, `tests/unit/test_price_providers.py`, `tests/api/test_acceptance.py` (`test_us08_*`) | Closed after the acceptance tests passed |
 | US-03 Portfolio | 3 | Done (Sprint 3) | [#6](https://github.com/SENG321-TEAM-1/CollecTree/issues/6) | #70, #71, #83 | #174, #168, #181 | `tests/api/test_portfolio.py`, `tests/api/test_acceptance.py` (`test_us03_*`) | Closed after the acceptance tests passed |
-| US-04 Social discovery | 5 | Done (final release) | [#7](https://github.com/SENG321-TEAM-1/CollecTree/issues/7) | #62, #63, #84 | #212, #213, TODO (#84) | `tests/api/test_users.py`, `tests/unit/test_users_service.py`, `frontend/src/pages/publicProfileFilters.test.js`, TODO (#84) | Accepted on 20 December 2026 (#7) |
+| US-04 Social discovery | 5 | Done (final release) | [#7](https://github.com/SENG321-TEAM-1/CollecTree/issues/7) | #62, #63, #84 | #212, #213, #233, #234 | `tests/api/test_users.py`, `tests/unit/test_users_service.py`, `frontend/src/pages/publicProfileFilters.test.js`, `e2e/tests/profile-flow.spec.js` | Accepted on 20 December 2026 (#7) |
 | US-05 Direct messaging | 8 | Done (final release) | [#8](https://github.com/SENG321-TEAM-1/CollecTree/issues/8) | #72, #73, #85 | #199, #200, #209 | `tests/api/test_messaging.py`, `tests/unit/test_messaging_service.py`, `e2e/tests/messaging-flow.spec.js` | Accepted on 20 December 2026 (#8) |
-| US-09 Trade and cash offers | 8 | Done (final release) | [#24](https://github.com/SENG321-TEAM-1/CollecTree/issues/24) | #76, #78, #86 | #207, #208, TODO (#210) | `tests/api/test_offers.py`, `tests/unit/test_offers_service.py`, `frontend/src/offers/offerForm.test.js`, `e2e/tests/offer-flow.spec.js` | Accepted on 20 December 2026 (#24) |
+| US-09 Trade and cash offers | 8 | Done (final release) | [#24](https://github.com/SENG321-TEAM-1/CollecTree/issues/24) | #76, #78, #86 | #207, #208, #210, #218 | `tests/api/test_offers.py`, `tests/unit/test_offers_service.py`, `frontend/src/offers/offerForm.test.js`, `e2e/tests/offer-flow.spec.js` | Accepted on 20 December 2026 (#24) |
 
 ## End-to-end tests
 
@@ -22,6 +22,7 @@ This table traces every user story of the product backlog to the work that deliv
 | Register, log in, add a model, see its market price, edit it, open the portfolio | `e2e/tests/mvp-journey.spec.js` | #206 | US-01, US-06, US-02, US-08, US-10, US-03 |
 | Start a conversation from a profile, send a message, reply | `e2e/tests/messaging-flow.spec.js` | #219 | US-04, US-05 |
 | Two offers on one item; accepting one cancels the other | `e2e/tests/offer-flow.spec.js` | #218 | US-09 |
+| Open another collector's profile; "Send message" is shown to visitors and hidden on the owner's own profile | `e2e/tests/profile-flow.spec.js` | #234 | US-04 |
 
 ## Backlog items that were not delivered
 
