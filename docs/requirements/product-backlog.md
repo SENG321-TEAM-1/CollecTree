@@ -1,4 +1,4 @@
-<img width="1916" height="1077" alt="image" src="https://github.com/user-attachments/assets/d74a956e-82c3-4c1d-adff-12897cfdef6a" /># Initial Product Backlog
+# Initial Product Backlog
 
 This document summarizes the CollecTree Product Backlog for the first release. The backlog itself lives in GitHub Issues and on the [CollecTree Sprint Board](https://github.com/orgs/SENG321-TEAM-1/projects/1); this page shows all items in one place with their priorities, estimates, dependencies, and owners. The Product Owner (Elif) is accountable for the backlog (RACI row 6.1).
 
@@ -42,7 +42,7 @@ Priority 1 is the highest. Stories are estimated in story points (SP) on the Fib
 | 3 | US-08 | [#23](https://github.com/SENG321-TEAM-1/CollecTree/issues/23) Automatic Market Price Tracking | F-03 | 8 | Requires the model catalogue (seed data). Access to a real price source will be tested in a Sprint 2 spike (assumption AS-1); until then a mock price provider is used. | Berke |
 | 3 | US-03 | [#6](https://github.com/SENG321-TEAM-1/CollecTree/issues/6) Portfolio Statistics | F-04 | 3 | Requires US-02 (so there is data to calculate) and US-08 (so market prices are available). | Elif |
 | 4 | US-04 | [#7](https://github.com/SENG321-TEAM-1/CollecTree/issues/7) Social Discovery | F-05 | 5 | Requires US-02 (so there are items to show). | Çağrı |
-| 5 | US-05 | [#8](https://github.com/SENG321-TEAM-1/CollecTree/issues/8) Direct Messaging for Trades | F-06 | 8 | Requires US-01 (for user accounts) and US-04 (to discover profiles to message). | Kemal |
+| 5 | US-05 | [#8](https://github.com/SENG321-TEAM-1/CollecTree/issues/8) Direct Messaging for Trades | F-06 | 8 | Requires US-01 (for user accounts) and US-04 (to discover profiles to message). | Berke |
 | 5 | US-09 | [#24](https://github.com/SENG321-TEAM-1/CollecTree/issues/24) Trade and Cash Offers | F-06 | 8 | Requires US-02 (items must exist) and US-04 (to find items of other collectors). | Ata |
 
 
@@ -74,8 +74,8 @@ Tasks are estimated in hours. Each story has implementation tasks owned by the s
 | US-04 | [#62](https://github.com/SENG321-TEAM-1/CollecTree/issues/62) US-04.1: Implement the public profile and collection endpoints | 4 | US-02.1 | Çağrı |
 | US-04 | [#63](https://github.com/SENG321-TEAM-1/CollecTree/issues/63) US-04.2: Build the public profile and collection page | 4 | US-04.1 | Çağrı |
 | US-04 | [#84](https://github.com/SENG321-TEAM-1/CollecTree/issues/84) US-04.T: Write the API tests for the US-04 acceptance criteria | 3 | US-04.1 | Kemal |
-| US-05 | [#72](https://github.com/SENG321-TEAM-1/CollecTree/issues/72) US-05.1: Implement the conversation and message endpoints | 6 | US-01.1, US-04.1 | Kemal |
-| US-05 | [#73](https://github.com/SENG321-TEAM-1/CollecTree/issues/73) US-05.2: Build the inbox and conversation pages | 6 | US-05.1 (mock first) | Kemal |
+| US-05 | [#72](https://github.com/SENG321-TEAM-1/CollecTree/issues/72) US-05.1: Implement the conversation and message endpoints | 6 | US-01.1, US-04.1 | Berke |
+| US-05 | [#73](https://github.com/SENG321-TEAM-1/CollecTree/issues/73) US-05.2: Build the inbox and conversation pages | 6 | US-05.1 (mock first) | Berke |
 | US-05 | [#85](https://github.com/SENG321-TEAM-1/CollecTree/issues/85) US-05.T: Write the API tests for the US-05 acceptance criteria | 3 | US-05.1 | Kemal |
 | US-09 | [#76](https://github.com/SENG321-TEAM-1/CollecTree/issues/76) US-09.1: Implement the offer endpoints and status transitions | 8 | US-02.1, US-04.1 | Ata |
 | US-09 | [#78](https://github.com/SENG321-TEAM-1/CollecTree/issues/78) US-09.2: Build the make offer form and the offers list | 6 | US-09.1 (mock first) | Ata |
