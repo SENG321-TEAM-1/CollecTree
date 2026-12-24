@@ -110,3 +110,25 @@ A backlog item is done when:
 - every acceptance criterion is covered by a test;
 - the implementation matches `api/openapi.yaml`;
 - the issue is closed and its card is in the Done column.
+- 
+## 8 Status at the final release
+
+Status at the release `v1.0.0` (26 December 2026): all 10 user stories (48 story points) are delivered, accepted by the Product Owner, and closed, and so are all six features and all four epics. No backlog item was dropped. The tests and pull requests of every story are in the [traceability matrix](traceability-matrix.md).
+
+| Story | Points | Delivered in | Product Owner acceptance |
+| :--- | :---: | :--- | :--- |
+| US-01 Registration ([#4](https://github.com/SENG321-TEAM-1/CollecTree/issues/4)) | 3 | Sprint 3 (`v0.3.0-sprint3`) | Closed after the acceptance tests passed |
+| US-06 Login ([#21](https://github.com/SENG321-TEAM-1/CollecTree/issues/21)) | 3 | Sprint 3 (`v0.3.0-sprint3`) | Closed after the acceptance tests passed |
+| US-02 Add item ([#5](https://github.com/SENG321-TEAM-1/CollecTree/issues/5)) | 5 | Sprint 3 (`v0.3.0-sprint3`) | Closed after the acceptance tests passed |
+| US-07 Remove item ([#22](https://github.com/SENG321-TEAM-1/CollecTree/issues/22)) | 2 | Sprint 3 (`v0.3.0-sprint3`) | Closed after the acceptance tests passed |
+| US-10 Edit item ([#107](https://github.com/SENG321-TEAM-1/CollecTree/issues/107)) | 3 | Sprint 3 (`v0.3.0-sprint3`) | Closed after the acceptance tests passed |
+| US-08 Market prices ([#23](https://github.com/SENG321-TEAM-1/CollecTree/issues/23)) | 8 | Sprint 3 (`v0.3.0-sprint3`) | Closed after the acceptance tests passed |
+| US-03 Portfolio ([#6](https://github.com/SENG321-TEAM-1/CollecTree/issues/6)) | 3 | Sprint 3 (`v0.3.0-sprint3`) | Closed after the acceptance tests passed |
+| US-04 Social discovery ([#7](https://github.com/SENG321-TEAM-1/CollecTree/issues/7)) | 5 | Final release (`v1.0.0`), moved from Sprint 3 | Accepted on 20 December 2026 |
+| US-05 Direct messaging ([#8](https://github.com/SENG321-TEAM-1/CollecTree/issues/8)) | 8 | Final release (`v1.0.0`), as planned in Sprint 3 | Accepted on 20 December 2026 |
+| US-09 Trade and cash offers ([#24](https://github.com/SENG321-TEAM-1/CollecTree/issues/24)) | 8 | Final release (`v1.0.0`), as planned in Sprint 3 | Accepted on 20 December 2026 |
+
+Changes to the plan during the project:
+- The Sprint 3 planning kept the MVP to the stories of priority 1 to 3 and planned US-05 and US-09 for the final release; US-04 was planned "if time allows" and moved to the final release at the end of Sprint 3 (see `docs/process/sprint-3.md` and `docs/process/final.md`).
+- US-05 (#72, #73) moved from Kemal to Berke on 17 December, so that Kemal could focus on the end-to-end tests, the API tests, and the test report.
+- F-05 was opened twice on 4 November; #68 was closed as a duplicate of #65.
