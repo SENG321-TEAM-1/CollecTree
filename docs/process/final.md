@@ -80,6 +80,8 @@ The date of the in-class demonstration and defense has not been announced yet.
 - The static analysis uses SonarQube Cloud, which is free for public repositories, and runs in the CI pipeline on every pull request.
 - The end-to-end tests run with Playwright against the system started with `docker compose up`, in a separate CI job.
 - The release pull request (`develop` → `main`) is merged only with **Create a merge commit**.
+- The primary color of the interface changed from blue to forest green (`#2d6a4f`) after a team vote on 21 December, so that the product matches its name (#230, #232). The green of profit and "Accepted" stays separate.
+- Ata set up a shared test server on Azure on 22 December with the same Docker Compose setup and HTTPS, so that the team can test against one database; it is also the backup address of the live demo. The graded installation stays the local `docker compose up` (#235, #236).
 
 ## 3 Stand-up Log
 
@@ -103,10 +105,21 @@ Written from the GitHub activity of each day.
 | 2026-12-20 | Elif | Tested US-04, US-05, and US-09 in the running system with two and three users and accepted them on their issues (#7, #8, #24); closed US-05 | Traceability matrix (#202) | US-04 and US-09 stay open until #84 and #210 are merged |
 | 2026-12-20 | Berke | Approved #212, #213, #218, and #219; requested changes on #210; merged the architecture documents (#216, closes #194); reviewed the SonarQube report (#220); tested the whole app and opened #221, #222/#223, #226/#227, the README (#224), and the contributions draft (#225) | Release preparation (#197, #198) | None |
 | 2026-12-20 | Çağrı | Merged the public profile endpoint (#212, closes #62) and page (#213, closes #63); opened the draft of the SonarQube report (#220) | Review points of #220; frontend unit tests in CI | None |
+| 2026-12-21 | Berke | Merged the price history page (#223, closes #222) and the fast failure while the backend is down (#227, closes #226); approved #210, #228, #229, #231, #233, and #234; checked all 8 review points of the SonarQube report (#220); opened the change of the primary color after the team vote (#230, #232) | Merge #232; deployment and contribution records | None |
+| 2026-12-21 | Ata | Opened and merged the Explore page (#228, closes #221); approved #223 and #227 | Review of #232 | None |
+| 2026-12-21 | Kemal | Restored the lock fix of #207 in #210; merged the end-to-end tests of the offer flow (#218), the messaging flow (#219), and the public profile flow (#234); opened the US-04 API tests (#233) | Merge #210 and #233; test report (#191) | None |
+| 2026-12-21 | Çağrı | Opened the frontend unit tests in CI (#231); updated the SonarQube report for all review points (#220) | Merge #231 | None |
+| 2026-12-21 | Feyza | Opened and merged the stand-ups of 17 to 20 December (#229) | Stand-ups of the following days | None |
+| 2026-12-22 | Elif | Approved the final README (#224); completed the traceability matrix (#202) and updated it after the review; closed F-01 to F-04 and EPIC-1 to EPIC-3 | Merge #202; close US-04, US-09, F-06, and EPIC-4 after the last test pull requests | US-04 and US-09 wait for #210 and #233 |
+| 2026-12-22 | Çağrı | Merged the frontend unit tests in CI (#231) | SonarQube report on 25 December (#220) | None |
+| 2026-12-22 | Feyza | Approved the traceability matrix (#202) as code owner of the requirements documents | Stand-ups of the following days | None |
+| 2026-12-22 | Ata | Approved the forest green theme (#232) | Review of the deployment section about the Azure server (#236) | None |
+| 2026-12-22 | Berke | Merged the README (#224) and the forest green theme (#232, closes #230); approved #202; documented the shared test server on Azure (#235, #236); updated the contributions draft (#225) | Release preparation (#197, #198) | None |
+| 2026-12-23 | Kemal | Merged the US-09 API tests (#210, closes #86) and the US-04 API tests (#233, closes #84); opened the final test report (#237) | Review points of #237 | None |
 
 ## 4 Impediment Log
 
 | ID | Date | Impediment | Owner | Action | Status |
 |---|---|---|---|---|---|
 | I-1 | 2026-12-17 | No work started on GitHub on 15 and 16 December; the infrastructure phase moved from 15 – 17 December to 17 – 19 December | Feyza | The timeline was moved by two days; the feature freeze (24 December) and the submission (27 December) did not change | Closed on 20 December: all story pull requests of Wave 1 and Wave 2 except the tests were merged by 20 December |
-| I-2 | 2026-12-20 | Updating #210 from `develop` with `-X ours` also reverted the lock fix of #207 and its unit test, while CI stayed green | Kemal | Changes requested on #210 with the command that restores both files from `develop` | Open |
+| I-2 | 2026-12-20 | Updating #210 from `develop` with `-X ours` also reverted the lock fix of #207 and its unit test, while CI stayed green | Kemal | Changes requested on #210 with the command that restores both files from `develop` | Closed on 23 December: #210 restored both files from `develop` on 21 December, was approved, and was merged on 23 December |
