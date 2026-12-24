@@ -153,10 +153,10 @@ The graded installation is the local one: `docker compose up` on one computer, a
 | Host | One Ubuntu virtual machine on Azure (Azure for Students subscription of Ata Eren Atlı), region Poland Central |
 | Application | The same `docker-compose.yml` and images as the local installation; no change to the code |
 | HTTPS | Caddy runs in front of the `frontend` container and gets and renews a Let's Encrypt certificate for the address. Plain HTTP requests are redirected to HTTPS |
-| Open ports | `22` (SSH, key only), `80` (redirect to HTTPS), `443` (HTTPS). The `frontend` port `8080` is bound to `127.0.0.1` and is reached only through Caddy; `backend` and `db` are not published, as in section 2 |
+| Open ports | `22` (SSH for the administrator), `80` (redirect to HTTPS), `443` (HTTPS). The `frontend` port `8080` is published as in section 2, but the Azure network security group blocks it from outside, so it is reached only through Caddy; `backend` and `db` are not published |
 | Secrets | The server has its own `.env` with random values for `POSTGRES_PASSWORD` and `JWT_SECRET` (`openssl rand -hex 32`); the values of `.env.example` are not used |
 | Updates | Until the release, the server checks `develop` every 10 minutes and rebuilds the containers when it has changed; the data in `pgdata` is kept. From the release on 26 December, the server stays on the tag `v1.0.0`, and automatic updates are turned off |
 | Backup | Before the live demo: `docker compose exec db pg_dump -U collectree collectree > backup.sql` (section 4) |
 | Removal | The resource group is deleted after the in-class demonstration, so no cost remains |
 
-The Caddy container and the update job are settings of this server only; they are not part of the repository, so the local installation stays one command.
+The Caddy container, the network security group rules, and the update job are settings of this server only; `docker-compose.yml` is used unchanged, so the local installation stays one command.
