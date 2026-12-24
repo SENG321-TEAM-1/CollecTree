@@ -110,7 +110,6 @@ A backlog item is done when:
 - every acceptance criterion is covered by a test;
 - the implementation matches `api/openapi.yaml`;
 - the issue is closed and its card is in the Done column.
-- 
 ## 8 Status at the final release
 
 Status at the release `v1.0.0` (26 December 2026): all 10 user stories (48 story points) are delivered, accepted by the Product Owner, and closed, and so are all six features and all four epics. No backlog item was dropped. The tests and pull requests of every story are in the [traceability matrix](traceability-matrix.md).
