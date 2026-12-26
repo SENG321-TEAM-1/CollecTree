@@ -13,11 +13,11 @@ The actions agreed in the Sprint 3 retrospective ([sprint-3.md](sprint-3.md), se
 
 | Action | Owner | Status |
 |---|---|---|
-| Open a draft pull request on the first day of each task, so that blocked work is visible early | Everyone | In progress |
-| When the QA review of a pull request is not done within one day, the second code owner reviews it | Kemal, Berke | In progress |
-| Complete the stand-up log every evening from the GitHub activity of the day | Feyza | In progress: from the final release on, stand-ups are not collected in the team chat; the log is written only from the GitHub activity of each day |
+| Open a draft pull request on the first day of each task, so that blocked work is visible early | Everyone | Partly met: the SonarQube report (#220) and the contributions (#225) were opened as drafts; most other pull requests were opened when the work was ready for review |
+| When the QA review of a pull request is not done within one day, the second code owner reviews it | Kemal, Berke | Met: Berke reviewed the test pull requests as the second code owner (#210, #218, #219, #233, #234, #237) |
+| Complete the stand-up log every evening from the GitHub activity of the day | Feyza | Met: the stand-up log (section 3) was written from the GitHub activity of each day (#229, #240, and this update) |
 | Plan the final deliverables in the first two days: integration and end-to-end test report, SonarQube report, US-04, US-05, and US-09 | Elif, Kemal, Çağrı | Met: the "Final" milestone and its issues (#187–#198) were opened on 15 December |
-| Keep a feature freeze two days before the final submission | Elif, Berke | Planned for 24 December, 23:59 |
+| Keep a feature freeze two days before the final submission | Elif, Berke | Met: the feature freeze was on 24 December, 23:59; after it only the test report and the process records were merged |
 
 ## 2 Final Release Planning
 
@@ -116,6 +116,12 @@ Written from the GitHub activity of each day.
 | 2026-12-22 | Ata | Approved the forest green theme (#232) | Review of the deployment section about the Azure server (#236) | None |
 | 2026-12-22 | Berke | Merged the README (#224) and the forest green theme (#232, closes #230); approved #202; documented the shared test server on Azure (#235, #236); updated the contributions draft (#225) | Release preparation (#197, #198) | None |
 | 2026-12-23 | Kemal | Merged the US-09 API tests (#210, closes #86) and the US-04 API tests (#233, closes #84); opened the final test report (#237) | Review points of #237 | None |
+| 2026-12-24 | Elif | Merged the traceability matrix (#202, closes #195); closed US-04 (#7), US-09 (#24), F-05 (#65), F-06 (#69), and EPIC-4 (#28); opened and merged the status of the backlog at the final release (#238); approved #236 and #239 | Live demonstration and defense | None |
+| 2026-12-24 | Berke | Merged the description of the shared test server (#236, closes #235) and its correction (#239); requested changes on the test report (#237) and approved it after the update; approved #238 and #240 | Release `v1.0.0` (#198) | None |
+| 2026-12-24 | Feyza | Approved #238; opened and merged the stand-ups of 21 to 23 December (#240) | Final review and retrospective | None |
+| 2026-12-24 | Ata | Checked the description of the shared test server against the server and approved #236 and #239 | Pin the shared test server to `v1.0.0` | None |
+| 2026-12-24 | Kemal | Updated the test report for all review points (#237); closed the end-to-end test task (#190) | Merge #237 | None |
+| 2026-12-25 | Kemal | Merged the final integration and end-to-end test report (#237, closes #191) | Live demonstration and defense | None |
 
 ## 4 Impediment Log
 
@@ -123,3 +129,63 @@ Written from the GitHub activity of each day.
 |---|---|---|---|---|---|
 | I-1 | 2026-12-17 | No work started on GitHub on 15 and 16 December; the infrastructure phase moved from 15 – 17 December to 17 – 19 December | Feyza | The timeline was moved by two days; the feature freeze (24 December) and the submission (27 December) did not change | Closed on 20 December: all story pull requests of Wave 1 and Wave 2 except the tests were merged by 20 December |
 | I-2 | 2026-12-20 | Updating #210 from `develop` with `-X ours` also reverted the lock fix of #207 and its unit test, while CI stayed green | Kemal | Changes requested on #210 with the command that restores both files from `develop` | Closed on 23 December: #210 restored both files from `develop` on 21 December, was approved, and was merged on 23 December |
+
+## 5 Final Release Review and Retrospective
+
+Prepared on 2026-12-26 from the GitHub records of the final release and reviewed in the pull request of this update.
+
+### Delivered
+
+| Course deliverable | Result | Owner |
+|---|---|---|
+| Complete product | Done: US-04 Social discovery (#7), US-05 Direct messaging (#8), and US-09 Trade and cash offers (#24), 21 story points, were accepted on 20 December and closed on 24 December. All 10 user stories (48 story points), 6 features, and 4 epics of the backlog are closed. The system starts with `docker compose up --build` | Elif (scope and acceptance), story owners (see 2.3) |
+| Integration and end-to-end test report | Done: `docs/testing/test-report-final.md` (#237). On the last commit of the feature freeze: 277 backend tests pass with 98.81% total coverage, 25 frontend unit tests pass, and 4 Playwright end-to-end tests pass against the system started with Docker Compose | Kemal |
+| SonarQube and technical-debt report | SonarQube Cloud analyses every pull request since 19 December (#211); the report is `docs/testing/sonarqube-report.md` (#220) | Çağrı |
+| Known defect and technical debt | Done: "1 models" on the portfolio card fixed (#205, closes #192); TD-4, the module dependency rules, checked in CI (#201, closes #193) | Ata, Berke |
+| Live demonstration and architectural defense | Prepared: the demo runs on the local `docker compose up`; the shared test server on Azure is the backup address (#235, #236). The date has not been announced yet | Berke |
+| Release | `v1.0.0`, merged from `develop` into `main` with a merge commit | Berke |
+
+### Not delivered
+
+- Nothing from the planned scope. No new stories were added after planning.
+
+### What went well
+
+- The work was spread over the whole release: 33 pull requests were merged between 18 and 25 December, at least one on every day, each with a review. In Sprint 3 much of the work came on the day of the freeze.
+- The end-to-end tests and the SonarQube analysis ran on every pull request from 18 and 19 December, so the new journeys were tested in the browser before they were merged.
+- A full rehearsal of the demo with Docker Compose on 20 December found three defects (#221, #222, #226); all three were fixed before the feature freeze (#228, #223, #227).
+- Every acceptance criterion of US-04, US-05, and US-09 has an API test, and each story was accepted only after its tests passed.
+- Two decisions were taken together by the whole team: the forest green theme after a vote (#230, #232) and the shared test server on Azure (#235, #236).
+
+### What did not go well
+
+- No work started on GitHub on 15 and 16 December, so the infrastructure phase moved by two days (I-1).
+- Updating #210 from `develop` with `-X ours` silently reverted the lock fix of #207 while CI stayed green (I-2). It was found in the review, not by a test.
+- One end-to-end test fails on its first try in CI when the first registration redirect is slow and passes on the retry (#237, section 6).
+- On many days some members had no activity on GitHub.
+
+### Lessons for future projects
+
+| Lesson | Owner |
+|---|---|
+| Start the infrastructure on the first day of a sprint, because every other task depends on it | Everyone |
+| Update a branch from `develop` with a normal merge, never with `-X ours` or `-X theirs`, and check the diff of the pull request after the update | Everyone |
+| Rehearse the demo on a clean Docker Compose installation a few days before the feature freeze | Everyone |
+| Keep the work spread over the sprint with small pull requests and a review within one day | Everyone |
+
+## 6 Final Release RACI
+
+R = Responsible, A = Accountable, C = Consulted, I = Informed.
+
+| Deliverable | Elif | Feyza | Berke | Kemal | Çağrı | Ata |
+|---|---|---|---|---|---|---|
+| Scope, backlog, traceability matrix, and Product Owner acceptance | A/R | C | C | C | I | I |
+| US-04 Social discovery | C | I | C | C | A/R | C |
+| US-05 Direct messaging | C | I | A/R | C | I | I |
+| US-09 Trade and cash offers, Explore page | C | I | C | C | I | A/R |
+| API tests, end-to-end tests, and test report | C | I | C | A/R | I | I |
+| SonarQube analysis and report, frontend unit tests in CI | I | I | C | I | A/R | I |
+| Architecture documents, TD-4, theme, and README | C | I | A/R | I | I | C |
+| Shared test server on Azure | I | I | C | I | I | A/R |
+| Process records | C | A/R | C | I | I | I |
+| Release `v1.0.0`, live demonstration, and final submission | C | C | A/R | C | C | C |
