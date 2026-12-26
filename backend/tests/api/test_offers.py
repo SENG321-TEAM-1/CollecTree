@@ -230,3 +230,164 @@ def test_accept_offer_cancels_competing_offers_and_closes_items(
         BASE, json={"targetItemId": berke_open, "cashAmount": 300}, headers=headers["kemal"]
     )
     assert new_offer.status_code == 409
+
+
+# ---------------------------------------------------------------- US-09.T (#86)
+
+
+def test_the_receiver_rejects_an_offer(client: TestClient, offer_world: dict[str, object]) -> None:
+    headers: dict[str, dict[str, str]] = offer_world["headers"]  # type: ignore[assignment]
+    offer = _create(
+        client, headers["ata"], {"targetItemId": offer_world["berke_open"], "cashAmount": 500}
+    )
+
+    rejected = client.patch(
+        f"{BASE}/{offer['id']}", json={"status": "REJECTED"}, headers=headers["berke"]
+    )
+
+    assert rejected.status_code == 200
+    assert rejected.json()["status"] == "REJECTED"
+    ata_offers = {o["id"]: o for o in client.get(BASE, headers=headers["ata"]).json()}
+    assert ata_offers[offer["id"]]["status"] == "REJECTED"
+
+
+def test_a_missing_offer_is_not_found(client: TestClient, offer_world: dict[str, object]) -> None:
+    headers: dict[str, dict[str, str]] = offer_world["headers"]  # type: ignore[assignment]
+
+    response = client.patch(f"{BASE}/999999", json={"status": "ACCEPTED"}, headers=headers["berke"])
+
+    assert response.status_code == 404
+    assert response.json()["code"] == "OFFER_NOT_FOUND"
+
+
+@pytest.mark.parametrize("cash", [-1, -100.5])
+def test_a_negative_cash_amount_is_rejected(
+    client: TestClient, offer_world: dict[str, object], cash: float
+) -> None:
+    headers: dict[str, dict[str, str]] = offer_world["headers"]  # type: ignore[assignment]
+
+    response = client.post(
+        BASE,
+        json={
+            "targetItemId": offer_world["berke_open"],
+            "offeredItemIds": [offer_world["ata_open"]],
+            "cashAmount": cash,
+        },
+        headers=headers["ata"],
+    )
+
+    assert response.status_code == 400
+
+
+@pytest.mark.parametrize(
+    ("answer", "answered_by", "next_status", "next_by"),
+    [
+        ("ACCEPTED", "berke", "REJECTED", "berke"),
+        ("ACCEPTED", "berke", "WITHDRAWN", "ata"),
+        ("REJECTED", "berke", "ACCEPTED", "berke"),
+        ("REJECTED", "berke", "WITHDRAWN", "ata"),
+        ("WITHDRAWN", "ata", "WITHDRAWN", "ata"),
+    ],
+)
+def test_an_answered_offer_cannot_be_changed_again(
+    client: TestClient,
+    offer_world: dict[str, object],
+    answer: str,
+    answered_by: str,
+    next_status: str,
+    next_by: str,
+) -> None:
+    headers: dict[str, dict[str, str]] = offer_world["headers"]  # type: ignore[assignment]
+    offer = _create(
+        client, headers["ata"], {"targetItemId": offer_world["berke_open"], "cashAmount": 500}
+    )
+    url = f"{BASE}/{offer['id']}"
+    assert (
+        client.patch(url, json={"status": answer}, headers=headers[answered_by]).status_code == 200
+    )
+
+    again = client.patch(url, json={"status": next_status}, headers=headers[next_by])
+
+    assert again.status_code == 409
+    assert again.json()["code"] == "OFFER_NOT_PENDING"
+
+
+def test_a_cancelled_offer_cannot_be_changed(
+    client: TestClient, offer_world: dict[str, object]
+) -> None:
+    headers: dict[str, dict[str, str]] = offer_world["headers"]  # type: ignore[assignment]
+    berke_open = offer_world["berke_open"]
+    primary = _create(client, headers["ata"], {"targetItemId": berke_open, "cashAmount": 500})
+    competing = _create(client, headers["kemal"], {"targetItemId": berke_open, "cashAmount": 400})
+    client.patch(f"{BASE}/{primary['id']}", json={"status": "ACCEPTED"}, headers=headers["berke"])
+
+    url = f"{BASE}/{competing['id']}"
+    withdraw = client.patch(url, json={"status": "WITHDRAWN"}, headers=headers["kemal"])
+    accept = client.patch(url, json={"status": "ACCEPTED"}, headers=headers["berke"])
+
+    assert withdraw.status_code == 409
+    assert accept.status_code == 409
+    assert withdraw.json()["code"] == "OFFER_NOT_PENDING"
+
+
+def test_accepting_cancels_pending_offers_that_offer_one_of_its_items(
+    client: TestClient, offer_world: dict[str, object]
+) -> None:
+    """BR-16 for an offered item: ata offers the same item in two offers."""
+    headers: dict[str, dict[str, str]] = offer_world["headers"]  # type: ignore[assignment]
+    ata_open = offer_world["ata_open"]
+    to_berke = _create(
+        client,
+        headers["ata"],
+        {"targetItemId": offer_world["berke_open"], "offeredItemIds": [ata_open]},
+    )
+    to_kemal = _create(
+        client,
+        headers["ata"],
+        {"targetItemId": offer_world["kemal_open"], "offeredItemIds": [ata_open]},
+    )
+
+    accepted = client.patch(
+        f"{BASE}/{to_berke['id']}", json={"status": "ACCEPTED"}, headers=headers["berke"]
+    )
+
+    assert accepted.status_code == 200
+    ata_offers = {o["id"]: o["status"] for o in client.get(BASE, headers=headers["ata"]).json()}
+    assert ata_offers == {to_berke["id"]: "ACCEPTED", to_kemal["id"]: "CANCELLED"}
+
+
+def test_accepting_an_offer_does_not_move_the_items(
+    client: TestClient, offer_world: dict[str, object]
+) -> None:
+    headers: dict[str, dict[str, str]] = offer_world["headers"]  # type: ignore[assignment]
+    berke_open = offer_world["berke_open"]
+    ata_open = offer_world["ata_open"]
+    offer = _create(
+        client,
+        headers["ata"],
+        {"targetItemId": berke_open, "offeredItemIds": [ata_open], "cashAmount": 100},
+    )
+
+    client.patch(f"{BASE}/{offer['id']}", json={"status": "ACCEPTED"}, headers=headers["berke"])
+
+    berke_ids = {i["id"] for i in client.get("/api/v1/users/berke/items").json()}
+    ata_ids = {i["id"] for i in client.get("/api/v1/users/ata/items").json()}
+    assert berke_open in berke_ids
+    assert ata_open in ata_ids
+
+
+def test_an_item_in_a_pending_offer_cannot_be_removed(
+    client: TestClient, offer_world: dict[str, object]
+) -> None:
+    """US-07 / BR-05 through the API: neither the target nor an offered item."""
+    headers: dict[str, dict[str, str]] = offer_world["headers"]  # type: ignore[assignment]
+    berke_open = offer_world["berke_open"]
+    ata_open = offer_world["ata_open"]
+    _create(client, headers["ata"], {"targetItemId": berke_open, "offeredItemIds": [ata_open]})
+
+    remove_target = client.delete(f"/api/v1/items/{berke_open}", headers=headers["berke"])
+    remove_offered = client.delete(f"/api/v1/items/{ata_open}", headers=headers["ata"])
+
+    assert remove_target.status_code == 409
+    assert remove_offered.status_code == 409
+    assert remove_target.json()["code"] == "ITEM_IN_PENDING_OFFER"

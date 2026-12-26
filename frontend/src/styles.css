@@ -5,8 +5,11 @@
   --border: #dde3ec;
   --text: #162032;
   --muted: #5a677d;
-  --primary: #1f5eff;
-  --primary-hover: #1749cc;
+  /* Forest green, chosen by the team on 21 December (#230). Keep theme.js in step. */
+  --primary: #2d6a4f;
+  --primary-hover: #1b4332;
+  --primary-soft: #edf5f0;
+  --primary-tint: #e7f1ea;
   --topbar-bg: #0f172a;
   --topbar-text: #f8fafc;
   --danger-bg: #fde2e1;
@@ -410,11 +413,6 @@ a:hover {
   color: var(--muted);
 }
 
-.simple-list {
-  margin: 0.5rem 0 0;
-  padding-left: 1.25rem;
-}
-
 .muted {
   color: var(--muted);
   font-size: 0.9rem;
@@ -526,7 +524,7 @@ a:hover {
 
 .model-option-selected {
   border-color: var(--primary);
-  background: #eff6ff;
+  background: var(--primary-soft);
   box-shadow: 0 0 0 1px var(--primary);
 }
 
@@ -740,7 +738,7 @@ a:hover {
 
 .message-mine {
   align-self: flex-end;
-  background: #eaf0ff;
+  background: var(--primary-tint);
   border-color: var(--primary);
 }
 
@@ -830,4 +828,17 @@ a:hover {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--muted);
+}
+
+/* Model price history (US-08) */
+.price-latest {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.price-latest-value {
+  font-size: 2.2rem;
+  color: #15803d;
 }

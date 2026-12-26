@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Project | CollecTree |
-| Course | BM 321 / SENG 321 Software Engineering — Sprint 2 deliverable "C4 model and UML architecture document" |
-| Version | 0.2.0 |
+| Course | BM 321 / SENG 321 Software Engineering — C4 model and UML architecture document (Sprint 2, updated for the final release) |
+| Version | 1.0.0 |
 | Owner (Accountable) | Berke Akman — Lead Software Architect |
 | Reviewed by | Elif Zahide Arat (Product Owner), Çağrı Baynal (DevOps), Ata Eren Atlı (Implementation), Kemal Yusuf Ateşer (QA) |
 
@@ -62,7 +62,7 @@ Read the views in this order. Each one zooms in on the previous one.
 | 6 | Database schema (ER diagram) | Tables, keys, constraints, and indexes | [domain-model.md](domain-model.md#2-database-schema-er-diagram) |
 | 7 | Business rules | BR-01 to BR-19, where each is enforced, and the API result | [domain-model.md](domain-model.md#3-business-rules) |
 | 8 | UML state diagram | The life cycle of an offer | [domain-model.md](domain-model.md#31-offer-life-cycle) |
-| 9 | UML sequence diagrams | Login, adding an item, the daily price job, accepting an offer | [uml-diagrams.md](uml-diagrams.md) |
+| 9 | UML sequence diagrams | Login, adding an item, the daily price job, accepting an offer, starting a conversation | [uml-diagrams.md](uml-diagrams.md) |
 | 10 | UML deployment diagram | Docker Compose services, ports, volume; operating and recovery guide | [deployment.md](deployment.md) |
 | 11 | API contract | Every endpoint, request, response, and error | [`api/openapi.yaml`](../../api/openapi.yaml) |
 
@@ -97,9 +97,12 @@ Each quality attribute from the non-functional requirements is reached through a
 | R-1 | eBay production access is not granted or is limited | No real daily prices | Seed provider is the official source; eBay stays behind the interface | Mitigated: the Production keyset is active with 5,000 calls per day (#96) |
 | R-2 | Search keywords match the wrong model | Wrong prices | One catalogue model per release with a release-specific keyword; titles must match the keyword; a price is saved only if at least 5 listings remain and p75/p25 ≤ 2.0 | Mitigated: 10 of 10 test models consistent in the spike (#96) |
 | TD-1 | The price job runs inside the API process | A long or failing job uses API resources | The job is light; it can move to its own container without code changes | Accepted for the first release |
-| TD-2 | Messages and offers are refreshed by polling | Updates arrive with a delay | WebSocket is a later improvement (ADR-001) | Accepted for the first release |
+| TD-2 | Messages are refreshed by polling every 10 seconds; the offers list only when the page opens or after an action | Updates arrive with a delay | WebSocket is a later improvement (ADR-001) | Accepted for the first release |
 | TD-3 | Prices are US asking prices, not Turkish sale prices | Values can differ from the Turkish market | Clear label in the interface; a better source can be added behind the interface | Accepted, documented in ADR-003 |
 | TD-4 | Dependency rules were checked only in code review | A wrong import could break module boundaries | `import-linter` checks rule 2 of the C4 model (section 3.2) in the `backend-tests` CI job (#193) | Resolved in the final release |
+| TD-5 | `collection` joins the `diecast_models` table of `catalog` to filter and page a collection by brand, scale, and series | A change of that table can also break `collection` | One query keeps the page size correct; reading the models through the `catalog` service would need one more step. `import-linter` allows it because `catalog` is the lower module | Accepted, the only exception to rule 1 |
+| TD-6 | A conversation returns all its messages, and the inbox reads all messages to find the last one | Slow for very long conversations | Page the messages and read only the last message of each conversation | Accepted for the first release |
+| TD-7 | The login token is kept in the local storage of the browser | A script injected into the page could read it | React escapes all user content, and the token expires after 60 minutes (`JWT_EXPIRE_MINUTES`); an `HttpOnly` cookie is the later improvement | Accepted for the first release |
 
 ---
 
@@ -108,4 +111,4 @@ Each quality attribute from the non-functional requirements is reached through a
 - A change to the architecture is made in a pull request that updates the affected views in the same PR.
 - A change to a decision is recorded as a new ADR or as an update to an existing one; old decisions are marked *Superseded*, never deleted.
 - Changes to `docs/architecture/`, `docs/adr/`, and `api/openapi.yaml` need the approval of the architect and the Product Owner (`CODEOWNERS`).
-- The CI checks that the API contract is valid. All diagrams are rendered and reviewed before merge.
+- The CI checks that the API contract is valid and that every diagram renders.

@@ -3,7 +3,7 @@
   <rect width="1440" height="900" fill="#F8FAFC"/>
   <g id="Component/Navbar">
     <rect x="0" y="0" width="1440" height="64" fill="#0F172A"/>
-    <rect x="32" y="16" width="32" height="32" rx="8" fill="#2563EB"/>
+    <rect x="32" y="16" width="32" height="32" rx="8" fill="#2D6A4F"/>
     <text x="48" y="38" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">CT</text>
     <text x="76" y="38" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">CollecTree</text>
     <g id="Nav/My Collection">
@@ -14,7 +14,7 @@
     <g id="Nav/Catalogue"><text x="602.5" y="37" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="500" fill="#CBD5E1">Catalogue</text></g>
     <g id="Nav/My Offers"><text x="727.5" y="37" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="500" fill="#CBD5E1">My Offers</text></g>
     <g id="Nav/Messages"><text x="848" y="37" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="500" fill="#CBD5E1">Messages</text></g>
-    <rect x="1150" y="14" width="126" height="36" rx="8" fill="#2563EB"/>
+    <rect x="1150" y="14" width="126" height="36" rx="8" fill="#2D6A4F"/>
     <text x="1213" y="37" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">+ Add Item</text>
     <rect x="1290" y="14" width="118" height="36" rx="18" fill="#1E293B" stroke="#334155"/>
     <text x="1349" y="37" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="500" fill="#F8FAFC">@atalirr</text>
@@ -58,7 +58,7 @@
     <rect x="526" y="258" width="388" height="130" rx="8" fill="#F1F5F9" stroke="#E2E8F0"/>
     <rect x="538" y="270" width="111" height="24" rx="6" fill="#0F172A" opacity="0.8"/>
     <text x="593.5" y="286" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">MiniGT • 1:64</text>
-    <path d="M 603.6 338.6 L 650.16 315.2 L 766.56 315.2 L 828.64 333.4 L 851.92 338.6 L 851.92 351.6 L 588.08 351.6 Z" fill="#2563EB"/>
+    <path d="M 603.6 338.6 L 650.16 315.2 L 766.56 315.2 L 828.64 333.4 L 851.92 338.6 L 851.92 351.6 L 588.08 351.6 Z" fill="#2D6A4F"/>
     <circle cx="642.4" cy="351.6" r="14" fill="#1E293B" stroke="#94A3B8" stroke-width="4"/>
     <circle cx="797.6" cy="351.6" r="14" fill="#1E293B" stroke="#94A3B8" stroke-width="4"/>
     <rect x="792" y="270" width="110" height="26" rx="13" fill="#DCFCE7"/>
@@ -101,10 +101,10 @@
   </g>
   <g id="State/EmptyCollection">
     <rect x="48" y="644" width="1344" height="190" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-dasharray="6 4" stroke-width="1.5"/>
-    <text x="72" y="676" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#2563EB">EMPTY STATE PREVIEW (WHEN COLLECTION HAS 0 ITEMS):</text>
+    <text x="72" y="676" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#2D6A4F">EMPTY STATE PREVIEW (WHEN COLLECTION HAS 0 ITEMS):</text>
     <text x="720" y="726" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">No items yet. Add your first model.</text>
     <text x="720" y="752" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#64748B">Search the shared diecast catalogue to add a model with your purchase price and date.</text>
-    <rect x="630" y="772" width="180" height="42" rx="8" fill="#2563EB" stroke="#2563EB" stroke-width="1.5"/>
+    <rect x="630" y="772" width="180" height="42" rx="8" fill="#2D6A4F" stroke="#2D6A4F" stroke-width="1.5"/>
     <text x="720" y="798" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">+ Add your first model</text>
   </g>
   <g id="Footer/Meta">

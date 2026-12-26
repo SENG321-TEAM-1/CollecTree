@@ -51,23 +51,23 @@ The date of the in-class demonstration and defense has not been announced yet.
 
 | Task | Owner | Issue / PR | Estimate |
 |---|---|---|---|
-| US-04 Profile endpoint | Çağrı | #62 | 4 h |
-| US-04 Public profile and collection page | Çağrı | #63 | 4 h |
+| US-04 Profile endpoint | Çağrı | #62/#212 | 4 h |
+| US-04 Public profile and collection page | Çağrı | #63/#213 | 4 h |
 | US-05 Conversation and message endpoints | Berke | #72/#199 | 6 h |
-| US-05 Inbox and conversation pages | Berke | #73/#200 | 5 h |
-| US-09 Offer endpoints and status changes | Ata | #76 | 8 h |
-| US-09 Make offer form and offers list | Ata | #78 | 5 h |
-| API tests for the acceptance criteria of US-04, US-05, US-09 | Kemal | #84, #85, #86 | 9 h |
-| SonarQube analysis in CI | Çağrı | #187 | 5 h |
-| SonarQube and technical-debt report | Çağrı | #188 | 4 h |
-| End-to-end test setup with Playwright | Kemal | #189 | 6 h |
-| End-to-end tests of US-04, US-05, US-09 | Kemal | #190 | 5 h |
+| US-05 Inbox and conversation pages | Berke | #73/#200 | 6 h |
+| US-09 Offer endpoints and status changes | Ata | #76/#207 | 8 h |
+| US-09 Make offer form and offers list | Ata | #78/#208 | 6 h |
+| API tests for the acceptance criteria of US-04, US-05, US-09 | Kemal | #84, #85/#209, #86/#210 | 9 h |
+| SonarQube analysis in CI | Çağrı | #187/#211 | 5 h |
+| SonarQube and technical-debt report | Çağrı | #188/#220 | 4 h |
+| End-to-end test setup with Playwright | Kemal | #189/#206 | 6 h |
+| End-to-end tests of US-04, US-05, US-09 | Kemal | #190/#218, #219 | 5 h |
 | Integration and end-to-end test report | Kemal | #191 | 4 h |
-| "1 models" on the portfolio card | Ata | #192 | 1 h |
+| "1 models" on the portfolio card | Ata | #192/#205 | 1 h |
 | Module dependency rules in CI (TD-4) | Berke | #193/#201 | 3 h |
-| Architecture documents aligned with the final release | Berke | #194 | 4 h |
-| Backlog and traceability matrix | Elif | #195 | 3 h |
-| Final release process records | Feyza | #196 (this document) | 3 h |
+| Architecture documents aligned with the final release | Berke | #194/#216 | 4 h |
+| Backlog and traceability matrix | Elif | #195/#202 | 3 h |
+| Final release process records | Feyza | #196/#204 (this document) | 3 h |
 | Live demonstration and architectural defense | Berke | #197 | 6 h |
 | Release `v1.0.0` and final submission | Berke | #198 | 4 h |
 | Product Owner acceptance of US-04, US-05, US-09 | Elif | #7, #8, #24 | – |
@@ -80,6 +80,8 @@ The date of the in-class demonstration and defense has not been announced yet.
 - The static analysis uses SonarQube Cloud, which is free for public repositories, and runs in the CI pipeline on every pull request.
 - The end-to-end tests run with Playwright against the system started with `docker compose up`, in a separate CI job.
 - The release pull request (`develop` → `main`) is merged only with **Create a merge commit**.
+- The primary color of the interface changed from blue to forest green (`#2d6a4f`) after a team vote on 21 December, so that the product matches its name (#230, #232). The green of profit and "Accepted" stays separate.
+- Ata set up a shared test server on Azure on 22 December with the same Docker Compose setup and HTTPS, so that the team can test against one database; it is also the backup address of the live demo. The graded installation stays the local `docker compose up` (#235, #236).
 
 ## 3 Stand-up Log
 
@@ -89,9 +91,35 @@ Written from the GitHub activity of each day.
 |---|---|---|---|---|
 | 2026-12-15 | Berke | Opened the "Final" milestone and the final-release issues (#187–#198), assigned their owners, and moved US-04, US-05, US-09 and their tasks to the milestone; closed the Sprint 2 and Sprint 3 milestones | US-05 endpoints (#72) | None |
 | 2026-12-17 | Berke | Took over US-05 (#8, #72, #73); opened the messaging endpoints (#199), the inbox and conversation pages (#200), and the module dependency check in CI (#201) | Reviews of the Wave 1 pull requests; architecture documents (#194) | None |
+| 2026-12-17 | Elif | Opened the draft of the traceability matrix (#202) and linked it from the SRS; approved the module dependency check (#201) | Rows of US-04, US-05, and US-09 in the matrix | None |
+| 2026-12-17 | Feyza | Opened the final release process records (#204); closed the duplicate pull request #203 | Stand-up and impediment logs | None |
+| 2026-12-18 | Feyza | Merged the final release process records (#204) | Stand-up log of the final release | None |
+| 2026-12-18 | Berke | Merged the US-05 endpoints (#199) and pages (#200); approved #204, #205, #206, and #209; requested changes on #207 (two answers at the same moment could both succeed) and #208 (Sent tab, item paging); approved #207 after the fix | SonarQube findings of the frontend; architecture documents (#194) | None |
+| 2026-12-18 | Kemal | Set up the Playwright end-to-end tests in CI (#206, merged); added the missing US-05 API tests (#209, merged); opened the US-09 API tests (#210); approved #199 | End-to-end tests of the new journeys (#190) | #210 waits for the offer endpoints (#207) |
+| 2026-12-18 | Ata | Opened the offer endpoints (#207) and the offer pages (#208); fixed the concurrent accept in #207 and both review points of #208; fixed the "1 models" label (#205, merged); approved #199, #200, and #201 | Merge #207 and #208 | None |
+| 2026-12-19 | Elif | Approved the final architecture documents (#216) | Acceptance of US-04, US-05, and US-09 | US-04 waits for #212 and #213 |
+| 2026-12-19 | Berke | Merged the module dependency check (#201); approved #208, #211, and #212; requested changes on #213 (only 50 items shown, old error stays); fixed the six SonarQube findings of the frontend (#214, #215) and set the version to 1.0.0 (#217); opened the architecture documents (#216) | Merge #216 after #212 | None |
+| 2026-12-19 | Kemal | Updated #210 from `develop`; opened the end-to-end tests of the offer flow (#218) and the messaging flow (#219); pushed the US-04 API tests (#84) | Pull request of #84 | None |
+| 2026-12-19 | Çağrı | Added the SonarQube Cloud analysis to CI (#211, merged); opened the public profile endpoint (#212) and page (#213); fixed both review points of #213; updated #212 and #213 after #207 and #208; approved #201 | Merge #212 and #213 | #212 waited for #207 (conflict), solved the same day |
+| 2026-12-19 | Ata | Merged the offer endpoints (#207, closes #76) and the offer pages (#208, closes #78); approved #215 and #217 | – | None |
+| 2026-12-20 | Elif | Tested US-04, US-05, and US-09 in the running system with two and three users and accepted them on their issues (#7, #8, #24); closed US-05 | Traceability matrix (#202) | US-04 and US-09 stay open until #84 and #210 are merged |
+| 2026-12-20 | Berke | Approved #212, #213, #218, and #219; requested changes on #210; merged the architecture documents (#216, closes #194); reviewed the SonarQube report (#220); tested the whole app and opened #221, #222/#223, #226/#227, the README (#224), and the contributions draft (#225) | Release preparation (#197, #198) | None |
+| 2026-12-20 | Çağrı | Merged the public profile endpoint (#212, closes #62) and page (#213, closes #63); opened the draft of the SonarQube report (#220) | Review points of #220; frontend unit tests in CI | None |
+| 2026-12-21 | Berke | Merged the price history page (#223, closes #222) and the fast failure while the backend is down (#227, closes #226); approved #210, #228, #229, #231, #233, and #234; checked all 8 review points of the SonarQube report (#220); opened the change of the primary color after the team vote (#230, #232) | Merge #232; deployment and contribution records | None |
+| 2026-12-21 | Ata | Opened and merged the Explore page (#228, closes #221); approved #223 and #227 | Review of #232 | None |
+| 2026-12-21 | Kemal | Restored the lock fix of #207 in #210; merged the end-to-end tests of the offer flow (#218), the messaging flow (#219), and the public profile flow (#234); opened the US-04 API tests (#233) | Merge #210 and #233; test report (#191) | None |
+| 2026-12-21 | Çağrı | Opened the frontend unit tests in CI (#231); updated the SonarQube report for all review points (#220) | Merge #231 | None |
+| 2026-12-21 | Feyza | Opened and merged the stand-ups of 17 to 20 December (#229) | Stand-ups of the following days | None |
+| 2026-12-22 | Elif | Approved the final README (#224); completed the traceability matrix (#202) and updated it after the review; closed F-01 to F-04 and EPIC-1 to EPIC-3 | Merge #202; close US-04, US-09, F-06, and EPIC-4 after the last test pull requests | US-04 and US-09 wait for #210 and #233 |
+| 2026-12-22 | Çağrı | Merged the frontend unit tests in CI (#231) | SonarQube report on 25 December (#220) | None |
+| 2026-12-22 | Feyza | Approved the traceability matrix (#202) as code owner of the requirements documents | Stand-ups of the following days | None |
+| 2026-12-22 | Ata | Approved the forest green theme (#232) | Review of the deployment section about the Azure server (#236) | None |
+| 2026-12-22 | Berke | Merged the README (#224) and the forest green theme (#232, closes #230); approved #202; documented the shared test server on Azure (#235, #236); updated the contributions draft (#225) | Release preparation (#197, #198) | None |
+| 2026-12-23 | Kemal | Merged the US-09 API tests (#210, closes #86) and the US-04 API tests (#233, closes #84); opened the final test report (#237) | Review points of #237 | None |
 
 ## 4 Impediment Log
 
 | ID | Date | Impediment | Owner | Action | Status |
 |---|---|---|---|---|---|
-| I-1 | 2026-12-17 | No work started on GitHub on 15 and 16 December; the infrastructure phase moved from 15 – 17 December to 17 – 19 December | Feyza | The timeline was moved by two days; the feature freeze (24 December) and the submission (27 December) did not change | Open |
+| I-1 | 2026-12-17 | No work started on GitHub on 15 and 16 December; the infrastructure phase moved from 15 – 17 December to 17 – 19 December | Feyza | The timeline was moved by two days; the feature freeze (24 December) and the submission (27 December) did not change | Closed on 20 December: all story pull requests of Wave 1 and Wave 2 except the tests were merged by 20 December |
+| I-2 | 2026-12-20 | Updating #210 from `develop` with `-X ours` also reverted the lock fix of #207 and its unit test, while CI stayed green | Kemal | Changes requested on #210 with the command that restores both files from `develop` | Closed on 23 December: #210 restored both files from `develop` on 21 December, was approved, and was merged on 23 December |
