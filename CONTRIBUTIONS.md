@@ -10,20 +10,18 @@ Changes reach `develop` through squash-merged pull requests, so each merged pull
 
 ## Final Release: Social Discovery, Messaging, Offers, and Quality Reports
 
-<!-- DRAFT: covers 14 to 22 December 2026. Complete on 26 December with the work until the release, then remove this line. -->
-
-The final release ran from 14 to 27 December 2026. Its issues and pull requests are in the [Final milestone](https://github.com/SENG321-TEAM-1/CollecTree/milestone/3). The counts below cover 14 to 22 December.
+The final release ran from 14 to 27 December 2026. Its issues and pull requests are in the [Final milestone](https://github.com/SENG321-TEAM-1/CollecTree/milestone/3). The counts below cover the work from 14 to 26 December, before this update and the release pull request.
 
 ### Summary
 
 | Name | GitHub | Role | Issues opened | Commits on `develop` / `main` | Pull requests merged | Pull requests reviewed |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| Elif Zahide Arat | [@elifarat](https://github.com/elifarat) | Product Owner and Requirements Engineer | 0 | 0 | 0 | 3 |
-| Feyza Sayar | [@feyzasayar001](https://github.com/feyzasayar001) | Scrum Master and Agile Process Coach | 0 | 2 | 2 | 1 |
-| Berke Akman | [@berkeakman0](https://github.com/berkeakman0) | Lead Software Architect and Technical Lead | 18 | 10 | 10 | 19 |
-| Kemal Yusuf Ateşer | [@kemalyusufateser](https://github.com/kemalyusufateser) | Quality Assurance and Test Automation Engineer | 0 | 5 | 5 | 2 |
-| Çağrı Baynal | [@CagriBaynal](https://github.com/CagriBaynal) | DevOps and CI/CD Infrastructure Engineer | 0 | 4 | 4 | 1 |
-| Ata Eren Atlı | [@atalirr](https://github.com/atalirr) | Implementation and Integration Engineer | 0 | 4 | 4 | 8 |
+| Elif Zahide Arat | [@elifarat](https://github.com/elifarat) | Product Owner and Requirements Engineer | 0 | 2 | 2 | 5 |
+| Feyza Sayar | [@feyzasayar001](https://github.com/feyzasayar001) | Scrum Master and Agile Process Coach | 0 | 4 | 4 | 2 |
+| Berke Akman | [@berkeakman0](https://github.com/berkeakman0) | Lead Software Architect and Technical Lead | 18 | 12 | 12 | 23 |
+| Kemal Yusuf Ateşer | [@kemalyusufateser](https://github.com/kemalyusufateser) | Quality Assurance and Test Automation Engineer | 0 | 8 | 8 | 2 |
+| Çağrı Baynal | [@CagriBaynal](https://github.com/CagriBaynal) | DevOps and CI/CD Infrastructure Engineer | 0 | 5 | 5 | 1 |
+| Ata Eren Atlı | [@atalirr](https://github.com/atalirr) | Implementation and Integration Engineer | 0 | 4 | 4 | 10 |
 
 Reviews count the pull requests of other members that the member reviewed (approved, commented, or requested changes).
 
@@ -38,17 +36,17 @@ Reviews count the pull requests of other members that the member reviewed (appro
 - Tested US-04, US-05, and US-09 in the running system with two and three users and accepted them on their issues ([#7](https://github.com/SENG321-TEAM-1/CollecTree/issues/7), [#8](https://github.com/SENG321-TEAM-1/CollecTree/issues/8), [#24](https://github.com/SENG321-TEAM-1/CollecTree/issues/24)); closed US-05.
 - Reviewed the module dependency rules (#201) and the final architecture documents (#216) as code owner of the architecture documents, and the final README (#224) from the Product Owner side.
 - Completed the traceability matrix from the acceptance criteria to the tasks, pull requests, and automated tests of all 10 stories, and corrected the US-05 owner in the product backlog.
-- Closed the features F-01 to F-04 and the epics EPIC-1 to EPIC-3 after all their stories were accepted.
+- Closed the features F-01 to F-04 and the epics EPIC-1 to EPIC-3 after all their stories were accepted, and after the last test pull requests closed US-04, US-09, F-05, F-06, and EPIC-4.
+- Added the status of the backlog at the final release: the release, the acceptance date, and the changes to the plan for every story.
+- Reviewed the description of the shared test server and its correction (#236, #239) as code owner of the architecture documents.
 
 **Issues:** none opened.
 
-**Pull requests:** none merged yet.
+**Pull requests:** [#202](https://github.com/SENG321-TEAM-1/CollecTree/pull/202) Add the traceability matrix, [#238](https://github.com/SENG321-TEAM-1/CollecTree/pull/238) Add the status of the backlog at the final release.
 
-**Commits:** none yet.
+**Commits:** [`101160c`](https://github.com/SENG321-TEAM-1/CollecTree/commit/101160cc6f324ad1cf1655357fcb3f1c547b5d8a), [`564888d`](https://github.com/SENG321-TEAM-1/CollecTree/commit/564888d7edb4da3c6f31064e64e2c9d855334213).
 
-**Reviews:** [#201](https://github.com/SENG321-TEAM-1/CollecTree/pull/201), [#216](https://github.com/SENG321-TEAM-1/CollecTree/pull/216), [#224](https://github.com/SENG321-TEAM-1/CollecTree/pull/224).
-
-**Open at the time of this draft:** [#202](https://github.com/SENG321-TEAM-1/CollecTree/pull/202) Add the traceability matrix (approved), [#236](https://github.com/SENG321-TEAM-1/CollecTree/pull/236) shared test server section (review).
+**Reviews:** [#201](https://github.com/SENG321-TEAM-1/CollecTree/pull/201), [#216](https://github.com/SENG321-TEAM-1/CollecTree/pull/216), [#224](https://github.com/SENG321-TEAM-1/CollecTree/pull/224), [#236](https://github.com/SENG321-TEAM-1/CollecTree/pull/236), [#239](https://github.com/SENG321-TEAM-1/CollecTree/pull/239).
 
 ---
 
@@ -59,16 +57,17 @@ Reviews count the pull requests of other members that the member reviewed (appro
 **Work done**
 
 - Created the final release process records (`docs/process/final.md`): the Sprint 3 retrospective actions, the scope, the timeline, and the tasks of the final release.
-- Added the stand-ups of 17 to 20 December from the GitHub activity, linked every task to its pull request, closed impediment I-1, and recorded I-2.
-- Reviewed the traceability matrix (#202) as code owner of the requirements documents.
+- Added the stand-ups of 17 to 25 December from the GitHub activity, linked every task to its pull request, recorded and closed the impediments I-1 and I-2, and recorded the decisions on the theme and the shared test server.
+- Added the final status of the Sprint 3 retrospective actions, the final release review and retrospective, and the RACI of the final release.
+- Reviewed the traceability matrix (#202) and the status of the backlog (#238) as code owner of the requirements documents.
 
 **Issues:** none opened.
 
-**Pull requests:** [#204](https://github.com/SENG321-TEAM-1/CollecTree/pull/204) Add the final release process records, [#229](https://github.com/SENG321-TEAM-1/CollecTree/pull/229) Add the stand-ups of 17 to 20 December.
+**Pull requests:** [#204](https://github.com/SENG321-TEAM-1/CollecTree/pull/204) Add the final release process records, [#229](https://github.com/SENG321-TEAM-1/CollecTree/pull/229) Add the stand-ups of 17 to 20 December, [#240](https://github.com/SENG321-TEAM-1/CollecTree/pull/240) Add the stand-ups of 21 to 23 December, [#241](https://github.com/SENG321-TEAM-1/CollecTree/pull/241) Add the final release review, retrospective, and RACI.
 
-**Commits:** [`72b6788`](https://github.com/SENG321-TEAM-1/CollecTree/commit/72b678842089c9d32743159cbd991d154d13d84f), [`de145e1`](https://github.com/SENG321-TEAM-1/CollecTree/commit/de145e1fe6c1c6d77b81b55690e8396943ea7d0d).
+**Commits:** [`72b6788`](https://github.com/SENG321-TEAM-1/CollecTree/commit/72b678842089c9d32743159cbd991d154d13d84f), [`de145e1`](https://github.com/SENG321-TEAM-1/CollecTree/commit/de145e1fe6c1c6d77b81b55690e8396943ea7d0d), [`a5e234d`](https://github.com/SENG321-TEAM-1/CollecTree/commit/a5e234d4d9adc74d23ecb74621aaa8d67f76421e), [`22bf1ff`](https://github.com/SENG321-TEAM-1/CollecTree/commit/22bf1ffd9883810b2986918f596e45873938ad62).
 
-**Reviews:** [#202](https://github.com/SENG321-TEAM-1/CollecTree/pull/202).
+**Reviews:** [#202](https://github.com/SENG321-TEAM-1/CollecTree/pull/202), [#238](https://github.com/SENG321-TEAM-1/CollecTree/pull/238).
 
 ---
 
@@ -86,17 +85,15 @@ Reviews count the pull requests of other members that the member reviewed (appro
 - Tested the whole application before the feature freeze, rehearsed the demo with Docker Compose, and fixed what it found: the price history page with the model name, latest price, and a chart; a 5-second limit and a clear message while the backend is down; and the bug report of the "Explore" link (#221).
 - Changed the primary color to forest green after the team vote, together with the 12 prototype screens.
 - Updated the README for the final release and documented the shared test server in the deployment document.
-- Prepared the slides, the demo script, the demo data, the jury questions, and the drafts of the release notes and the submission.
+- Prepared the slides, the demo script, the demo data, the jury questions, the release notes, and the submission document.
 
 **Issues:** [#187](https://github.com/SENG321-TEAM-1/CollecTree/issues/187), [#188](https://github.com/SENG321-TEAM-1/CollecTree/issues/188), [#189](https://github.com/SENG321-TEAM-1/CollecTree/issues/189), [#190](https://github.com/SENG321-TEAM-1/CollecTree/issues/190), [#191](https://github.com/SENG321-TEAM-1/CollecTree/issues/191), [#192](https://github.com/SENG321-TEAM-1/CollecTree/issues/192), [#193](https://github.com/SENG321-TEAM-1/CollecTree/issues/193), [#194](https://github.com/SENG321-TEAM-1/CollecTree/issues/194), [#195](https://github.com/SENG321-TEAM-1/CollecTree/issues/195), [#196](https://github.com/SENG321-TEAM-1/CollecTree/issues/196), [#197](https://github.com/SENG321-TEAM-1/CollecTree/issues/197), [#198](https://github.com/SENG321-TEAM-1/CollecTree/issues/198), [#214](https://github.com/SENG321-TEAM-1/CollecTree/issues/214), [#221](https://github.com/SENG321-TEAM-1/CollecTree/issues/221), [#222](https://github.com/SENG321-TEAM-1/CollecTree/issues/222), [#226](https://github.com/SENG321-TEAM-1/CollecTree/issues/226), [#230](https://github.com/SENG321-TEAM-1/CollecTree/issues/230), [#235](https://github.com/SENG321-TEAM-1/CollecTree/issues/235).
 
-**Pull requests:** [#199](https://github.com/SENG321-TEAM-1/CollecTree/pull/199) Add the conversation and message endpoints, [#200](https://github.com/SENG321-TEAM-1/CollecTree/pull/200) Build the inbox and conversation pages, [#201](https://github.com/SENG321-TEAM-1/CollecTree/pull/201) Check the module dependency rules in CI, [#215](https://github.com/SENG321-TEAM-1/CollecTree/pull/215) Fix the SonarQube findings in the frontend code, [#216](https://github.com/SENG321-TEAM-1/CollecTree/pull/216) Align the architecture documents with the final release, [#217](https://github.com/SENG321-TEAM-1/CollecTree/pull/217) Set the version to 1.0.0 for the final release, [#223](https://github.com/SENG321-TEAM-1/CollecTree/pull/223) Show the model name, latest price, and a chart on the price history page, [#224](https://github.com/SENG321-TEAM-1/CollecTree/pull/224) Describe the final release in the README, [#227](https://github.com/SENG321-TEAM-1/CollecTree/pull/227) Fail fast and explain it while the backend is down, [#232](https://github.com/SENG321-TEAM-1/CollecTree/pull/232) Change the primary color from blue to forest green.
+**Pull requests:** [#199](https://github.com/SENG321-TEAM-1/CollecTree/pull/199) Add the conversation and message endpoints, [#200](https://github.com/SENG321-TEAM-1/CollecTree/pull/200) Build the inbox and conversation pages, [#201](https://github.com/SENG321-TEAM-1/CollecTree/pull/201) Check the module dependency rules in CI, [#215](https://github.com/SENG321-TEAM-1/CollecTree/pull/215) Fix the SonarQube findings in the frontend code, [#216](https://github.com/SENG321-TEAM-1/CollecTree/pull/216) Align the architecture documents with the final release, [#217](https://github.com/SENG321-TEAM-1/CollecTree/pull/217) Set the version to 1.0.0 for the final release, [#223](https://github.com/SENG321-TEAM-1/CollecTree/pull/223) Show the model name, latest price, and a chart on the price history page, [#224](https://github.com/SENG321-TEAM-1/CollecTree/pull/224) Describe the final release in the README, [#227](https://github.com/SENG321-TEAM-1/CollecTree/pull/227) Fail fast and explain it while the backend is down, [#232](https://github.com/SENG321-TEAM-1/CollecTree/pull/232) Change the primary color from blue to forest green, [#236](https://github.com/SENG321-TEAM-1/CollecTree/pull/236) Describe the shared test server on Azure, [#239](https://github.com/SENG321-TEAM-1/CollecTree/pull/239) Correct the open ports of the shared test server.
 
-**Commits:** [`d2aa82a`](https://github.com/SENG321-TEAM-1/CollecTree/commit/d2aa82a58b58e46272e18525ebed32310732af09), [`92713b6`](https://github.com/SENG321-TEAM-1/CollecTree/commit/92713b69d8999f2e7097c4c1eaeef9006a6b78a8), [`4409f52`](https://github.com/SENG321-TEAM-1/CollecTree/commit/4409f52fb2f7dc47f77e593c7bea22ef8afe69aa), [`7947c2a`](https://github.com/SENG321-TEAM-1/CollecTree/commit/7947c2a060b06d5196591cc2d6e4f13a5530c377), [`a0b0057`](https://github.com/SENG321-TEAM-1/CollecTree/commit/a0b0057da024adfda9883c75849bf488be8a7a36), [`0bf7f4e`](https://github.com/SENG321-TEAM-1/CollecTree/commit/0bf7f4e91672e2ca6f52011240d173d64baa824b), [`0f91462`](https://github.com/SENG321-TEAM-1/CollecTree/commit/0f91462b81ab9741293e3fd8518c83c2ca4d22a0), [`8cac1cf`](https://github.com/SENG321-TEAM-1/CollecTree/commit/8cac1cffeeb44a61377bcb36af0d0fde36832a4d), [`f7b4269`](https://github.com/SENG321-TEAM-1/CollecTree/commit/f7b42699584503c2ed531e0ed5f47e9faa34cffe), [`3bf58b3`](https://github.com/SENG321-TEAM-1/CollecTree/commit/3bf58b3e1ff0091826f141cb5553eaa97aa0e090).
+**Commits:** [`d2aa82a`](https://github.com/SENG321-TEAM-1/CollecTree/commit/d2aa82a58b58e46272e18525ebed32310732af09), [`92713b6`](https://github.com/SENG321-TEAM-1/CollecTree/commit/92713b69d8999f2e7097c4c1eaeef9006a6b78a8), [`4409f52`](https://github.com/SENG321-TEAM-1/CollecTree/commit/4409f52fb2f7dc47f77e593c7bea22ef8afe69aa), [`7947c2a`](https://github.com/SENG321-TEAM-1/CollecTree/commit/7947c2a060b06d5196591cc2d6e4f13a5530c377), [`a0b0057`](https://github.com/SENG321-TEAM-1/CollecTree/commit/a0b0057da024adfda9883c75849bf488be8a7a36), [`0bf7f4e`](https://github.com/SENG321-TEAM-1/CollecTree/commit/0bf7f4e91672e2ca6f52011240d173d64baa824b), [`0f91462`](https://github.com/SENG321-TEAM-1/CollecTree/commit/0f91462b81ab9741293e3fd8518c83c2ca4d22a0), [`8cac1cf`](https://github.com/SENG321-TEAM-1/CollecTree/commit/8cac1cffeeb44a61377bcb36af0d0fde36832a4d), [`f7b4269`](https://github.com/SENG321-TEAM-1/CollecTree/commit/f7b42699584503c2ed531e0ed5f47e9faa34cffe), [`3bf58b3`](https://github.com/SENG321-TEAM-1/CollecTree/commit/3bf58b3e1ff0091826f141cb5553eaa97aa0e090), [`be64ec3`](https://github.com/SENG321-TEAM-1/CollecTree/commit/be64ec37613e9f0d3913485f5c983c6a15c57573), [`d3298bb`](https://github.com/SENG321-TEAM-1/CollecTree/commit/d3298bb503206bcb33f33c3bad1dd6f50182c8ec).
 
-**Reviews:** [#204](https://github.com/SENG321-TEAM-1/CollecTree/pull/204), [#205](https://github.com/SENG321-TEAM-1/CollecTree/pull/205), [#206](https://github.com/SENG321-TEAM-1/CollecTree/pull/206), [#207](https://github.com/SENG321-TEAM-1/CollecTree/pull/207), [#208](https://github.com/SENG321-TEAM-1/CollecTree/pull/208), [#209](https://github.com/SENG321-TEAM-1/CollecTree/pull/209), [#210](https://github.com/SENG321-TEAM-1/CollecTree/pull/210), [#211](https://github.com/SENG321-TEAM-1/CollecTree/pull/211), [#212](https://github.com/SENG321-TEAM-1/CollecTree/pull/212), [#213](https://github.com/SENG321-TEAM-1/CollecTree/pull/213), [#218](https://github.com/SENG321-TEAM-1/CollecTree/pull/218), [#219](https://github.com/SENG321-TEAM-1/CollecTree/pull/219), [#220](https://github.com/SENG321-TEAM-1/CollecTree/pull/220), [#202](https://github.com/SENG321-TEAM-1/CollecTree/pull/202), [#228](https://github.com/SENG321-TEAM-1/CollecTree/pull/228), [#229](https://github.com/SENG321-TEAM-1/CollecTree/pull/229), [#231](https://github.com/SENG321-TEAM-1/CollecTree/pull/231), [#233](https://github.com/SENG321-TEAM-1/CollecTree/pull/233), [#234](https://github.com/SENG321-TEAM-1/CollecTree/pull/234).
-
-**Open at the time of this draft:** [#236](https://github.com/SENG321-TEAM-1/CollecTree/pull/236) shared test server section, this contributions section.
+**Reviews:** [#202](https://github.com/SENG321-TEAM-1/CollecTree/pull/202), [#204](https://github.com/SENG321-TEAM-1/CollecTree/pull/204), [#205](https://github.com/SENG321-TEAM-1/CollecTree/pull/205), [#206](https://github.com/SENG321-TEAM-1/CollecTree/pull/206), [#207](https://github.com/SENG321-TEAM-1/CollecTree/pull/207), [#208](https://github.com/SENG321-TEAM-1/CollecTree/pull/208), [#209](https://github.com/SENG321-TEAM-1/CollecTree/pull/209), [#210](https://github.com/SENG321-TEAM-1/CollecTree/pull/210), [#211](https://github.com/SENG321-TEAM-1/CollecTree/pull/211), [#212](https://github.com/SENG321-TEAM-1/CollecTree/pull/212), [#213](https://github.com/SENG321-TEAM-1/CollecTree/pull/213), [#218](https://github.com/SENG321-TEAM-1/CollecTree/pull/218), [#219](https://github.com/SENG321-TEAM-1/CollecTree/pull/219), [#220](https://github.com/SENG321-TEAM-1/CollecTree/pull/220), [#228](https://github.com/SENG321-TEAM-1/CollecTree/pull/228), [#229](https://github.com/SENG321-TEAM-1/CollecTree/pull/229), [#231](https://github.com/SENG321-TEAM-1/CollecTree/pull/231), [#233](https://github.com/SENG321-TEAM-1/CollecTree/pull/233), [#234](https://github.com/SENG321-TEAM-1/CollecTree/pull/234), [#237](https://github.com/SENG321-TEAM-1/CollecTree/pull/237), [#238](https://github.com/SENG321-TEAM-1/CollecTree/pull/238), [#240](https://github.com/SENG321-TEAM-1/CollecTree/pull/240), [#241](https://github.com/SENG321-TEAM-1/CollecTree/pull/241).
 
 ---
 
@@ -109,17 +106,16 @@ Reviews count the pull requests of other members that the member reviewed (appro
 - Set up Playwright end-to-end tests that run in CI against the system started with Docker Compose, with the main journey of the MVP.
 - Added the missing API tests of the US-05 acceptance criteria.
 - Wrote the end-to-end tests of the messaging, offer, and public profile flows.
-- Wrote the missing API tests of US-09 and US-04.
+- Wrote the missing API tests of US-09 and US-04, and restored the lock fix of #207 in the US-09 tests after the review.
+- Wrote the final integration and end-to-end test report with the results of CI, the coverage, the traceability of the 10 stories, and the defects found.
 
 **Issues:** none opened.
 
-**Pull requests:** [#206](https://github.com/SENG321-TEAM-1/CollecTree/pull/206) Set up the end-to-end tests with Playwright, [#209](https://github.com/SENG321-TEAM-1/CollecTree/pull/209) Add the missing API tests of the US-05 acceptance criteria, [#218](https://github.com/SENG321-TEAM-1/CollecTree/pull/218) Add the end-to-end test of the offer flow, [#219](https://github.com/SENG321-TEAM-1/CollecTree/pull/219) Add the end-to-end test of the messaging flow, [#234](https://github.com/SENG321-TEAM-1/CollecTree/pull/234) Add the end-to-end test of the public profile flow.
+**Pull requests:** [#206](https://github.com/SENG321-TEAM-1/CollecTree/pull/206) Set up the end-to-end tests with Playwright, [#209](https://github.com/SENG321-TEAM-1/CollecTree/pull/209) Add the missing API tests of the US-05 acceptance criteria, [#218](https://github.com/SENG321-TEAM-1/CollecTree/pull/218) Add the end-to-end test of the offer flow, [#210](https://github.com/SENG321-TEAM-1/CollecTree/pull/210) Add the missing API tests of the US-09 acceptance criteria, [#219](https://github.com/SENG321-TEAM-1/CollecTree/pull/219) Add the end-to-end test of the messaging flow, [#233](https://github.com/SENG321-TEAM-1/CollecTree/pull/233) Add the API tests of the public user profile, [#234](https://github.com/SENG321-TEAM-1/CollecTree/pull/234) Add the end-to-end test of the public profile flow, [#237](https://github.com/SENG321-TEAM-1/CollecTree/pull/237) Add the final integration and end-to-end test report.
 
-**Commits:** [`0975bb3`](https://github.com/SENG321-TEAM-1/CollecTree/commit/0975bb35928c9407ea62cd9e67bdfc4fabc44e7a), [`d2b86d6`](https://github.com/SENG321-TEAM-1/CollecTree/commit/d2b86d6edb58b3410c554d4311372139a8a69165), [`04ec27d`](https://github.com/SENG321-TEAM-1/CollecTree/commit/04ec27d5f68240febca827ba470849b384413a0d), [`e84f711`](https://github.com/SENG321-TEAM-1/CollecTree/commit/e84f711c43d0e3c15b8a09852a8b47cbfef4afba), [`019cafd`](https://github.com/SENG321-TEAM-1/CollecTree/commit/019cafd0339dc90c0e5c0396c051df6229740f5f).
+**Commits:** [`0975bb3`](https://github.com/SENG321-TEAM-1/CollecTree/commit/0975bb35928c9407ea62cd9e67bdfc4fabc44e7a), [`d2b86d6`](https://github.com/SENG321-TEAM-1/CollecTree/commit/d2b86d6edb58b3410c554d4311372139a8a69165), [`04ec27d`](https://github.com/SENG321-TEAM-1/CollecTree/commit/04ec27d5f68240febca827ba470849b384413a0d), [`e84f711`](https://github.com/SENG321-TEAM-1/CollecTree/commit/e84f711c43d0e3c15b8a09852a8b47cbfef4afba), [`019cafd`](https://github.com/SENG321-TEAM-1/CollecTree/commit/019cafd0339dc90c0e5c0396c051df6229740f5f), [`95b0571`](https://github.com/SENG321-TEAM-1/CollecTree/commit/95b05712d8eba0ec19aec1ab4de10dfeb2ecec30), [`77af252`](https://github.com/SENG321-TEAM-1/CollecTree/commit/77af25255761661745fdbc720db6e8cddc1c926b), [`a3a5773`](https://github.com/SENG321-TEAM-1/CollecTree/commit/a3a577384331e6fd9f238c4ed0b2f48a8fec464a).
 
 **Reviews:** [#199](https://github.com/SENG321-TEAM-1/CollecTree/pull/199), [#207](https://github.com/SENG321-TEAM-1/CollecTree/pull/207).
-
-**Open at the time of this draft:** [#210](https://github.com/SENG321-TEAM-1/CollecTree/pull/210) US-09 API tests (approved), [#233](https://github.com/SENG321-TEAM-1/CollecTree/pull/233) US-04 API tests (approved), [#191](https://github.com/SENG321-TEAM-1/CollecTree/issues/191) test report.
 
 ---
 
@@ -131,18 +127,16 @@ Reviews count the pull requests of other members that the member reviewed (appro
 
 - Added the SonarQube Cloud analysis to CI with the backend coverage report.
 - Implemented the public profile endpoint and connected the public profile page to the API with the brand, scale, and series filters.
-- Wrote the draft of the SonarQube and technical-debt report with a reason for each of the 19 first security warnings, and corrected it after the review.
+- Wrote the SonarQube and technical-debt report with a reason for each of the 19 first security warnings, corrected it after the review, and refreshed its measures and screenshots on the last commit after the feature freeze.
 - Added the frontend unit tests to the `frontend-build` CI job, so that a failing test blocks a merge.
 
 **Issues:** none opened.
 
-**Pull requests:** [#211](https://github.com/SENG321-TEAM-1/CollecTree/pull/211) Analyse the code with SonarQube in CI, [#212](https://github.com/SENG321-TEAM-1/CollecTree/pull/212) Implement the public user profile endpoint, [#213](https://github.com/SENG321-TEAM-1/CollecTree/pull/213) Connect the public profile page to the API and add collection filters, [#231](https://github.com/SENG321-TEAM-1/CollecTree/pull/231) Run frontend unit tests in the frontend-build CI job.
+**Pull requests:** [#211](https://github.com/SENG321-TEAM-1/CollecTree/pull/211) Analyse the code with SonarQube in CI, [#212](https://github.com/SENG321-TEAM-1/CollecTree/pull/212) Implement the public user profile endpoint, [#213](https://github.com/SENG321-TEAM-1/CollecTree/pull/213) Connect the public profile page to the API and add collection filters, [#220](https://github.com/SENG321-TEAM-1/CollecTree/pull/220) Write the SonarQube and technical-debt report, [#231](https://github.com/SENG321-TEAM-1/CollecTree/pull/231) Run frontend unit tests in the frontend-build CI job.
 
-**Commits:** [`abf283d`](https://github.com/SENG321-TEAM-1/CollecTree/commit/abf283dd57070f0588669aabb69def5ff84aec17), [`58df90f`](https://github.com/SENG321-TEAM-1/CollecTree/commit/58df90f2ebde2b83d1ef301678b142058453275f), [`ec626b2`](https://github.com/SENG321-TEAM-1/CollecTree/commit/ec626b276d26fbfc44f15c62b3e0502a32961b79), [`bd39594`](https://github.com/SENG321-TEAM-1/CollecTree/commit/bd39594ff756e6de7af61885e757e86c2a5fe39c).
+**Commits:** [`abf283d`](https://github.com/SENG321-TEAM-1/CollecTree/commit/abf283dd57070f0588669aabb69def5ff84aec17), [`58df90f`](https://github.com/SENG321-TEAM-1/CollecTree/commit/58df90f2ebde2b83d1ef301678b142058453275f), [`ec626b2`](https://github.com/SENG321-TEAM-1/CollecTree/commit/ec626b276d26fbfc44f15c62b3e0502a32961b79), [`bd39594`](https://github.com/SENG321-TEAM-1/CollecTree/commit/bd39594ff756e6de7af61885e757e86c2a5fe39c), [`e5916d2`](https://github.com/SENG321-TEAM-1/CollecTree/commit/e5916d268e969e1ad2bdd32399f95cdf5dcbffc6).
 
 **Reviews:** [#201](https://github.com/SENG321-TEAM-1/CollecTree/pull/201).
-
-**Open at the time of this draft:** [#220](https://github.com/SENG321-TEAM-1/CollecTree/pull/220) SonarQube report (draft).
 
 ---
 
@@ -156,7 +150,7 @@ Reviews count the pull requests of other members that the member reviewed (appro
 - Built the make offer and my offers pages.
 - Fixed the "1 model" label of the portfolio card.
 - Built the Explore page, which opens the public profile of any collector by username.
-- Set up the shared test server on Azure with Docker Compose, HTTPS through Caddy, its own secrets, and automatic updates from `develop`, so that the team can test against one database (described in section 7 of the deployment document, #236). This work is on the server, not in a pull request of its own.
+- Set up the shared test server on Azure with Docker Compose, HTTPS through Caddy, its own secrets, and automatic updates from `develop`, so that the team can test against one database (described in section 7 of the deployment document, #236). Later closed SSH to the outside and set the server to take a database backup and stay on `v1.0.0` after the release. This work is on the server, not in a pull request of its own.
 
 **Issues:** none opened.
 
@@ -164,9 +158,7 @@ Reviews count the pull requests of other members that the member reviewed (appro
 
 **Commits:** [`a983c2a`](https://github.com/SENG321-TEAM-1/CollecTree/commit/a983c2a485458c8de3af45cba9ede416e9665f6d), [`e25eabb`](https://github.com/SENG321-TEAM-1/CollecTree/commit/e25eabbe535e1651ca627dfc3d304770b01d3909), [`488708f`](https://github.com/SENG321-TEAM-1/CollecTree/commit/488708fd399f357b40c0474a8253930c5dbdc30f), [`1fdf632`](https://github.com/SENG321-TEAM-1/CollecTree/commit/1fdf6324dfe83b15dd5a497a60821605bcea8c1b).
 
-**Reviews:** [#199](https://github.com/SENG321-TEAM-1/CollecTree/pull/199), [#200](https://github.com/SENG321-TEAM-1/CollecTree/pull/200), [#201](https://github.com/SENG321-TEAM-1/CollecTree/pull/201), [#215](https://github.com/SENG321-TEAM-1/CollecTree/pull/215), [#217](https://github.com/SENG321-TEAM-1/CollecTree/pull/217), [#223](https://github.com/SENG321-TEAM-1/CollecTree/pull/223), [#227](https://github.com/SENG321-TEAM-1/CollecTree/pull/227), [#232](https://github.com/SENG321-TEAM-1/CollecTree/pull/232).
-
-**Open at the time of this draft:** none.
+**Reviews:** [#199](https://github.com/SENG321-TEAM-1/CollecTree/pull/199), [#200](https://github.com/SENG321-TEAM-1/CollecTree/pull/200), [#201](https://github.com/SENG321-TEAM-1/CollecTree/pull/201), [#215](https://github.com/SENG321-TEAM-1/CollecTree/pull/215), [#217](https://github.com/SENG321-TEAM-1/CollecTree/pull/217), [#223](https://github.com/SENG321-TEAM-1/CollecTree/pull/223), [#227](https://github.com/SENG321-TEAM-1/CollecTree/pull/227), [#232](https://github.com/SENG321-TEAM-1/CollecTree/pull/232), [#236](https://github.com/SENG321-TEAM-1/CollecTree/pull/236), [#239](https://github.com/SENG321-TEAM-1/CollecTree/pull/239).
 
 ---
 
