@@ -4,11 +4,11 @@
 |---|---|
 | Project | CollecTree |
 | Course | BM 321 / SENG 321 Software Engineering — Final deliverable |
-| Version | 1.0.0 (draft for Final release; metrics and screenshots to be refreshed on the final release commit after feature freeze) |
+| Version | 1.0.0 (final release) |
 | Owner (Accountable) | Çağrı Baynal — DevOps and CI/CD Infrastructure Engineer |
 | Reviewed by | Berke Akman (Lead Software Architect), Kemal Yusuf Ateşer (QA and Test Automation Engineer) |
 | SonarQube Cloud Project | [`SENG321-TEAM-1_CollecTree`](https://sonarcloud.io/project/overview?id=SENG321-TEAM-1_CollecTree) (organization: `seng321-team-1`) |
-| Analysed Branch & Commit | `develop` @ [`ec626b27`](https://github.com/SENG321-TEAM-1/CollecTree/commit/ec626b276d26fbfc44f15c62b3e0502a32961b79) (20 December 2026) |
+| Analysed Branch & Commit | `develop` @ [`a3a57738`](https://github.com/SENG321-TEAM-1/CollecTree/commit/a3a57738) (25 December 2026, the last commit after the feature freeze) |
 
 ---
 
@@ -32,7 +32,7 @@ Static-code analysis is integrated into the continuous integration pipeline via 
 
 The first baseline scan ran via SonarQube Automatic Analysis on 19 December 2026 (`develop` @ [`92713b69`](https://github.com/SENG321-TEAM-1/CollecTree/commit/92713b69d8999f2e7097c4c1eaeef9006a6b78a8)) across the entire repository tree before `sonar.sources` was scoped to `backend/app,frontend/src` ([PR #211](https://github.com/SENG321-TEAM-1/CollecTree/pull/211)), frontend code findings were fixed ([PR #215](https://github.com/SENG321-TEAM-1/CollecTree/pull/215)), and coverage exclusions were aligned ([PR #213](https://github.com/SENG321-TEAM-1/CollecTree/pull/213)).
 
-| Metric | First Analysis (`92713b69`, 19 Dec 2026) | Current `develop` (`ec626b27`, 20 Dec 2026) | Reason for Change |
+| Metric | First Analysis (`92713b69`, 19 Dec 2026) | Final `develop` (`a3a57738`, 25 Dec 2026) | Reason for Change |
 |---|---|---|---|
 | **Quality Gate (`Sonar way`)** | Initial baseline (no coverage report in AutoScan) | **Passed (`OK`)** | All 6 New Code conditions pass |
 | **Reliability Rating** | **C** (`3.0`) | **A** (`1.0`) | Improved from C to A after fixing the unhandled Promise bug in [PR #215](https://github.com/SENG321-TEAM-1/CollecTree/pull/215) |
@@ -43,20 +43,20 @@ The first baseline scan ran via SonarQube Automatic Analysis on 19 December 2026
 | **Security Hotspots** | **0** | **0** (`100.0%` reviewed) | `0` hotspots in both scans |
 | **Code Smells** | **5** Code Smells | **1** Code Smell (`MakeOfferPage.jsx:140`) | `5` fixed in [PR #215](https://github.com/SENG321-TEAM-1/CollecTree/pull/215); `1` false positive accepted (Section 5.1) |
 | **Technical Debt (`sqale_index`)** | `40 min` (**`0.67 hours`**) maintainability debt (+ IaC remediation estimates) | **`5 min` (`0.08 hours`)** (`0.0%` debt ratio) | `-35 min` (`-0.59 hours`) from the `5` frontend smells fixed in [PR #215](https://github.com/SENG321-TEAM-1/CollecTree/pull/215) |
-| **Test Coverage (Backend Python)** | Not reported in AutoScan | **`98.7%`** overall (`99.1%` line, `95.9%` branch; `1,361 / 1,373` lines covered) | Exceeds the 50% course requirement by +48.7 pp |
-| **Duplications** | `0.0%` (`0` duplicated blocks) | **`0.0%`** (`0` duplicated blocks across `6,879` total lines) | Zero duplication maintained |
-| **Lines of Code (`ncloc`)** | ~`5,100` | **`5,471`** | `+US-04` and `+US-09` features |
+| **Test Coverage (Backend Python)** | Not reported in AutoScan | **`98.8%`** overall (`99.2%` line, `96.4%` branch; `1,362 / 1,373` lines covered) | Exceeds the 50% course requirement by +48.8 pp |
+| **Duplications** | `0.0%` (`0` duplicated blocks) | **`0.0%`** (`0` duplicated blocks across `7,165` total lines) | Zero duplication maintained |
+| **Lines of Code (`ncloc`)** | ~`5,100` | **`5,691`** | `+US-04` and `+US-09` features, the Explore page ([PR #228](https://github.com/SENG321-TEAM-1/CollecTree/pull/228)), and the price history page ([PR #223](https://github.com/SENG321-TEAM-1/CollecTree/pull/223)) |
 
 > **Note on SonarQube Cloud taxonomy:** SonarQube Cloud displays issues under the Multi-Quality Rule (MQR) model on the project summary cards (`0` Security, `1` Reliability, `0` Maintainability) while exposing classic issue types in measures (`0` Bugs, `0` Vulnerabilities, `1` Code Smell). Both views refer to the same single open finding (`javascript:S6853` in `frontend/src/pages/MakeOfferPage.jsx`, line 140) documented in Section 5.1.
 
 ### 2.2 Quality Gate Conditions (`Sonar way` on New Code)
 
-| Condition | Threshold | Actual Value (`ec626b27`) | Status |
+| Condition | Threshold | Actual Value (`a3a57738`) | Status |
 |---|---|---|---|
 | Reliability Rating on New Code | `A` (`1`) | **`A`** (`1`) | Passed (`OK`) |
 | Security Rating on New Code | `A` (`1`) | **`A`** (`1`) | Passed (`OK`) |
 | Maintainability Rating on New Code | `A` (`1`) | **`A`** (`1`) | Passed (`OK`) |
-| Coverage on New Code | `>= 80.0%` | **`96.2%`** | Passed (`OK`) |
+| Coverage on New Code | `>= 80.0%` | **`97.1%`** | Passed (`OK`) |
 | Duplicated Lines Density on New Code | `<= 3.0%` | **`0.0%`** | Passed (`OK`) |
 | Security Hotspots Reviewed on New Code | `100.0%` | **`100.0%`** | Passed (`OK`) |
 
@@ -133,11 +133,9 @@ Code-level static analysis complements the system-level technical-debt register 
 
 ## 6. Visual Evidence (SonarQube Cloud Screenshots)
 
-> **Draft note:** Screenshots 6.2–6.4 will be recaptured together with 6.1 on the final release commit after feature freeze so all views reflect the green Quality Gate badge on `develop`.
+### 6.1 Final Project Overview and Quality Gate (`develop` @ `a3a57738`)
 
-### 6.1 Current Project Overview and Quality Gate (`develop` @ `ec626b27`)
-
-![SonarQube Cloud Summary — Quality Gate Passed, A/A/A ratings, 98.7% coverage, 0.0% duplications](screenshots/sonarqube-overview.png)
+![SonarQube Cloud Summary — Quality Gate Passed, A/A/A ratings, 98.8% coverage, 0.0% duplications](screenshots/sonarqube-overview.png)
 
 ### 6.2 Issue Reduction Trend (25 Initial Findings to 1 Open Finding)
 
