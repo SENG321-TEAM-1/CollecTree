@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import { apiClient } from '../api/client';
 import { getErrorMessage } from '../api/errors';
+import { MUTED_COLOR, PRIMARY_COLOR } from '../theme';
 
 /**
  * US-03 (#71): "Portfolio value vs. purchase cost over time" card of
@@ -21,8 +22,8 @@ import { getErrorMessage } from '../api/errors';
  * is a dashed gray reference line, so the two differ by more than color.
  */
 const SERIES = [
-  { key: 'totalCurrentValue', name: 'Total current value', color: '#1f5eff', dash: undefined },
-  { key: 'totalPurchasePrice', name: 'Total purchase price', color: '#5a677d', dash: '6 4' },
+  { key: 'totalCurrentValue', name: 'Total current value', color: PRIMARY_COLOR, dash: undefined },
+  { key: 'totalPurchasePrice', name: 'Total purchase price', color: MUTED_COLOR, dash: '6 4' },
 ];
 
 const DEFAULT_DAYS = 30;

@@ -1,9 +1,10 @@
 """Business logic of the collection module."""
 
+from collections.abc import Iterable
 from datetime import UTC, date, datetime
 from decimal import Decimal
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from app.catalog import service as catalog
@@ -138,3 +139,41 @@ def remove_item(db: Session, item: CollectionItem) -> None:
     """
     item.removed_at = datetime.now(UTC)
     db.flush()
+
+
+def lock_items(
+    db: Session, item_ids: Iterable[int], *, active_only: bool = True
+) -> dict[int, CollectionItem]:
+    """Lock collection items in ascending id order so concurrent offers serialize safely."""
+    ids = sorted(set(item_ids))
+    if not ids:
+        return {}
+    stmt = select(CollectionItem).where(CollectionItem.id.in_(ids))
+    if active_only:
+        stmt = stmt.where(CollectionItem.removed_at.is_(None))
+    stmt = stmt.order_by(CollectionItem.id.asc()).with_for_update()
+    return {item.id: item for item in db.scalars(stmt)}
+
+
+def close_for_trade(db: Session, item_ids: Iterable[int]) -> None:
+    """Mark all items of an accepted offer as no longer open for trade (BR-17)."""
+    ids = sorted(set(item_ids))
+    if not ids:
+        return
+    db.execute(
+        update(CollectionItem).where(CollectionItem.id.in_(ids)).values(open_for_trade=False)
+    )
+    db.flush()
+
+
+def count_active_items(db: Session, owner_id: int) -> int:
+    """Count active (not removed) items in a collector's collection."""
+    stmt = (
+        select(func.count())
+        .select_from(CollectionItem)
+        .where(
+            CollectionItem.owner_id == owner_id,
+            CollectionItem.removed_at.is_(None),
+        )
+    )
+    return int(db.scalar(stmt) or 0)

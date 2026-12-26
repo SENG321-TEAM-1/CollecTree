@@ -1,4 +1,4 @@
-<img width="1916" height="1077" alt="image" src="https://github.com/user-attachments/assets/d74a956e-82c3-4c1d-adff-12897cfdef6a" /># Initial Product Backlog
+# Initial Product Backlog
 
 This document summarizes the CollecTree Product Backlog for the first release. The backlog itself lives in GitHub Issues and on the [CollecTree Sprint Board](https://github.com/orgs/SENG321-TEAM-1/projects/1); this page shows all items in one place with their priorities, estimates, dependencies, and owners. The Product Owner (Elif) is accountable for the backlog (RACI row 6.1).
 
@@ -42,7 +42,7 @@ Priority 1 is the highest. Stories are estimated in story points (SP) on the Fib
 | 3 | US-08 | [#23](https://github.com/SENG321-TEAM-1/CollecTree/issues/23) Automatic Market Price Tracking | F-03 | 8 | Requires the model catalogue (seed data). Access to a real price source will be tested in a Sprint 2 spike (assumption AS-1); until then a mock price provider is used. | Berke |
 | 3 | US-03 | [#6](https://github.com/SENG321-TEAM-1/CollecTree/issues/6) Portfolio Statistics | F-04 | 3 | Requires US-02 (so there is data to calculate) and US-08 (so market prices are available). | Elif |
 | 4 | US-04 | [#7](https://github.com/SENG321-TEAM-1/CollecTree/issues/7) Social Discovery | F-05 | 5 | Requires US-02 (so there are items to show). | Çağrı |
-| 5 | US-05 | [#8](https://github.com/SENG321-TEAM-1/CollecTree/issues/8) Direct Messaging for Trades | F-06 | 8 | Requires US-01 (for user accounts) and US-04 (to discover profiles to message). | Kemal |
+| 5 | US-05 | [#8](https://github.com/SENG321-TEAM-1/CollecTree/issues/8) Direct Messaging for Trades | F-06 | 8 | Requires US-01 (for user accounts) and US-04 (to discover profiles to message). | Berke |
 | 5 | US-09 | [#24](https://github.com/SENG321-TEAM-1/CollecTree/issues/24) Trade and Cash Offers | F-06 | 8 | Requires US-02 (items must exist) and US-04 (to find items of other collectors). | Ata |
 
 
@@ -74,8 +74,8 @@ Tasks are estimated in hours. Each story has implementation tasks owned by the s
 | US-04 | [#62](https://github.com/SENG321-TEAM-1/CollecTree/issues/62) US-04.1: Implement the public profile and collection endpoints | 4 | US-02.1 | Çağrı |
 | US-04 | [#63](https://github.com/SENG321-TEAM-1/CollecTree/issues/63) US-04.2: Build the public profile and collection page | 4 | US-04.1 | Çağrı |
 | US-04 | [#84](https://github.com/SENG321-TEAM-1/CollecTree/issues/84) US-04.T: Write the API tests for the US-04 acceptance criteria | 3 | US-04.1 | Kemal |
-| US-05 | [#72](https://github.com/SENG321-TEAM-1/CollecTree/issues/72) US-05.1: Implement the conversation and message endpoints | 6 | US-01.1, US-04.1 | Kemal |
-| US-05 | [#73](https://github.com/SENG321-TEAM-1/CollecTree/issues/73) US-05.2: Build the inbox and conversation pages | 6 | US-05.1 (mock first) | Kemal |
+| US-05 | [#72](https://github.com/SENG321-TEAM-1/CollecTree/issues/72) US-05.1: Implement the conversation and message endpoints | 6 | US-01.1, US-04.1 | Berke |
+| US-05 | [#73](https://github.com/SENG321-TEAM-1/CollecTree/issues/73) US-05.2: Build the inbox and conversation pages | 6 | US-05.1 (mock first) | Berke |
 | US-05 | [#85](https://github.com/SENG321-TEAM-1/CollecTree/issues/85) US-05.T: Write the API tests for the US-05 acceptance criteria | 3 | US-05.1 | Kemal |
 | US-09 | [#76](https://github.com/SENG321-TEAM-1/CollecTree/issues/76) US-09.1: Implement the offer endpoints and status transitions | 8 | US-02.1, US-04.1 | Ata |
 | US-09 | [#78](https://github.com/SENG321-TEAM-1/CollecTree/issues/78) US-09.2: Build the make offer form and the offers list | 6 | US-09.1 (mock first) | Ata |
@@ -110,3 +110,24 @@ A backlog item is done when:
 - every acceptance criterion is covered by a test;
 - the implementation matches `api/openapi.yaml`;
 - the issue is closed and its card is in the Done column.
+## 8 Status at the final release
+
+Status at the release `v1.0.0` (26 December 2026): all 10 user stories (48 story points) are delivered, accepted by the Product Owner, and closed, and so are all six features and all four epics. No backlog item was dropped. The tests and pull requests of every story are in the [traceability matrix](traceability-matrix.md).
+
+| Story | Points | Delivered in | Product Owner acceptance |
+| :--- | :---: | :--- | :--- |
+| US-01 Registration ([#4](https://github.com/SENG321-TEAM-1/CollecTree/issues/4)) | 3 | Sprint 3 (`v0.3.0-sprint3`) | Closed after the acceptance tests passed |
+| US-06 Login ([#21](https://github.com/SENG321-TEAM-1/CollecTree/issues/21)) | 3 | Sprint 3 (`v0.3.0-sprint3`) | Closed after the acceptance tests passed |
+| US-02 Add item ([#5](https://github.com/SENG321-TEAM-1/CollecTree/issues/5)) | 5 | Sprint 3 (`v0.3.0-sprint3`) | Closed after the acceptance tests passed |
+| US-07 Remove item ([#22](https://github.com/SENG321-TEAM-1/CollecTree/issues/22)) | 2 | Sprint 3 (`v0.3.0-sprint3`) | Closed after the acceptance tests passed |
+| US-10 Edit item ([#107](https://github.com/SENG321-TEAM-1/CollecTree/issues/107)) | 3 | Sprint 3 (`v0.3.0-sprint3`) | Closed after the acceptance tests passed |
+| US-08 Market prices ([#23](https://github.com/SENG321-TEAM-1/CollecTree/issues/23)) | 8 | Sprint 3 (`v0.3.0-sprint3`) | Closed after the acceptance tests passed |
+| US-03 Portfolio ([#6](https://github.com/SENG321-TEAM-1/CollecTree/issues/6)) | 3 | Sprint 3 (`v0.3.0-sprint3`) | Closed after the acceptance tests passed |
+| US-04 Social discovery ([#7](https://github.com/SENG321-TEAM-1/CollecTree/issues/7)) | 5 | Final release (`v1.0.0`), moved from Sprint 3 | Accepted on 20 December 2026 |
+| US-05 Direct messaging ([#8](https://github.com/SENG321-TEAM-1/CollecTree/issues/8)) | 8 | Final release (`v1.0.0`), as planned in Sprint 3 | Accepted on 20 December 2026 |
+| US-09 Trade and cash offers ([#24](https://github.com/SENG321-TEAM-1/CollecTree/issues/24)) | 8 | Final release (`v1.0.0`), as planned in Sprint 3 | Accepted on 20 December 2026 |
+
+Changes to the plan during the project:
+- The Sprint 3 planning kept the MVP to the stories of priority 1 to 3 and planned US-05 and US-09 for the final release; US-04 was planned "if time allows" and moved to the final release at the end of Sprint 3 (see `docs/process/sprint-3.md` and `docs/process/final.md`).
+- US-05 (#72, #73) moved from Kemal to Berke on 17 December, so that Kemal could focus on the end-to-end tests, the API tests, and the test report.
+- F-05 was opened twice on 4 November; #68 was closed as a duplicate of #65.

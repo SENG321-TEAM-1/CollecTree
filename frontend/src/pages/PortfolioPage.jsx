@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { apiClient } from '../api/client';
 import { getErrorMessage } from '../api/errors';
 import { useAuth } from '../auth/authContext';
+import { loadAllUserItems } from '../collection/loadAllUserItems';
 import { PageShell } from '../components/PageShell';
+import { formatModelCount } from './portfolioFormat';
 
 // Recharts is large, so the chart is loaded only when the portfolio page opens.
 const PortfolioHistoryChart = lazy(() =>
@@ -25,16 +27,6 @@ function formatSigned(value) {
   return `${value >= 0 ? '+' : '−'}${money.format(Math.abs(value))} TRY`;
 }
 
-/** All items of the user: the API returns at most 50 items a page. */
-async function loadAllItems(username) {
-  const items = [];
-  for (let offset = 0; ; offset += 50) {
-    const page = await apiClient.listUserItems(username, { limit: 50, offset });
-    items.push(...page);
-    if (page.length < 50) return items;
-  }
-}
-
 /**
  * US-03 (#6): portfolio dashboard, screen 6 in docs/design/screens/06-portfolio-dashboard.png.
  * The totals come from `getMyPortfolio`, the breakdown from the user's items, and the
@@ -50,7 +42,12 @@ export function PortfolioPage() {
     if (!user) return undefined;
     let cancelled = false;
 
-    Promise.all([apiClient.getMyPortfolio(), loadAllItems(user.username)])
+    Promise.all([
+      apiClient.getMyPortfolio(),
+      loadAllUserItems(user.username, (username, params) =>
+        apiClient.listUserItems(username, params),
+      ),
+    ])
       .then(([summary, list]) => {
         if (!cancelled) {
           setPortfolio(summary);
@@ -98,7 +95,7 @@ export function PortfolioPage() {
         <div className="stats-grid">
           <div className="card">
             <span className="muted">Models owned</span>
-            <strong className="stat-value">{portfolio.itemCount} models</strong>
+            <strong className="stat-value">{formatModelCount(portfolio.itemCount)}</strong>
           </div>
           <div className="card">
             <span className="muted">Total purchase cost</span>

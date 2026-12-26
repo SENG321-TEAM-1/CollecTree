@@ -1,5 +1,6 @@
 """Business logic of the auth module: accounts, passwords and login tokens."""
 
+from collections.abc import Iterable
 from functools import cache
 
 from sqlalchemy import func, or_, select
@@ -30,6 +31,14 @@ def _ensure_free(db: Session, username: str, email: str) -> None:
 def get_user_by_username(db: Session, username: str) -> User | None:
     """Return the user with this username, ignoring case (BR-01), or None."""
     return db.scalar(select(User).where(func.lower(User.username) == username.lower()))
+
+
+def usernames_by_id(db: Session, user_ids: Iterable[int]) -> dict[int, str]:
+    """The usernames of these users, for modules that show who did something."""
+    ids = set(user_ids)
+    if not ids:
+        return {}
+    return dict(db.execute(select(User.id, User.username).where(User.id.in_(ids))).all())
 
 
 def register(db: Session, username: str, email: str, password: str) -> User:

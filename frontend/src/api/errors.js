@@ -10,6 +10,7 @@
  * Used when the backend returns a known error code without a `detail` field.
  */
 const CODE_MESSAGES = {
+  USER_NOT_FOUND: 'User not found.',
   USERNAME_TAKEN: 'This username is already taken.',
   EMAIL_TAKEN: 'This email is already registered.',
   ACCOUNT_EXISTS: 'This username or email is already registered.',
@@ -24,6 +25,12 @@ const CODE_MESSAGES = {
   OFFER_NOT_PENDING: 'This offer has already been answered.',
   DATABASE_UNAVAILABLE: 'The service is temporarily unavailable. Please try again later.',
 };
+
+/** Status codes of the proxy when the backend cannot be reached (nginx, #226). */
+const UNREACHABLE_STATUSES = new Set([502, 503, 504]);
+
+export const SERVER_UNAVAILABLE_MESSAGE =
+  'The server cannot be reached right now. Please try again in a moment.';
 
 export class ApiError extends Error {
   /**
@@ -71,6 +78,10 @@ export function fromProblemResponse(status, problem) {
       title,
       detail,
     });
+  }
+
+  if (UNREACHABLE_STATUSES.has(status)) {
+    return new ApiError({ message: SERVER_UNAVAILABLE_MESSAGE, status, code: 'SERVER_UNAVAILABLE' });
   }
 
   return new ApiError({
